@@ -8,7 +8,8 @@ import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.stereo import (detect_goals, interpolate_track, look_at, match_events, project,
-                        ray_angle_deg, triangulate_tracks, undistort, projection_matrix)
+                        ray_angle_deg, reference_errors, trajectory_coverage, triangulate_tracks, undistort,
+                        projection_matrix)
 
 HOOP=np.array([12.425,0.,3.05])
 
@@ -83,6 +84,24 @@ class StereoTests(unittest.TestCase):
         self.assertAlmostEqual(ray_angle_deg(X,self.a,self.a),0.)
         self.assertGreater(ray_angle_deg(X,self.a,self.b),30.)
         self.assertEqual(projection_matrix(self.a).shape,(3,4))
+
+    def test_reference_errors_and_coverage(self):
+        # Ball resting on the free-throw line for 1 s, seen by both cameras with 0.5 px noise.
+        truth=np.array([8.2,0.,.12]);times=[10+k/30 for k in range(30)]
+        ta=[(t,project(truth,self.a)[0]+self.rng.normal(0,.5,2)) for t in times]
+        tb=[(t,project(truth,self.b)[0]+self.rng.normal(0,.5,2)) for t in times]
+        rows=triangulate_tracks(ta,tb,self.a,self.b)
+        refs=[dict(label='ft',start_s=10.,end_s=11.,x=8.2,y=0.,z=.12),dict(label='shifted',start_s=10.,end_s=11.,x=8.2,y=0.,z=.62),
+              dict(label='unseen',start_s=50.,end_s=51.,x=0.,y=0.,z=.12)]
+        ft,shifted,unseen=reference_errors(rows,refs)
+        self.assertEqual(ft['samples'],30);self.assertLess(ft['error_3d_median_m'],.05)
+        self.assertAlmostEqual(shifted['error_vertical_mean_m'],ft['error_vertical_mean_m']-.5,places=6)  # signed height error
+        self.assertGreater(shifted['error_3d_median_m'],.4)
+        self.assertEqual(unseen['samples'],0);self.assertIsNone(unseen['error_3d_median_m'])
+        full=trajectory_coverage(rows,10.,10+29/30,30)
+        self.assertEqual((full['samples'],full['expected']),(30,30));self.assertAlmostEqual(full['coverage'],1.)
+        half=trajectory_coverage(rows[:15],10.,10+29/30,30)
+        self.assertAlmostEqual(half['coverage'],.5);self.assertAlmostEqual(half['longest_gap_s'],15/30)
 
 
 if __name__=='__main__':unittest.main()

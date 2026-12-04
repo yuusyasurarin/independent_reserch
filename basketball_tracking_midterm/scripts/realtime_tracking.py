@@ -20,7 +20,8 @@ import traceback
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.common import environment, power_state, resolve, save_json, stats
 from src.adaptive_tracking import AdaptiveBallPolicy
-from src.alternatives import NoLKBallPolicy, RoiScheduler
+from src.alternatives import NoLKBallPolicy, RoiScheduler, TemplateBallPolicy
+from src.tracking import TrackingPolicy
 from src.shot import ShotJudge
 from src.detector import Detector
 from src.lag_tracking import FixedLagBall
@@ -146,7 +147,7 @@ def run(args):
         cfg['g_development_override']=dict(imgsz=args.imgsz,reason='Explicit real-time development override; not val-selected')
         cfg['imgsz']=args.imgsz
     if args.device=='cpu':torch.set_num_threads(args.cpu_threads);torch.set_num_interop_threads(1)
-    detector=Detector(cfg,args.size,'G')
+    detector=Detector(cfg,args.size,args.condition)
     source=(PacedVideoSource(resolve(args.video),clock) if args.video
             else CameraSource(args.camera_index,args.width,args.height,args.fps))
     fps,width,height=source.fps,source.width,source.height
@@ -163,12 +164,14 @@ def run(args):
         shotlog=(output/'shots.jsonl').open('w',encoding='utf-8') if judge else None
         framelog=(output/'frames.jsonl').open('w',encoding='utf-8')
         save_json(output/'run_config.json',dict(args=vars(args),config=cfg,source=source.info,weights=detector.metadata,
-            weights_path=str(detector.path),method='bridge',rim=rim,frontend=args.frontend,
+            weights_path=str(detector.path),condition=args.condition,method=args.method,rim=rim,
+            frontend=args.frontend if args.condition=='G' else 'TrackingPolicy(B)',
             roi=dict(roi_imgsz=args.roi_imgsz,full_every=args.roi_full_every) if args.roi_imgsz else None,environment=environment(),power_at_start=power_start,command=sys.argv,
             notes='Display delay is fixed after capture; the smoother looks ahead --lookahead seconds; '
                   'frames older than --max-backlog are skipped when newer frames wait.'))
-    policy=(NoLKBallPolicy if args.frontend=='nolk' else AdaptiveBallPolicy)(cfg,fps)
-    smoother=FixedLagBall(fps,width,height,args.lookahead,'bridge',max_bridge_s=args.max_bridge)
+    if args.condition=='B':policy=TrackingPolicy('B',cfg,fps)  # full-frame YOLO on every processed frame
+    else:policy={'nolk':NoLKBallPolicy,'template':TemplateBallPolicy}.get(args.frontend,AdaptiveBallPolicy)(cfg,fps)
+    smoother=FixedLagBall(fps,width,height,args.lookahead,args.method,max_bridge_s=args.max_bridge)
     roi=RoiScheduler(cfg['imgsz'],args.roi_imgsz,args.roi_full_every) if args.roi_imgsz else None
     detect=(lambda image:roi.detect(detector,policy,image)) if roi else detector.detect
     worker=TrackingWorker(policy,smoother,detect,fps,args.max_backlog,clock)
@@ -205,7 +208,7 @@ def run(args):
     for th in threads:th.start()
     if not args.no_display:cv2.namedWindow(WINDOW,cv2.WINDOW_AUTOSIZE)
     trace=deque(maxlen=30);display_delay=[];result_margin=[];missing=0;shown=0;last_shot=None
-    print(f'Running: {args.size}/G {args.profile} bridge delay={args.delay}s lookahead={args.lookahead}s '
+    print(f'Running: {args.size}/{args.condition} {args.profile} frontend={args.frontend} roi={args.roi_imgsz or "off"} {args.method} delay={args.delay}s lookahead={args.lookahead}s '
           f'max_backlog={args.max_backlog}s {width}x{height}@{fps:g} imgsz={cfg["imgsz"]} device={args.device} '
           f'power={power_start["source"]} {power_start["battery_percent"]}%; q/Esc to quit',flush=True)
     try:
@@ -215,6 +218,7 @@ def run(args):
                 counters=worker.counters
                 recent=list(worker.processing_ms)[-60:]
                 status=(f"proc {len(recent)*1000/sum(recent) if recent else 0:.1f}fps  YOLO {worker.recent_yolo_hz():.1f}/s"
+                        f"  {args.condition}/{args.frontend if args.condition=='G' else 'full'}{'+ROI' if roi else ''}"
                         f"  backlog {worker.backlog_s[-1] if worker.backlog_s else 0:.2f}s",
                         f"dropped {counters['dropped']}/{counters['received']} ({counters['dropped']/max(1,counters['received']):.1%})"
                         f"  buffered {store.buffered_frames()}  missing {missing}")
@@ -281,7 +285,10 @@ def run(args):
         missing_results=missing,discarded_unreleased=store.discarded,
         display_delay_target_s=args.delay,lookahead_s=args.lookahead,max_backlog_s=args.max_backlog,
         gpu_peak_allocated_bytes=torch.cuda.max_memory_allocated(detector.device) if args.device!='cpu' else None,
-        power=dict(start=power_start,end=power_state()),settings=dict(size=args.size,profile=args.profile,imgsz=cfg['imgsz']),
+        power=dict(start=power_start,end=power_state()),settings=dict(size=args.size,profile=args.profile,imgsz=cfg['imgsz'],
+            condition=args.condition,frontend=args.frontend,method=args.method,roi_imgsz=args.roi_imgsz,
+            roi_full_every=args.roi_full_every,max_interval=cfg['adaptive']['max_interval'],max_yolo_hz=cfg['adaptive']['max_yolo_hz']),
+        roi_calls=roi.counts if roi else None,
         errors=errors,
         scope='Capture-to-release delay on the host clock; camera and monitor latency excluded. Accuracy not evaluated here.')
     if output is not None:save_json(output/'session.json',summary);print('Saved:',output)
@@ -315,14 +322,21 @@ if __name__=='__main__':
     p.add_argument('--roi-full-every',type=int,default=5,help='every N-th YOLO call uses the whole frame even while tracking')
     p.add_argument('--max-interval',type=int,default=0,help='override adaptive max_interval (frames)')
     p.add_argument('--max-yolo-hz',type=float,default=0,help='override adaptive max_yolo_hz')
-    p.add_argument('--frontend',choices=['lk','nolk'],default='lk',help='nolk = ablation without LK (YOLO every --max-interval frames + constant-velocity prediction)')
+    p.add_argument('--frontend',choices=['lk','template','nolk'],default='lk',
+                   help='System 1 of condition G: lk (default), template = colour template matching, nolk = ablation without LK (YOLO every --max-interval frames + constant-velocity prediction)')
+    p.add_argument('--condition',choices=['G','B'],default='G',
+                   help='G (default) = adaptive YOLO + System 1; B = baseline that runs full-frame YOLO on every processed frame (imgsz 960 only)')
+    p.add_argument('--method',choices=['bridge','forward'],default='bridge',
+                   help='fixed-lag output: bridge interpolation (default) or forward = causal output as is (use --lookahead 0)')
     p.add_argument('--rim',help='shot judgement: rim box x1,y1,x2,y2 in frame pixels')
     p.add_argument('--select-rim',action='store_true',help='shot judgement: drag a box around the rim on the first frame')
     a=p.parse_args()
     if (a.imgsz<32 or a.imgsz%32 or a.delay<0 or a.lookahead<0 or a.max_bridge<=0 or a.max_backlog<0
             or a.hold_margin<=0 or a.fps<=0 or a.display_scale<=0 or a.duration<0):
         p.error('Invalid settings')
-    if a.lookahead<a.max_bridge:p.error('--lookahead must be at least --max-bridge, or bridge cannot see its later anchor')
+    if a.condition=='B' and (a.frontend!='lk' or a.roi_imgsz or a.max_interval or a.max_yolo_hz or a.imgsz!=960):
+        p.error('--condition B runs full-frame YOLO on every frame at the val-selected imgsz 960; --frontend/--roi-*/--max-*/--imgsz are condition G options')
+    if a.method=='bridge' and a.lookahead<a.max_bridge:p.error('--lookahead must be at least --max-bridge, or bridge cannot see its later anchor')
     if a.lookahead+a.max_backlog>a.delay:p.error('--lookahead + --max-backlog must not exceed --delay, or results arrive after display time')
     if a.no_display and not a.record:p.error('--no-display needs --record, otherwise nothing is produced')
     if a.record_raw and not a.record:p.error('--record-raw needs --record')

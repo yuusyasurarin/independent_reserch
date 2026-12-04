@@ -1,5 +1,7 @@
 # バスケットボールのボール追跡研究
 
+後期の実験（追跡方式の比較、得点判定つきリアルタイム実行、魚眼カメラの撮影）は **[basketball_tracking_lastterm](basketball_tracking_lastterm/README.md)** から実行します。
+
 現在の実験・追加学習・評価は **[basketball_tracking_midterm](basketball_tracking_midterm/README.md)** に集約しています。YOLOv5s/mの追加学習済みモデルを使い、毎フレーム検出、間欠検出、KCF、LK、固定遅延による未来情報の利用を比較します。
 
 2026-10-29に構成を整理しました。旧KCF単独版、旧リアルタイム追跡版、旧YOLO/ByteTrack版、M1〜M6比較コードとその説明資料は削除しました。現在の実験で使うKCF・ByteTrack・LKの実装は `basketball_tracking_midterm/src/` に残っています。削除前のコードはGit履歴から参照できます。
@@ -7,9 +9,95 @@
 ## 研究の前提
 
 - 一般的な体育館で、持ち運べるPCを使って実行できるシステムを目指します。
+- 体育館ではPCに電源をつながず、バッテリーだけで動かします（2026-11-16に確認した前提）。
 - 主な対象は、中学生・高校生・大学生などのアマチュアのバスケットボールです。
 
 現在はボール追跡の精度と計算負荷を検証しています。実測の主な環境はRTX 3050 Ti Laptop GPU搭載PCですが、体育館での長時間運用や別の撮影条件への汎化は今後の検証対象です。
+
+## いまの状況（2026-11-16時点）
+
+研究を初めて見る人向けのまとめです。細かい条件や数値の根拠は、各項目のリンク先にあります。
+
+### この研究でやっていること
+
+体育館に置いたカメラの映像から、バスケットボールのボールの位置をコンピュータで追いかけます。最終的な目標は、カメラ2台でボールの3次元の位置を求め、シュートが入ったかどうかを自動で判定することです。高価な専用設備ではなく、持ち運べるノートPCで動くことを条件にしています。
+
+### ここまでの成果
+
+1. **ボールを見つけるAI（YOLOv5）を、自分たちの映像で追加学習しました。** 408枚の画像にボールの位置を付けて学習しています。
+2. **追跡方法を7種類（条件A〜G）比べ、最も良い方法を決めました。** 「YOLOで時々ボールを見つけ、その間は軽い計算で追いかけ、少し後の映像も使って位置を直す」方法（条件G）です。評価用の動画（experiment10、約84秒）では、ボールが見えている場面の82.47%で正しい位置を出せました（[比較結果](basketball_tracking_midterm/reports/2026-10-28-fixed-lag-comparison/README.md)）。
+3. **カメラの映像をその場で追跡するプログラムを作りました。** 画面には3秒遅れで結果を表示します。処理が間に合わないときは一部のコマの計算を省き、前後の結果から位置を補います（[説明](basketball_tracking_midterm/reports/2026-11-16-realtime-fixed-delay/README.md)）。
+4. **バッテリー駆動での性能を測り、体育館向けの暫定設定を決めました。** 体育館では電源をつなぎません。バッテリー駆動ではPCの処理が遅くなり、これまでの設定では半分以上のコマを省いていました。画像を少し小さくして処理する設定（入力サイズ704）にすると、省くコマが26〜30%に減り、正しい位置を出せた割合は79.02%でした（[実測結果](basketball_tracking_midterm/reports/2026-11-16-battery-operating-point/README.md)）。
+5. **3次元の位置と得点を求めるプログラムを一通り用意しました。** ただし、計算で作った仮のデータで動作を確かめただけです。実際の魚眼カメラと体育館ではまだ試していません。
+
+数値はすべて1本の動画（experiment10）での結果です。この動画は方法を考えるときにも使ったため、別の試合や体育館で同じ精度が出るかはまだ分かりません。
+
+### 使えるプログラム
+
+`basketball_tracking_midterm` のプログラムは、そのフォルダで `.\.venv\Scripts\python.exe scripts/<名前>` として実行します。「状態」の意味は、実証済み＝実際の映像やカメラで動作を確認、仮データのみ＝計算で作ったデータでのテストだけ、です。
+
+| やりたいこと | プログラム | 状態 |
+|---|---|---|
+| つながっているカメラの番号を調べる | `cameras.py`（1つ上の `d:\自主研究`） | 実証済み |
+| カメラ1台で録画する | `camera_video_recorder.py` | 実証済み |
+| カメラ2台で同時に録画する | `dual_camera_recorder.py` | 実際のカメラ2台では未確認 |
+| 学習用の画像を動画から取り出す | `prepare_cvat_dataset.py` | 実証済み |
+| YOLOv5を追加学習する | `basketball_tracking_midterm/colab/train_yolov5_colab.ipynb`（Google Colab） | 実証済み |
+| 録画で追跡方法を比べる | `scripts/run_experiment.py`、`scripts/run_fixed_lag.py`、`scripts/compare_fixed_lag.py` | 実証済み |
+| カメラの映像をその場で追跡する | `scripts/realtime_tracking.py` | 実証済み（カメラ1台） |
+| その場の追跡の精度を採点する | `scripts/evaluate_realtime_log.py` | 実証済み |
+| 今の電源状態で設定ごとの速度と精度を測る | `scripts/sweep_realtime.py` | 実証済み（2026-11-16追加） |
+| 魚眼レンズのゆがみを調べる | `scripts/fisheye_calibrate.py` | 仮データのみ |
+| カメラの位置と向きを求める | `scripts/court_pose.py` | 仮データのみ |
+| カメラ2台の結果から3次元の位置を求める | `scripts/triangulate_ball.py` | 仮データのみ |
+| 3次元の位置の誤差を測る | `scripts/evaluate_3d.py` | 仮データのみ（2026-11-16追加） |
+| シュートが入ったかを判定する | `scripts/score_detector.py` | 仮データのみ |
+
+体育館でその場の追跡を動かすときのコマンドです。終了は `q` か `Esc` です。
+
+```powershell
+Set-Location "D:\自主研究\independent_reserch\basketball_tracking_midterm"
+.\.venv\Scripts\python.exe scripts/realtime_tracking.py --camera-index 0 --width 1280 --height 720 --fps 30 --imgsz 704 --record results/realtime_sessions
+```
+
+### これからのタスク
+
+上から順に進めます。詳しい手順は [次の目標](#次の目標魚眼カメラ2台による3次元追跡と得点判定) にあります。
+
+| 順 | タスク | 必要なもの | 状態 |
+|---|---|---|---|
+| 1 | 魚眼カメラ2台で試合を録画する。同じ日にチェスボードとコートの基準点も撮る | 魚眼カメラ2台、チェスボード、メジャー | 未着手 |
+| 2 | 録画にボールの位置の正解を付ける（CVAT） | 1の録画 | 未着手 |
+| 3 | 魚眼の録画で追跡の精度を測る。足りなければ魚眼の画像でYOLOを追加学習する | 2の正解 | 未着手 |
+| 4 | バッテリー駆動のまま、魚眼の映像でその場の追跡を測る | 3の結果 | プログラムは用意済み |
+| 5 | カメラ2台の結果から3次元の位置を求め、誤差を測る | 1のチェスボードと基準点、座標の分かる場所に置いたボールの録画 | プログラムは用意済み |
+| 6 | シュートが入ったかを判定し、目で見た記録と比べる | 5の3次元の位置、得点時刻の記録 | プログラムは用意済み |
+
+1の撮影では、試合のほかに次の3つを必ず撮ります。これがないと5以降に進めません。
+
+- カメラごとのチェスボードの映像（レンズのゆがみを調べるため）
+- コートの角やラインが写った映像と、メジャーで測ったコートの寸法（カメラの位置を求めるため）
+- 座標が分かる場所（フリースローラインの上など）にボールを置いた映像（3次元の位置の誤差を測るため）
+
+### 課題
+
+| 課題 | 内容 | いま分かっていること |
+|---|---|---|
+| バッテリー駆動での処理速度 | 電源をつながないとPCの処理が遅くなり、30fpsの映像に追いつかない | 入力サイズ704で省くコマは26〜30%。0にはできていない。標準の960は同じ日の2回で結果が大きく違った |
+| バッテリーの持続時間 | 試合1本を通して動かせるか | 未測定。約10分の測定で残量が30%から19%に減った |
+| カメラ2台の同時処理 | 2台をその場で同時に追跡するプログラムがない。負荷はおよそ2倍になる | 3次元の計算は、いまは録画を後から処理する方式 |
+| 魚眼カメラでの検出 | 画面の端でボールがゆがみ、小さく写る | 未測定。追加学習が必要になる可能性がある |
+| 別の試合での精度 | 数値は1本の動画だけのもの | 別の試合・体育館では未確認 |
+| 3次元と得点判定の実証 | 実際のカメラでの誤差が分からない | 仮データでのテストのみ |
+| 2台の時刻合わせ | 2台の映像の時刻がずれると3次元の位置がずれる | 拍手などの合図を目で合わせる方法のみ |
+
+### 2026-11-16に追加したもの
+
+- **電源状態の記録**：その場の追跡を動かすたびに、電源（バッテリーかACか）、残量、GPUの動作クロックを結果に残します。バッテリーとACの結果を取り違えないためです。
+- **新しい評価指標**：「実際に計算したコマ」と「計算を省いて前後から補ったコマ」に分けた精度、1秒あたり実際に計算したコマ数（実測fps）、計算していない時間の最長を出します。
+- **設定ごとの測定プログラム**（`scripts/sweep_realtime.py`）：いまの電源状態のまま、複数の設定を順に測って表にします。
+- **3次元の位置の誤差を測るプログラム**（`scripts/evaluate_3d.py`）：座標が分かる場所に置いたボールで、推定とのずれをメートルで出します。
+- **バッテリー駆動の実測**：入力サイズ960、800、704、640を測り、暫定設定を704としました。
 
 ## 最初に読む資料
 
@@ -23,6 +111,7 @@
 | 固定遅延の方式・検出頻度・入力解像度の検討 | [条件Gの開発実験](basketball_tracking_midterm/reports/2026-10-27-condition-g/README.md) |
 | KCF・LKの成功と失敗 | [実動画による説明](basketball_tracking_midterm/reports/2026-10-28-tracking-explanation/README.md) |
 | カメラ入力を固定遅延3秒でリアルタイム追跡する | [リアルタイム固定遅延追跡の説明](basketball_tracking_midterm/reports/2026-11-16-realtime-fixed-delay/README.md) |
+| バッテリー駆動（体育館の条件）での速度と精度 | [バッテリー駆動での入力サイズの実測](basketball_tracking_midterm/reports/2026-11-16-battery-operating-point/README.md) |
 | ソフトウェアの出典とライセンス | [THIRD_PARTY.md](basketball_tracking_midterm/THIRD_PARTY.md) |
 | 残したもの・削除したもの | [構成整理の記録](docs/repository_cleanup_20261029.md) |
 
@@ -151,6 +240,8 @@ Set-Location basketball_tracking_midterm
 .\.venv\Scripts\python.exe scripts/realtime_tracking.py --camera-index 0 --width 1280 --height 720 --fps 30
 ```
 
+体育館ではバッテリー駆動で使うため、暫定設定として `--imgsz 704` を付けます。根拠と限界は [バッテリー駆動での入力サイズの実測](basketball_tracking_midterm/reports/2026-11-16-battery-operating-point/README.md) にあります。
+
 ## 次の目標：魚眼カメラ2台による3次元追跡と得点判定
 
 2026-11-16に決めた次の目標です。魚眼カメラ2台で試合を撮影し、コート座標系の3次元でボールを追跡して得点を判定します。手順は次の順番で進めます。各段階の「判断」を満たしてから次へ進み、満たさない場合は前の段階に戻ります。
@@ -225,7 +316,7 @@ python prepare_cvat_dataset.py --names fisheye_game01_cam1 fisheye_game01_cam2 -
 .\.venv\Scripts\python.exe scripts/realtime_tracking.py --config configs/experiment_fisheye.json --camera-index 0 --record results/realtime_fisheye
 ```
 
-判断：AC電源で間引き率が数%以下、表示遅延が3.0秒に保たれ、TSRが3の録画評価と同程度であること。2台を同時にリアルタイム処理するプログラムはまだなく、5の三角測量は録画・ログに対する後処理です。GPU1枚で2台分の処理が30fpsに収まるかは、この段階で処理fpsを見て判断します。
+判断：体育館と同じバッテリー駆動で測り、表示遅延が3.0秒に保たれ、TSRが3の録画評価からどれだけ下がるかを記録すること。設定は `scripts/sweep_realtime.py --config configs/experiment_fisheye.json` で入力サイズを変えて測り、間引き率と精度の両方を見て決めます。experiment10では入力サイズ704が暫定設定です（間引き率26〜30%、TSR@0.5＝79.02%）。2台を同時にリアルタイム処理するプログラムはまだなく、5の三角測量は録画・ログに対する後処理です。GPU1枚で2台分の処理が30fpsに収まるかは、この段階で処理fpsを見て判断します。
 
 ### 5. 2台の映像から3次元座標で追跡する
 
@@ -245,7 +336,7 @@ python prepare_cvat_dataset.py --names fisheye_game01_cam1 fisheye_game01_cam2 -
 .\.venv\Scripts\python.exe scripts/triangulate_ball.py --track-a results/fisheye_g/<run_cam1>/tracking.jsonl --camera-a configs/cameras/cam1_fisheye.json --pose-a configs/cameras/cam1_pose.json --track-b results/fisheye_g/<run_cam2>/tracking.jsonl --camera-b configs/cameras/cam2_fisheye.json --pose-b configs/cameras/cam2_pose.json --offset-s 0.033 --output results/fisheye_3d/game01.csv
 ```
 
-判断：`court_pose.py solve` の再投影誤差が数px以下、`triangulate_ball.py` の残差の中央値が数px、2本の視線の角度が20°以上あること。精度の実測は、ボールをフリースローライン上やリング上など座標の分かる場所に置いた静止フレームで行い、推定座標との差を記録します。残差が大きいときは時刻ずれ、クリック点、コート寸法の順に疑います。
+判断：`court_pose.py solve` の再投影誤差が数px以下、`triangulate_ball.py` の残差の中央値が数px、2本の視線の角度が20°以上あること。精度の実測は、ボールをフリースローライン上やリング上など座標の分かる場所に置いた映像で行います。置いた場所の座標と時間帯をCSV（`label,start_s,end_s,x,y,z`）に書き、`scripts/evaluate_3d.py --trajectory results/fisheye_3d/game01.csv --references data/fisheye_game01_references.csv --output results/fisheye_3d/game01_accuracy.json` で推定座標との差（m）を記録します。残差が大きいときは時刻ずれ、クリック点、コート寸法の順に疑います。
 
 ### 6. 座標データから得点判定を行う
 

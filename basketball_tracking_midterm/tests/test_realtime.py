@@ -9,7 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.adaptive_tracking import AdaptiveBallPolicy
 from src.common import center
 from src.lag_tracking import FixedLagBall
-from src.realtime import DelayedOutputStore, TrackingWorker, placeholder
+from src.realtime import DelayedOutputStore, TrackingWorker, accuracy_by_processing, placeholder
 
 
 FPS=30
@@ -54,6 +54,21 @@ class WorkerTests(unittest.TestCase):
         self.assertTrue(all(o['processed'] for o in emitted))
         self.assertTrue(all(o['bbox'] is not None for o in emitted[:48]))
         self.assertLessEqual(worker.recent_yolo_hz(),15)
+
+    def test_condition_b_runs_yolo_on_every_frame(self):
+        from src.tracking import TrackingPolicy
+        clock=FakeClock();scene=Scene();holder={}
+        cfg=dict(confidence=.25,candidate_conf=.001,max_age_s=.3,detect_interval=3,adaptive={})
+        worker=TrackingWorker(TrackingPolicy('B',cfg,FPS),FixedLagBall(FPS,240,160,0.,'forward'),
+                              lambda image:holder['detect'](image),FPS,1.,clock)
+        emitted=[]
+        for i in range(45):
+            t=i/FPS;clock.now=t+.005;holder['detect']=scene.detector(i)
+            emitted+=worker.step(i,t,scene.frame(i),newer_waiting=False)
+        self.assertEqual([o['frame_id'] for o in emitted],list(range(45)))  # no lookahead
+        self.assertEqual(worker.counters['yolo_calls'],45)
+        self.assertTrue(all(o['source']=='YOLO' for o in emitted))
+        self.assertAlmostEqual(worker.recent_yolo_hz(),30.)
 
     def test_stale_frame_is_dropped_only_when_a_newer_frame_waits(self):
         clock=FakeClock();scene=Scene()
@@ -123,6 +138,26 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(store.release(0),[])
         self.assertNotIn(0,store.results)
         with self.assertRaises(ValueError):DelayedOutputStore(3.,3.)
+
+
+class AccuracyByProcessingTests(unittest.TestCase):
+    def test_splits_measured_skipped_and_missing_frames(self):
+        row=lambda i,eligible,output,ok:dict(frame_id=i,eligible=int(eligible),output=int(output),
+            success_05=int(ok) if eligible else None,success_03=int(ok) if eligible else None)
+        per_frame=[row(0,True,True,True),row(1,True,True,False),row(2,True,True,True),row(3,True,False,False),
+                   row(4,False,True,False),row(5,True,True,True)]
+        flags={0:True,1:False,2:False,3:False,4:True,5:None}
+        r=accuracy_by_processing(per_frame,flags,FPS)
+        self.assertEqual((r['processed']['frames'],r['processed']['visible_frames'],r['processed']['tsr_iou_05']),(2,1,1.))
+        self.assertEqual((r['skipped']['visible_frames'],r['skipped']['tsr_iou_05']),(3,1/3))
+        self.assertAlmostEqual(r['skipped']['output_rate_visible'],2/3)
+        self.assertEqual(r['no_result']['frames'],1)
+        self.assertAlmostEqual(r['measured_fraction'],2/6);self.assertAlmostEqual(r['effective_measurement_fps'],10.)
+        self.assertAlmostEqual(r['longest_unmeasured_s'],3/FPS)
+
+    def test_empty_groups_report_none_not_zero(self):
+        r=accuracy_by_processing([dict(frame_id=0,eligible=1,output=1,success_05=1,success_03=1)],{0:True},FPS)
+        self.assertIsNone(r['skipped']['tsr_iou_05']);self.assertEqual(r['longest_unmeasured_s'],0.)
 
 
 if __name__=='__main__':unittest.main()
