@@ -64,6 +64,40 @@ class PairTests(unittest.TestCase):
         self.assertEqual(len(pair(a, b, max_diff_s=.002, offset_s=.010)), 5)
 
 
+class ShotEvaluationTests(unittest.TestCase):
+    def test_one_to_one_matching_and_scores(self):
+        from shot.evaluate_realtime_shots import match, score
+        events = [dict(start_frame=100, frame_id=130, result="made"),
+                  dict(start_frame=400, frame_id=430, result="miss"),
+                  dict(start_frame=900, frame_id=920, result="miss")]   # 正解なし（誤検出）
+        labels = [dict(frame=125, result="made"), dict(frame=440, result="made"),  # 440 は幅15以内
+                  dict(frame=700, result="miss")]                          # 見落とし
+        pairs = match(events, labels, 15)
+        self.assertEqual(pairs, [(0, 0), (1, 1)])
+        s = score(events, labels, pairs)
+        self.assertAlmostEqual(s["attempt_precision"], 2/3)
+        self.assertAlmostEqual(s["attempt_recall"], 2/3)
+        self.assertAlmostEqual(s["outcome_accuracy"], 1/2)
+        self.assertAlmostEqual(s["end_to_end_accuracy"], 1/3)
+        self.assertEqual(s["made_count_error"], 1-2)
+
+    def test_each_label_is_used_once(self):
+        from shot.evaluate_realtime_shots import match
+        events = [dict(start_frame=100, frame_id=130, result="made"), dict(start_frame=110, frame_id=140, result="made")]
+        self.assertEqual(len(match(events, [dict(frame=120, result="made")], 15)), 1)
+
+
+class BoxCheckTests(unittest.TestCase):
+    def test_rates_use_only_frames_with_a_visible_ball(self):
+        from tracking.check_boxes import summarize
+        answers = {0: "on_ball", 1: "on_ball", 2: "wrong_place", 3: "no_box", 4: "ball_not_visible", 5: "ball_not_visible"}
+        frames = {4: dict(bbox=[0, 0, 1, 1]), 5: dict(bbox=None)}
+        r = summarize(answers, frames)
+        self.assertEqual(r["visible"], 4)
+        self.assertAlmostEqual(r["on_ball_rate"], .5)
+        self.assertAlmostEqual(r["box_when_ball_not_visible_rate"], .5)
+
+
 class DevicePathTests(unittest.TestCase):
     def test_composite_device_path(self):
         path = r"\\?\usb#vid_045e&pid_0c1e&mi_00#6&2b18d1a0&0&0000#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\global"

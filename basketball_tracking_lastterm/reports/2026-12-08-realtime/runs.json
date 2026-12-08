@@ -1,0 +1,2196 @@
+[
+ {
+  "kind": "realtime_tracking",
+  "method": "roi30",
+  "run": "realtime_20261208T083812595740Z",
+  "start_jst": "17:38:12",
+  "camera_index": 0,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "ac",
+  "battery_start": 41,
+  "session_json": true,
+  "frames_logged": 3216,
+  "bad_lines": 0,
+  "logged_seconds": 107.9,
+  "capture_fps": 29.8,
+  "interval_ms_median": 32.4,
+  "interval_ms_p95": 46.9,
+  "interval_ms_max": 89.2,
+  "gaps_over_50ms": 58,
+  "missing_results": 0,
+  "drop_rate": 0.0,
+  "yolo_per_s": 29.81,
+  "ball_output_rate": 0.0152,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.547,
+  "result_margin_min": 2.158,
+  "rim": null,
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "none": 3167,
+   "G_bridge": 30,
+   "LK": 19
+  },
+  "session": {
+   "session_seconds": 111.52420059999713,
+   "captured": 3305,
+   "displayed": 3216,
+   "drop_rate": 0.0,
+   "processing_ms_median": 31.826700003875885,
+   "processing_ms_p95": 40.63731999922307,
+   "yolo_calls": 3305,
+   "power_end": {
+    "source": "ac",
+    "battery_percent": 40,
+    "gpu": {
+     "clock_mhz": 1500.0,
+     "max_clock_mhz": 2100.0,
+     "pstate": "P3",
+     "temperature_c": 64.0
+    },
+    "battery_saver": false
+   },
+   "shots": null
+  },
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 3216,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_tracking",
+  "method": "roi30",
+  "run": "realtime_20261208T084932506995Z",
+  "start_jst": "17:49:32",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "ac",
+  "battery_start": 45,
+  "session_json": false,
+  "frames_logged": 4153,
+  "bad_lines": 0,
+  "logged_seconds": 138.2,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.1,
+  "interval_ms_p95": 47.8,
+  "interval_ms_max": 76.3,
+  "gaps_over_50ms": 66,
+  "missing_results": 0,
+  "drop_rate": 0.0,
+  "yolo_per_s": 30.05,
+  "ball_output_rate": 0.0123,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.561,
+  "result_margin_min": 2.28,
+  "rim": null,
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "none": 4102,
+   "G_bridge": 40,
+   "motion_prediction": 8,
+   "LK": 3
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 4153,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_tracking",
+  "method": "template",
+  "run": "realtime_20261208T085414770823Z",
+  "start_jst": "17:54:14",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "ac",
+  "battery_start": 45,
+  "session_json": false,
+  "frames_logged": 1204,
+  "bad_lines": 0,
+  "logged_seconds": 40.0,
+  "capture_fps": 30.05,
+  "interval_ms_median": 32.3,
+  "interval_ms_p95": 47.4,
+  "interval_ms_max": 55.9,
+  "gaps_over_50ms": 22,
+  "missing_results": 0,
+  "drop_rate": 0.0,
+  "yolo_per_s": 10.27,
+  "ball_output_rate": 0.1561,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.574,
+  "result_margin_min": 2.438,
+  "rim": null,
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "none": 1016,
+   "G_bridge": 154,
+   "LK": 28,
+   "motion_prediction": 6
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 1204,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "roi30",
+  "run": "realtime_20261208T085749943339Z",
+  "start_jst": "17:57:49",
+  "camera_index": 0,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "ac",
+  "battery_start": 46,
+  "session_json": false,
+  "frames_logged": 723,
+  "bad_lines": 0,
+  "logged_seconds": 24.3,
+  "capture_fps": 29.73,
+  "interval_ms_median": 32.5,
+  "interval_ms_p95": 46.6,
+  "interval_ms_max": 59.8,
+  "gaps_over_50ms": 13,
+  "missing_results": 0,
+  "drop_rate": 0.0,
+  "yolo_per_s": 29.77,
+  "ball_output_rate": 0.0,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.561,
+  "result_margin_min": 2.447,
+  "rim": [
+   470.0,
+   345.0,
+   908.0,
+   447.0
+  ],
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "none": 723
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 723,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "roi30",
+  "run": "realtime_20261208T085935143925Z",
+  "start_jst": "17:59:35",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 45,
+  "session_json": false,
+  "frames_logged": 162,
+  "bad_lines": 0,
+  "logged_seconds": 5.3,
+  "capture_fps": 30.18,
+  "interval_ms_median": 32.1,
+  "interval_ms_p95": 47.1,
+  "interval_ms_max": 53.3,
+  "gaps_over_50ms": 2,
+  "missing_results": 0,
+  "drop_rate": 0.642,
+  "yolo_per_s": 10.87,
+  "ball_output_rate": 0.0,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.543,
+  "result_margin_min": 1.484,
+  "rim": [
+   215.0,
+   270.0,
+   955.0,
+   369.0
+  ],
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "none": 58,
+   "dropped": 104
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 162,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_tracking",
+  "method": "template",
+  "run": "realtime_20261208T090218319871Z",
+  "start_jst": "18:02:18",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 43,
+  "session_json": true,
+  "frames_logged": 165,
+  "bad_lines": 0,
+  "logged_seconds": 5.4,
+  "capture_fps": 30.18,
+  "interval_ms_median": 32.2,
+  "interval_ms_p95": 47.1,
+  "interval_ms_max": 70.6,
+  "gaps_over_50ms": 1,
+  "missing_results": 0,
+  "drop_rate": 0.0,
+  "yolo_per_s": 10.12,
+  "ball_output_rate": 0.0,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.113,
+  "result_margin_min": 1.747,
+  "rim": null,
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "none": 165
+  },
+  "session": {
+   "session_seconds": 9.071745900000678,
+   "captured": 229,
+   "displayed": 165,
+   "drop_rate": 0.026200873362445413,
+   "processing_ms_median": 0.9433999948669225,
+   "processing_ms_p95": 113.05735000423738,
+   "yolo_calls": 77,
+   "power_end": {
+    "source": "battery",
+    "battery_percent": 43,
+    "gpu": {
+     "clock_mhz": 1732.0,
+     "max_clock_mhz": 2100.0,
+     "pstate": "P5",
+     "temperature_c": 46.0
+    },
+    "battery_saver": false
+   },
+   "shots": null
+  },
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 165,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_tracking",
+  "method": "template",
+  "run": "realtime_20261208T090326838424Z",
+  "start_jst": "18:03:26",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "ac",
+  "battery_start": 43,
+  "session_json": false,
+  "frames_logged": 1399,
+  "bad_lines": 0,
+  "logged_seconds": 46.5,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.1,
+  "interval_ms_p95": 47.7,
+  "interval_ms_max": 52.3,
+  "gaps_over_50ms": 2,
+  "missing_results": 0,
+  "drop_rate": 0.2795,
+  "yolo_per_s": 9.95,
+  "ball_output_rate": 0.0136,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.677,
+  "result_margin_min": 1.488,
+  "rim": null,
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "none": 992,
+   "G_bridge": 12,
+   "LK": 5,
+   "motion_prediction": 2,
+   "dropped": 388
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 1399,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_tracking",
+  "method": "template",
+  "run": "realtime_20261208T100556173688Z",
+  "start_jst": "19:05:56",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 41,
+  "session_json": false,
+  "frames_logged": 1915,
+  "bad_lines": 0,
+  "logged_seconds": 63.7,
+  "capture_fps": 30.05,
+  "interval_ms_median": 32.2,
+  "interval_ms_p95": 47.0,
+  "interval_ms_max": 62.6,
+  "gaps_over_50ms": 30,
+  "missing_results": 0,
+  "drop_rate": 0.1044,
+  "yolo_per_s": 10.71,
+  "ball_output_rate": 0.4762,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.517,
+  "result_margin_min": 1.433,
+  "rim": null,
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "none": 973,
+   "G_bridge": 800,
+   "LK": 103,
+   "motion_prediction": 9,
+   "dropped": 30
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 1915,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_tracking",
+  "method": "roi30",
+  "run": "realtime_20261208T100810942232Z",
+  "start_jst": "19:08:10",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 39,
+  "session_json": false,
+  "frames_logged": 6306,
+  "bad_lines": 0,
+  "logged_seconds": 209.9,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.2,
+  "interval_ms_p95": 47.3,
+  "interval_ms_max": 57.4,
+  "gaps_over_50ms": 44,
+  "missing_results": 0,
+  "drop_rate": 0.0449,
+  "yolo_per_s": 28.7,
+  "ball_output_rate": 0.6318,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.608,
+  "result_margin_min": 1.536,
+  "rim": null,
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "G_bridge": 3809,
+   "LK": 130,
+   "none": 2074,
+   "motion_prediction": 45,
+   "dropped": 248
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 6306,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_tracking",
+  "method": "roi30",
+  "run": "realtime_20261208T101219914910Z",
+  "start_jst": "19:12:19",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 33,
+  "session_json": false,
+  "frames_logged": 3195,
+  "bad_lines": 0,
+  "logged_seconds": 106.3,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.2,
+  "interval_ms_p95": 47.1,
+  "interval_ms_max": 55.3,
+  "gaps_over_50ms": 26,
+  "missing_results": 0,
+  "drop_rate": 0.0545,
+  "yolo_per_s": 28.42,
+  "ball_output_rate": 0.4526,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.599,
+  "result_margin_min": 1.543,
+  "rim": null,
+  "shots": 0,
+  "made": 0,
+  "missed": 0,
+  "sources": {
+   "G_bridge": 1334,
+   "LK": 96,
+   "none": 1587,
+   "motion_prediction": 16,
+   "dropped": 162
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 3195,
+   "fps": 30.0
+  },
+  "shot_events": []
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "roi30",
+  "run": "realtime_20261208T101516724907Z",
+  "start_jst": "19:15:16",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 30,
+  "session_json": false,
+  "frames_logged": 3860,
+  "bad_lines": 0,
+  "logged_seconds": 128.4,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.2,
+  "interval_ms_p95": 47.2,
+  "interval_ms_max": 54.5,
+  "gaps_over_50ms": 37,
+  "missing_results": 0,
+  "drop_rate": 0.0347,
+  "yolo_per_s": 29.01,
+  "ball_output_rate": 0.5593,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.714,
+  "result_margin_min": 1.539,
+  "rim": [
+   688.0,
+   269.0,
+   739.0,
+   290.0
+  ],
+  "shots": 1,
+  "made": 1,
+  "missed": 0,
+  "sources": {
+   "G_bridge": 2037,
+   "motion_prediction": 14,
+   "none": 1572,
+   "LK": 108,
+   "dropped": 129
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 3860,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 958,
+    "time_s": 31.933333333333334,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 919,
+    "crossed_frame": 953,
+    "min_rim_distance_px": 0.954008483886696
+   }
+  ]
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "roi30",
+  "run": "realtime_20261208T101858781776Z",
+  "start_jst": "19:18:58",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 25,
+  "session_json": false,
+  "frames_logged": 1900,
+  "bad_lines": 0,
+  "logged_seconds": 63.2,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.1,
+  "interval_ms_p95": 47.4,
+  "interval_ms_max": 53.5,
+  "gaps_over_50ms": 23,
+  "missing_results": 0,
+  "drop_rate": 0.0684,
+  "yolo_per_s": 28.0,
+  "ball_output_rate": 0.1932,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.593,
+  "result_margin_min": 1.539,
+  "rim": [
+   690.0,
+   270.0,
+   741.0,
+   291.0
+  ],
+  "shots": 1,
+  "made": 1,
+  "missed": 0,
+  "sources": {
+   "none": 1403,
+   "G_bridge": 307,
+   "motion_prediction": 14,
+   "LK": 46,
+   "dropped": 130
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 1900,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 1350,
+    "time_s": 45.0,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 1331,
+    "crossed_frame": 1344,
+    "min_rim_distance_px": 3.8569132486978788
+   }
+  ]
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "roi30",
+  "run": "realtime_20261208T102050490351Z",
+  "start_jst": "19:20:50",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 22,
+  "session_json": false,
+  "frames_logged": 10505,
+  "bad_lines": 0,
+  "logged_seconds": 349.7,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.2,
+  "interval_ms_p95": 47.1,
+  "interval_ms_max": 64.3,
+  "gaps_over_50ms": 117,
+  "missing_results": 0,
+  "drop_rate": 0.3468,
+  "yolo_per_s": 19.62,
+  "ball_output_rate": 0.3369,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.585,
+  "result_margin_min": 1.458,
+  "rim": [
+   587.0,
+   295.0,
+   638.0,
+   314.0
+  ],
+  "shots": 9,
+  "made": 4,
+  "missed": 5,
+  "sources": {
+   "G_bridge": 3385,
+   "motion_prediction": 45,
+   "none": 4014,
+   "LK": 109,
+   "dropped": 2952
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 10505,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 161,
+    "time_s": 5.366666666666666,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 142,
+    "crossed_frame": 158,
+    "min_rim_distance_px": 0.01827239990234375
+   },
+   {
+    "frame_id": 264,
+    "time_s": 8.8,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 229,
+    "crossed_frame": null,
+    "min_rim_distance_px": 11.948470421379833
+   },
+   {
+    "frame_id": 1571,
+    "time_s": 52.36666666666667,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 1539,
+    "crossed_frame": null,
+    "min_rim_distance_px": 12.778410512471373
+   },
+   {
+    "frame_id": 2235,
+    "time_s": 74.5,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 2212,
+    "crossed_frame": 2231,
+    "min_rim_distance_px": 2.0305379231770644
+   },
+   {
+    "frame_id": 3451,
+    "time_s": 115.03333333333333,
+    "result": "miss",
+    "reason": "dropped_beside_rim",
+    "start_frame": 3432,
+    "crossed_frame": 3449,
+    "min_rim_distance_px": 5.787868239388066
+   },
+   {
+    "frame_id": 3989,
+    "time_s": 132.96666666666667,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 3978,
+    "crossed_frame": 3987,
+    "min_rim_distance_px": 7.73272787411785
+   },
+   {
+    "frame_id": 6818,
+    "time_s": 227.26666666666668,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 6794,
+    "crossed_frame": null,
+    "min_rim_distance_px": 15.164687353089422
+   },
+   {
+    "frame_id": 7531,
+    "time_s": 251.03333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 7504,
+    "crossed_frame": 7527,
+    "min_rim_distance_px": 1.5299886067708144
+   },
+   {
+    "frame_id": 9400,
+    "time_s": 313.3333333333333,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 9359,
+    "crossed_frame": null,
+    "min_rim_distance_px": 22.42218017578125
+   }
+  ]
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "roi30",
+  "run": "realtime_20261208T102810736759Z",
+  "start_jst": "19:28:10",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "ac",
+  "battery_start": 13,
+  "session_json": false,
+  "frames_logged": 3029,
+  "bad_lines": 0,
+  "logged_seconds": 100.8,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.1,
+  "interval_ms_p95": 48.3,
+  "interval_ms_max": 56.3,
+  "gaps_over_50ms": 97,
+  "missing_results": 0,
+  "drop_rate": 0.0,
+  "yolo_per_s": 30.05,
+  "ball_output_rate": 0.936,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.576,
+  "result_margin_min": 2.514,
+  "rim": [
+   587.0,
+   288.0,
+   643.0,
+   310.0
+  ],
+  "shots": 6,
+  "made": 4,
+  "missed": 2,
+  "sources": {
+   "G_bridge": 2779,
+   "LK": 37,
+   "none": 194,
+   "motion_prediction": 19
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 3029,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 103,
+    "time_s": 3.433333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 67,
+    "crossed_frame": 101,
+    "min_rim_distance_px": 3.4383188883463163
+   },
+   {
+    "frame_id": 707,
+    "time_s": 23.566666666666666,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 671,
+    "crossed_frame": 705,
+    "min_rim_distance_px": 0.1646270751953125
+   },
+   {
+    "frame_id": 873,
+    "time_s": 29.1,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 838,
+    "crossed_frame": null,
+    "min_rim_distance_px": 9.9334716796875
+   },
+   {
+    "frame_id": 1478,
+    "time_s": 49.266666666666666,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 1467,
+    "crossed_frame": 1476,
+    "min_rim_distance_px": 0.1882171630859375
+   },
+   {
+    "frame_id": 1959,
+    "time_s": 65.3,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 1945,
+    "crossed_frame": 1955,
+    "min_rim_distance_px": 1.353729248046875
+   },
+   {
+    "frame_id": 2989,
+    "time_s": 99.63333333333334,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 2953,
+    "crossed_frame": null,
+    "min_rim_distance_px": 32.713783264160156
+   }
+  ]
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "g",
+  "run": "realtime_20261208T103347056765Z",
+  "start_jst": "19:33:47",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "ac",
+  "battery_start": 19,
+  "session_json": false,
+  "frames_logged": 14249,
+  "bad_lines": 0,
+  "logged_seconds": 474.3,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.3,
+  "interval_ms_p95": 47.3,
+  "interval_ms_max": 58.0,
+  "gaps_over_50ms": 305,
+  "missing_results": 0,
+  "drop_rate": 0.0,
+  "yolo_per_s": 11.4,
+  "ball_output_rate": 0.4278,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.578,
+  "result_margin_min": 2.427,
+  "rim": [
+   591.0,
+   292.0,
+   634.0,
+   304.0
+  ],
+  "shots": 17,
+  "made": 8,
+  "missed": 9,
+  "sources": {
+   "G_bridge": 5632,
+   "motion_prediction": 72,
+   "LK": 392,
+   "none": 8153
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 14249,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 427,
+    "time_s": 14.233333333333333,
+    "result": "miss",
+    "reason": "bounced_sideways",
+    "start_frame": 396,
+    "crossed_frame": 426,
+    "min_rim_distance_px": 3.3335037231445312
+   },
+   {
+    "frame_id": 661,
+    "time_s": 22.033333333333335,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 635,
+    "crossed_frame": null,
+    "min_rim_distance_px": 16.082748413085938
+   },
+   {
+    "frame_id": 826,
+    "time_s": 27.533333333333335,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 799,
+    "crossed_frame": null,
+    "min_rim_distance_px": 10.458984375
+   },
+   {
+    "frame_id": 1369,
+    "time_s": 45.63333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 1351,
+    "crossed_frame": 1365,
+    "min_rim_distance_px": 1.2602183024088731
+   },
+   {
+    "frame_id": 1988,
+    "time_s": 66.26666666666667,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 1970,
+    "crossed_frame": null,
+    "min_rim_distance_px": 13.942255277074828
+   },
+   {
+    "frame_id": 2995,
+    "time_s": 99.83333333333333,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 2975,
+    "crossed_frame": null,
+    "min_rim_distance_px": 27.555132879514268
+   },
+   {
+    "frame_id": 3437,
+    "time_s": 114.56666666666666,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 3430,
+    "crossed_frame": null,
+    "min_rim_distance_px": 13.42586166840438
+   },
+   {
+    "frame_id": 5255,
+    "time_s": 175.16666666666666,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 5227,
+    "crossed_frame": null,
+    "min_rim_distance_px": 16.580673217773438
+   },
+   {
+    "frame_id": 5942,
+    "time_s": 198.06666666666666,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 5923,
+    "crossed_frame": 5938,
+    "min_rim_distance_px": 2.226226806640625
+   },
+   {
+    "frame_id": 7526,
+    "time_s": 250.86666666666667,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 7506,
+    "crossed_frame": 7520,
+    "min_rim_distance_px": 1.2499593098958712
+   },
+   {
+    "frame_id": 8654,
+    "time_s": 288.46666666666664,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 8635,
+    "crossed_frame": 8650,
+    "min_rim_distance_px": 2.103912353515625
+   },
+   {
+    "frame_id": 10500,
+    "time_s": 350.0,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 10489,
+    "crossed_frame": 10497,
+    "min_rim_distance_px": 0.9534988403320312
+   },
+   {
+    "frame_id": 11073,
+    "time_s": 369.1,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 11071,
+    "crossed_frame": null,
+    "min_rim_distance_px": 7.33467804122667
+   },
+   {
+    "frame_id": 11159,
+    "time_s": 371.96666666666664,
+    "result": "miss",
+    "reason": "bounced_sideways",
+    "start_frame": 11138,
+    "crossed_frame": 11153,
+    "min_rim_distance_px": 4.517360682025718
+   },
+   {
+    "frame_id": 11942,
+    "time_s": 398.06666666666666,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 11913,
+    "crossed_frame": 11934,
+    "min_rim_distance_px": 1.5748875935872206
+   },
+   {
+    "frame_id": 12271,
+    "time_s": 409.03333333333336,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 12240,
+    "crossed_frame": 12267,
+    "min_rim_distance_px": 1.585540771484375
+   },
+   {
+    "frame_id": 14059,
+    "time_s": 468.6333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 14032,
+    "crossed_frame": 14056,
+    "min_rim_distance_px": 1.224165174696168
+   }
+  ]
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "template",
+  "run": "realtime_20261208T104458394917Z",
+  "start_jst": "19:44:58",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "ac",
+  "battery_start": 29,
+  "session_json": false,
+  "frames_logged": 11440,
+  "bad_lines": 0,
+  "logged_seconds": 380.8,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.3,
+  "interval_ms_p95": 47.3,
+  "interval_ms_max": 56.6,
+  "gaps_over_50ms": 235,
+  "missing_results": 0,
+  "drop_rate": 0.0,
+  "yolo_per_s": 11.05,
+  "ball_output_rate": 0.3804,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.576,
+  "result_margin_min": 2.21,
+  "rim": [
+   587.0,
+   290.0,
+   634.0,
+   309.0
+  ],
+  "shots": 19,
+  "made": 11,
+  "missed": 8,
+  "sources": {
+   "G_bridge": 3949,
+   "none": 7088,
+   "LK": 352,
+   "motion_prediction": 51
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 11440,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 1473,
+    "time_s": 49.1,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 1448,
+    "crossed_frame": 1467,
+    "min_rim_distance_px": 0.9249114990234375
+   },
+   {
+    "frame_id": 2445,
+    "time_s": 81.5,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 2411,
+    "crossed_frame": 2441,
+    "min_rim_distance_px": 0.9229278564453125
+   },
+   {
+    "frame_id": 3038,
+    "time_s": 101.26666666666667,
+    "result": "miss",
+    "reason": "bounced_sideways",
+    "start_frame": 3010,
+    "crossed_frame": 3038,
+    "min_rim_distance_px": 14.248199462890625
+   },
+   {
+    "frame_id": 3063,
+    "time_s": 102.1,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 3043,
+    "crossed_frame": 3063,
+    "min_rim_distance_px": 10.607811426123481
+   },
+   {
+    "frame_id": 3573,
+    "time_s": 119.1,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 3531,
+    "crossed_frame": null,
+    "min_rim_distance_px": 10.058380126953125
+   },
+   {
+    "frame_id": 3697,
+    "time_s": 123.23333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 3676,
+    "crossed_frame": 3693,
+    "min_rim_distance_px": 6.902719037478853
+   },
+   {
+    "frame_id": 4333,
+    "time_s": 144.43333333333334,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 4297,
+    "crossed_frame": null,
+    "min_rim_distance_px": 4.622283935546875
+   },
+   {
+    "frame_id": 5658,
+    "time_s": 188.6,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 5632,
+    "crossed_frame": 5652,
+    "min_rim_distance_px": 0.02143605550133998
+   },
+   {
+    "frame_id": 5840,
+    "time_s": 194.66666666666666,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 5818,
+    "crossed_frame": null,
+    "min_rim_distance_px": 14.650497436523438
+   },
+   {
+    "frame_id": 5851,
+    "time_s": 195.03333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 5846,
+    "crossed_frame": 5847,
+    "min_rim_distance_px": 1.382659912109375
+   },
+   {
+    "frame_id": 6434,
+    "time_s": 214.46666666666667,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 6408,
+    "crossed_frame": 6427,
+    "min_rim_distance_px": 0.7312774658203125
+   },
+   {
+    "frame_id": 7305,
+    "time_s": 243.5,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 7279,
+    "crossed_frame": 7302,
+    "min_rim_distance_px": 3.399592081705748
+   },
+   {
+    "frame_id": 7868,
+    "time_s": 262.26666666666665,
+    "result": "miss",
+    "reason": "bounced_sideways",
+    "start_frame": 7849,
+    "crossed_frame": 7868,
+    "min_rim_distance_px": 10.993484497070312
+   },
+   {
+    "frame_id": 7891,
+    "time_s": 263.03333333333336,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 7882,
+    "crossed_frame": 7888,
+    "min_rim_distance_px": 1.1589508056640625
+   },
+   {
+    "frame_id": 8028,
+    "time_s": 267.6,
+    "result": "miss",
+    "reason": "dropped_beside_rim",
+    "start_frame": 8008,
+    "crossed_frame": 8026,
+    "min_rim_distance_px": 4.304601033528627
+   },
+   {
+    "frame_id": 8221,
+    "time_s": 274.03333333333336,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 8185,
+    "crossed_frame": 8212,
+    "min_rim_distance_px": 0.6112823486328125
+   },
+   {
+    "frame_id": 9157,
+    "time_s": 305.23333333333335,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 9129,
+    "crossed_frame": 9147,
+    "min_rim_distance_px": 0.6029018825954608
+   },
+   {
+    "frame_id": 10324,
+    "time_s": 344.1333333333333,
+    "result": "miss",
+    "reason": "dropped_beside_rim",
+    "start_frame": 10305,
+    "crossed_frame": 10321,
+    "min_rim_distance_px": 4.969890068012084
+   },
+   {
+    "frame_id": 11401,
+    "time_s": 380.03333333333336,
+    "result": "miss",
+    "reason": "left_near_rim",
+    "start_frame": 11384,
+    "crossed_frame": null,
+    "min_rim_distance_px": 20.34950683073113
+   }
+  ]
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "b",
+  "run": "realtime_20261208T105257333838Z",
+  "start_jst": "19:52:57",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "ac",
+  "battery_start": 36,
+  "session_json": true,
+  "frames_logged": 6757,
+  "bad_lines": 0,
+  "logged_seconds": 227.8,
+  "capture_fps": 29.66,
+  "interval_ms_median": 32.0,
+  "interval_ms_p95": 48.8,
+  "interval_ms_max": 1000.7,
+  "gaps_over_50ms": 181,
+  "missing_results": 0,
+  "drop_rate": 0.0,
+  "yolo_per_s": 29.66,
+  "ball_output_rate": 0.2852,
+  "display_delay_median": 3.001,
+  "result_margin_median": 2.974,
+  "result_margin_min": 2.884,
+  "rim": [
+   589.0,
+   290.0,
+   630.0,
+   304.0
+  ],
+  "shots": 7,
+  "made": 2,
+  "missed": 5,
+  "sources": {
+   "none": 4830,
+   "YOLO": 1927
+  },
+  "session": {
+   "session_seconds": 230.89918559999933,
+   "captured": 6757,
+   "displayed": 6755,
+   "drop_rate": 0.0,
+   "processing_ms_median": 25.782900003832765,
+   "processing_ms_p95": 31.287819996941835,
+   "yolo_calls": 6757,
+   "power_end": {
+    "source": "ac",
+    "battery_percent": 35,
+    "gpu": {
+     "clock_mhz": 210.0,
+     "max_clock_mhz": 2100.0,
+     "pstate": "P5",
+     "temperature_c": 65.0
+    },
+    "battery_saver": false
+   },
+   "shots": {
+    "attempts": 7,
+    "made": 2,
+    "missed": 5
+   }
+  },
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 6757,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 262,
+    "time_s": 8.733333333333333,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 229,
+    "crossed_frame": null,
+    "min_rim_distance_px": 8.582672119140625
+   },
+   {
+    "frame_id": 2356,
+    "time_s": 78.53333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 2343,
+    "crossed_frame": 2351,
+    "min_rim_distance_px": 11.784759521484375
+   },
+   {
+    "frame_id": 3564,
+    "time_s": 118.8,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 3535,
+    "crossed_frame": null,
+    "min_rim_distance_px": 10.000686645507812
+   },
+   {
+    "frame_id": 4164,
+    "time_s": 138.8,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 4162,
+    "crossed_frame": null,
+    "min_rim_distance_px": 24.734883861117883
+   },
+   {
+    "frame_id": 5186,
+    "time_s": 172.86666666666667,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 5153,
+    "crossed_frame": 5164,
+    "min_rim_distance_px": 10.776214599609375
+   },
+   {
+    "frame_id": 5311,
+    "time_s": 177.03333333333333,
+    "result": "miss",
+    "reason": "left_near_rim",
+    "start_frame": 5305,
+    "crossed_frame": null,
+    "min_rim_distance_px": 54.68589674742123
+   },
+   {
+    "frame_id": 6591,
+    "time_s": 219.7,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 6585,
+    "crossed_frame": null,
+    "min_rim_distance_px": 21.444264229015904
+   }
+  ]
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "b",
+  "run": "realtime_20261208T110151799802Z",
+  "start_jst": "20:01:51",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 36,
+  "session_json": false,
+  "frames_logged": 13543,
+  "bad_lines": 0,
+  "logged_seconds": 450.8,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.2,
+  "interval_ms_p95": 47.1,
+  "interval_ms_max": 61.2,
+  "gaps_over_50ms": 186,
+  "missing_results": 0,
+  "drop_rate": 0.7157,
+  "yolo_per_s": 8.54,
+  "ball_output_rate": 0.1238,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.941,
+  "result_margin_min": 1.868,
+  "rim": [
+   587.0,
+   290.0,
+   631.0,
+   306.0
+  ],
+  "shots": 24,
+  "made": 8,
+  "missed": 16,
+  "sources": {
+   "YOLO": 1676,
+   "dropped": 9693,
+   "none": 2174
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 13543,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 745,
+    "time_s": 24.833333333333332,
+    "result": "miss",
+    "reason": "left_near_rim",
+    "start_frame": 722,
+    "crossed_frame": null,
+    "min_rim_distance_px": 50.138693847678276
+   },
+   {
+    "frame_id": 895,
+    "time_s": 29.833333333333332,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 851,
+    "crossed_frame": null,
+    "min_rim_distance_px": 50.400909423828125
+   },
+   {
+    "frame_id": 922,
+    "time_s": 30.733333333333334,
+    "result": "miss",
+    "reason": "bounced_sideways",
+    "start_frame": 919,
+    "crossed_frame": 922,
+    "min_rim_distance_px": 38.34178161621094
+   },
+   {
+    "frame_id": 1057,
+    "time_s": 35.233333333333334,
+    "result": "miss",
+    "reason": "bounced_sideways",
+    "start_frame": 1053,
+    "crossed_frame": 1057,
+    "min_rim_distance_px": 52.61982070318161
+   },
+   {
+    "frame_id": 1362,
+    "time_s": 45.4,
+    "result": "miss",
+    "reason": "bounced_sideways",
+    "start_frame": 1358,
+    "crossed_frame": 1362,
+    "min_rim_distance_px": 15.9270593991625
+   },
+   {
+    "frame_id": 1666,
+    "time_s": 55.53333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 1649,
+    "crossed_frame": 1659,
+    "min_rim_distance_px": 10.188812255859375
+   },
+   {
+    "frame_id": 1785,
+    "time_s": 59.5,
+    "result": "miss",
+    "reason": "dropped_beside_rim",
+    "start_frame": 1759,
+    "crossed_frame": 1782,
+    "min_rim_distance_px": 6.5847930908203125
+   },
+   {
+    "frame_id": 2756,
+    "time_s": 91.86666666666666,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 2733,
+    "crossed_frame": null,
+    "min_rim_distance_px": 12.412094116210938
+   },
+   {
+    "frame_id": 3874,
+    "time_s": 129.13333333333333,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 3838,
+    "crossed_frame": null,
+    "min_rim_distance_px": 11.587281590264105
+   },
+   {
+    "frame_id": 4051,
+    "time_s": 135.03333333333333,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 4019,
+    "crossed_frame": null,
+    "min_rim_distance_px": 11.238479614257812
+   },
+   {
+    "frame_id": 4107,
+    "time_s": 136.9,
+    "result": "miss",
+    "reason": "dropped_beside_rim",
+    "start_frame": 4091,
+    "crossed_frame": 4104,
+    "min_rim_distance_px": 8.134946906965231
+   },
+   {
+    "frame_id": 4747,
+    "time_s": 158.23333333333332,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 4713,
+    "crossed_frame": 4743,
+    "min_rim_distance_px": 4.254302978515625
+   },
+   {
+    "frame_id": 6158,
+    "time_s": 205.26666666666668,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 6134,
+    "crossed_frame": 6152,
+    "min_rim_distance_px": 12.67789000338843
+   },
+   {
+    "frame_id": 6603,
+    "time_s": 220.1,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 6568,
+    "crossed_frame": 6600,
+    "min_rim_distance_px": 9.02166748046875
+   },
+   {
+    "frame_id": 7752,
+    "time_s": 258.4,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 7726,
+    "crossed_frame": null,
+    "min_rim_distance_px": 16.91815185546875
+   },
+   {
+    "frame_id": 7806,
+    "time_s": 260.2,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 7787,
+    "crossed_frame": 7806,
+    "min_rim_distance_px": 8.545639038085938
+   },
+   {
+    "frame_id": 8688,
+    "time_s": 289.6,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 8673,
+    "crossed_frame": 8688,
+    "min_rim_distance_px": 16.279693603515625
+   },
+   {
+    "frame_id": 9440,
+    "time_s": 314.6666666666667,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 9417,
+    "crossed_frame": null,
+    "min_rim_distance_px": 25.717027479112765
+   },
+   {
+    "frame_id": 9535,
+    "time_s": 317.8333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 9512,
+    "crossed_frame": 9527,
+    "min_rim_distance_px": 3.1159515380859375
+   },
+   {
+    "frame_id": 10166,
+    "time_s": 338.8666666666667,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 10136,
+    "crossed_frame": null,
+    "min_rim_distance_px": 17.201202392578125
+   },
+   {
+    "frame_id": 10301,
+    "time_s": 343.3666666666667,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 10275,
+    "crossed_frame": null,
+    "min_rim_distance_px": 10.319488525390625
+   },
+   {
+    "frame_id": 11532,
+    "time_s": 384.4,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 11529,
+    "crossed_frame": null,
+    "min_rim_distance_px": 59.11852301067375
+   },
+   {
+    "frame_id": 11559,
+    "time_s": 385.3,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 11536,
+    "crossed_frame": null,
+    "min_rim_distance_px": 49.6630650114962
+   },
+   {
+    "frame_id": 12886,
+    "time_s": 429.53333333333336,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 12864,
+    "crossed_frame": 12879,
+    "min_rim_distance_px": 14.206069946289062
+   }
+  ]
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "full30",
+  "run": "realtime_20261208T111722164218Z",
+  "start_jst": "20:17:22",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 21,
+  "session_json": false,
+  "frames_logged": 13878,
+  "bad_lines": 0,
+  "logged_seconds": 462.0,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.2,
+  "interval_ms_p95": 47.0,
+  "interval_ms_max": 57.6,
+  "gaps_over_50ms": 184,
+  "missing_results": 0,
+  "drop_rate": 0.7219,
+  "yolo_per_s": 8.35,
+  "ball_output_rate": 0.4274,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.541,
+  "result_margin_min": 1.45,
+  "rim": [
+   589.0,
+   291.0,
+   631.0,
+   303.0
+  ],
+  "shots": 24,
+  "made": 7,
+  "missed": 17,
+  "sources": {
+   "G_bridge": 5913,
+   "motion_prediction": 1,
+   "dropped": 5800,
+   "none": 2146,
+   "LK": 18
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 13878,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 94,
+    "time_s": 3.1333333333333333,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 71,
+    "crossed_frame": 87,
+    "min_rim_distance_px": 0.8685211181640398
+   },
+   {
+    "frame_id": 183,
+    "time_s": 6.1,
+    "result": "miss",
+    "reason": "left_near_rim",
+    "start_frame": 160,
+    "crossed_frame": null,
+    "min_rim_distance_px": 12.068849926555668
+   },
+   {
+    "frame_id": 243,
+    "time_s": 8.1,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 233,
+    "crossed_frame": null,
+    "min_rim_distance_px": 49.713570428737164
+   },
+   {
+    "frame_id": 362,
+    "time_s": 12.066666666666666,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 332,
+    "crossed_frame": null,
+    "min_rim_distance_px": 4.24985177176336
+   },
+   {
+    "frame_id": 704,
+    "time_s": 23.466666666666665,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 693,
+    "crossed_frame": 702,
+    "min_rim_distance_px": 4.054871419461673
+   },
+   {
+    "frame_id": 2843,
+    "time_s": 94.76666666666667,
+    "result": "miss",
+    "reason": "dropped_beside_rim",
+    "start_frame": 2811,
+    "crossed_frame": 2840,
+    "min_rim_distance_px": 3.351175587391156
+   },
+   {
+    "frame_id": 3502,
+    "time_s": 116.73333333333333,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 3487,
+    "crossed_frame": null,
+    "min_rim_distance_px": 9.258766773039325
+   },
+   {
+    "frame_id": 4252,
+    "time_s": 141.73333333333332,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 4214,
+    "crossed_frame": null,
+    "min_rim_distance_px": 12.906768798828125
+   },
+   {
+    "frame_id": 5350,
+    "time_s": 178.33333333333334,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 5332,
+    "crossed_frame": 5344,
+    "min_rim_distance_px": 1.593608509410501
+   },
+   {
+    "frame_id": 6652,
+    "time_s": 221.73333333333332,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 6640,
+    "crossed_frame": null,
+    "min_rim_distance_px": 7.524536153420443
+   },
+   {
+    "frame_id": 7553,
+    "time_s": 251.76666666666668,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 7542,
+    "crossed_frame": 7552,
+    "min_rim_distance_px": 8.814792970635168
+   },
+   {
+    "frame_id": 8864,
+    "time_s": 295.46666666666664,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 8842,
+    "crossed_frame": 8857,
+    "min_rim_distance_px": 1.6655807495117188
+   },
+   {
+    "frame_id": 9927,
+    "time_s": 330.9,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 9912,
+    "crossed_frame": 9925,
+    "min_rim_distance_px": 6.672421565483479
+   },
+   {
+    "frame_id": 10995,
+    "time_s": 366.5,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 10976,
+    "crossed_frame": 10990,
+    "min_rim_distance_px": 4.417941284179676
+   },
+   {
+    "frame_id": 12679,
+    "time_s": 422.6333333333333,
+    "result": "miss",
+    "reason": "left_near_rim",
+    "start_frame": 12654,
+    "crossed_frame": null,
+    "min_rim_distance_px": 23.718093872070312
+   },
+   {
+    "frame_id": 12891,
+    "time_s": 429.7,
+    "result": "miss",
+    "reason": "left_near_rim",
+    "start_frame": 12875,
+    "crossed_frame": null,
+    "min_rim_distance_px": 48.04987489281118
+   },
+   {
+    "frame_id": 12934,
+    "time_s": 431.1333333333333,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 12897,
+    "crossed_frame": null,
+    "min_rim_distance_px": 13.568346490174081
+   },
+   {
+    "frame_id": 13038,
+    "time_s": 434.6,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 13030,
+    "crossed_frame": null,
+    "min_rim_distance_px": 51.636979132202484
+   },
+   {
+    "frame_id": 13145,
+    "time_s": 438.1666666666667,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 13107,
+    "crossed_frame": null,
+    "min_rim_distance_px": 20.35386086409433
+   },
+   {
+    "frame_id": 13229,
+    "time_s": 440.96666666666664,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 13205,
+    "crossed_frame": null,
+    "min_rim_distance_px": 12.997318662998913
+   },
+   {
+    "frame_id": 13296,
+    "time_s": 443.2,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 13278,
+    "crossed_frame": null,
+    "min_rim_distance_px": 53.192413330078125
+   },
+   {
+    "frame_id": 13324,
+    "time_s": 444.1333333333333,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 13308,
+    "crossed_frame": null,
+    "min_rim_distance_px": 40.46451611514935
+   },
+   {
+    "frame_id": 13758,
+    "time_s": 458.6,
+    "result": "miss",
+    "reason": "bounced_sideways",
+    "start_frame": 13755,
+    "crossed_frame": 13757,
+    "min_rim_distance_px": 13.569264729817746
+   },
+   {
+    "frame_id": 13861,
+    "time_s": 462.03333333333336,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 13842,
+    "crossed_frame": null,
+    "min_rim_distance_px": 36.15071105957031
+   }
+  ]
+ },
+ {
+  "kind": "realtime_shot",
+  "method": "template_roi30",
+  "run": "realtime_20261208T112810968041Z",
+  "start_jst": "20:28:10",
+  "camera_index": 1,
+  "size": "1280x720",
+  "reported_fps": 30.0,
+  "imgsz": 960,
+  "record_raw": false,
+  "power_start": "battery",
+  "battery_start": 9,
+  "session_json": false,
+  "frames_logged": 9466,
+  "bad_lines": 0,
+  "logged_seconds": 315.1,
+  "capture_fps": 30.04,
+  "interval_ms_median": 32.1,
+  "interval_ms_p95": 47.8,
+  "interval_ms_max": 58.3,
+  "gaps_over_50ms": 212,
+  "missing_results": 0,
+  "drop_rate": 0.2643,
+  "yolo_per_s": 22.1,
+  "ball_output_rate": 0.4614,
+  "display_delay_median": 3.001,
+  "result_margin_median": 1.644,
+  "result_margin_min": 1.189,
+  "rim": [
+   591.0,
+   291.0,
+   631.0,
+   304.0
+  ],
+  "shots": 19,
+  "made": 7,
+  "missed": 12,
+  "sources": {
+   "none": 3276,
+   "dropped": 1822,
+   "G_bridge": 4078,
+   "LK": 253,
+   "motion_prediction": 37
+  },
+  "session": null,
+  "delayed_mp4": {
+   "readable": true,
+   "frames": 9466,
+   "fps": 30.0
+  },
+  "shot_events": [
+   {
+    "frame_id": 280,
+    "time_s": 9.333333333333334,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 247,
+    "crossed_frame": 279,
+    "min_rim_distance_px": 8.061691284179688
+   },
+   {
+    "frame_id": 931,
+    "time_s": 31.033333333333335,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 924,
+    "crossed_frame": null,
+    "min_rim_distance_px": 7.987696786883029
+   },
+   {
+    "frame_id": 1103,
+    "time_s": 36.766666666666666,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 1095,
+    "crossed_frame": 1102,
+    "min_rim_distance_px": 6.690010070800781
+   },
+   {
+    "frame_id": 1296,
+    "time_s": 43.2,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 1278,
+    "crossed_frame": null,
+    "min_rim_distance_px": 10.18965213009236
+   },
+   {
+    "frame_id": 1780,
+    "time_s": 59.333333333333336,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 1756,
+    "crossed_frame": 1776,
+    "min_rim_distance_px": 1.5999221801757812
+   },
+   {
+    "frame_id": 1832,
+    "time_s": 61.06666666666667,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 1811,
+    "crossed_frame": 1829,
+    "min_rim_distance_px": 0.2949714660644531
+   },
+   {
+    "frame_id": 2414,
+    "time_s": 80.46666666666667,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 2381,
+    "crossed_frame": 2409,
+    "min_rim_distance_px": 1.040496826171875
+   },
+   {
+    "frame_id": 2597,
+    "time_s": 86.56666666666666,
+    "result": "miss",
+    "reason": "left_near_rim",
+    "start_frame": 2587,
+    "crossed_frame": null,
+    "min_rim_distance_px": 26.21758713635101
+   },
+   {
+    "frame_id": 3565,
+    "time_s": 118.83333333333333,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 3538,
+    "crossed_frame": null,
+    "min_rim_distance_px": 10.923713684082031
+   },
+   {
+    "frame_id": 4871,
+    "time_s": 162.36666666666667,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 4850,
+    "crossed_frame": 4865,
+    "min_rim_distance_px": 2.0376577377319336
+   },
+   {
+    "frame_id": 5510,
+    "time_s": 183.66666666666666,
+    "result": "miss",
+    "reason": "left_near_rim",
+    "start_frame": 5499,
+    "crossed_frame": null,
+    "min_rim_distance_px": 9.434420178834985
+   },
+   {
+    "frame_id": 5724,
+    "time_s": 190.8,
+    "result": "miss",
+    "reason": "dropped_beside_rim",
+    "start_frame": 5691,
+    "crossed_frame": 5721,
+    "min_rim_distance_px": 5.099969179619008
+   },
+   {
+    "frame_id": 5818,
+    "time_s": 193.93333333333334,
+    "result": "miss",
+    "reason": "left_near_rim",
+    "start_frame": 5757,
+    "crossed_frame": null,
+    "min_rim_distance_px": 10.74862716044737
+   },
+   {
+    "frame_id": 6804,
+    "time_s": 226.8,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 6795,
+    "crossed_frame": null,
+    "min_rim_distance_px": 6.990185588946429
+   },
+   {
+    "frame_id": 7346,
+    "time_s": 244.86666666666667,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 7343,
+    "crossed_frame": null,
+    "min_rim_distance_px": 19.935624388235752
+   },
+   {
+    "frame_id": 8132,
+    "time_s": 271.06666666666666,
+    "result": "made",
+    "reason": "through_rim",
+    "start_frame": 8112,
+    "crossed_frame": 8128,
+    "min_rim_distance_px": 2.44806365966798
+   },
+   {
+    "frame_id": 8223,
+    "time_s": 274.1,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 8204,
+    "crossed_frame": null,
+    "min_rim_distance_px": 25.904426958843402
+   },
+   {
+    "frame_id": 8876,
+    "time_s": 295.8666666666667,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 8850,
+    "crossed_frame": null,
+    "min_rim_distance_px": 8.548149108886719
+   },
+   {
+    "frame_id": 9393,
+    "time_s": 313.1,
+    "result": "miss",
+    "reason": "passed_outside_rim",
+    "start_frame": 9388,
+    "crossed_frame": null,
+    "min_rim_distance_px": 16.45620802544856
+   }
+  ]
+ }
+]

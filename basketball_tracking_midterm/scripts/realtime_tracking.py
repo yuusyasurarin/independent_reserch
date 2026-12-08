@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import queue
+import signal
 import sys
 import threading
 import time
@@ -211,6 +212,25 @@ def run(args):
     print(f'Running: {args.size}/{args.condition} {args.profile} frontend={args.frontend} roi={args.roi_imgsz or "off"} {args.method} delay={args.delay}s lookahead={args.lookahead}s '
           f'max_backlog={args.max_backlog}s {width}x{height}@{fps:g} imgsz={cfg["imgsz"]} device={args.device} '
           f'power={power_start["source"]} {power_start["battery_percent"]}%; q/Esc to quit',flush=True)
+    def make_summary(final):
+        """final=False: periodic checkpoint while running (power at the end not queried, counts so far)."""
+        return dict(complete=final,stop_reason=stop_reason if final else 'running (checkpoint)',
+            session_seconds=clock()-session_start,captured=worker.counters['received'],displayed=shown,
+            recorded=recorder.written if recorder else 0,recording_dropped=recorder.dropped if recorder else 0,
+            raw_recorded=raw_recorder.written if raw_recorder else 0,raw_recording_dropped=raw_recorder.dropped if raw_recorder else 0,
+            shots=dict(rim=rim,**judge.score(),events=list(judge.events)) if judge else None,
+            tracking=worker.summary(),display_delay_s=stats(display_delay),result_margin_s=stats(result_margin),
+            missing_results=missing,discarded_unreleased=store.discarded,
+            display_delay_target_s=args.delay,lookahead_s=args.lookahead,max_backlog_s=args.max_backlog,
+            gpu_peak_allocated_bytes=torch.cuda.max_memory_allocated(detector.device) if args.device!='cpu' else None,
+            power=dict(start=power_start,end=power_state() if final else None),
+            settings=dict(size=args.size,profile=args.profile,imgsz=cfg['imgsz'],
+                condition=args.condition,frontend=args.frontend,method=args.method,roi_imgsz=args.roi_imgsz,
+                roi_full_every=args.roi_full_every,max_interval=cfg['adaptive']['max_interval'],max_yolo_hz=cfg['adaptive']['max_yolo_hz']),
+            roi_calls=dict(roi.counts) if roi else None,
+            errors=list(errors),
+            scope='Capture-to-release delay on the host clock; camera and monitor latency excluded. Accuracy not evaluated here.')
+    stop_reason='running';last_checkpoint=session_start
     try:
         while True:
             now=clock();upto=store.due(now)
@@ -257,18 +277,31 @@ def run(args):
                 canvas=np.zeros((round(height*args.display_scale),round(width*args.display_scale),3),np.uint8)
                 cv2.putText(canvas,f'buffering {max(0.,args.delay-(now-session_start)):.1f}s',(12,26),cv2.FONT_HERSHEY_SIMPLEX,.6,(255,255,255),1)
                 cv2.imshow(WINDOW,canvas)
-            if errors or (eof.is_set() and drained.is_set() and store.buffered_frames()==0):break
-            if args.duration and now-session_start>=args.duration:break
+            if output is not None and now-last_checkpoint>=args.checkpoint_s:
+                # Periodic summary so a run killed in any way (terminal closed, power loss) still leaves session.json.
+                last_checkpoint=now
+                try:
+                    framelog.flush()
+                    save_json(output/'session.json',make_summary(final=False))
+                except Exception as error:print('checkpoint failed:',repr(error),file=sys.stderr,flush=True)
+            if errors:stop_reason='error';break
+            if eof.is_set() and drained.is_set() and store.buffered_frames()==0:stop_reason='end_of_input';break
+            if args.duration and now-session_start>=args.duration:stop_reason='duration';break
             nxt=store.next_due_time()
             wait=max(1,min(40,int((nxt-clock())*1000))) if nxt is not None else 5
             if args.no_display:time.sleep(wait/1000)
             else:
                 key=cv2.waitKey(wait)&0xFF
-                if key in (ord('q'),27):break
+                if key in (ord('q'),27):stop_reason='q_or_esc';break
                 try:
-                    if cv2.getWindowProperty(WINDOW,cv2.WND_PROP_VISIBLE)<1:break
-                except cv2.error:break
+                    if cv2.getWindowProperty(WINDOW,cv2.WND_PROP_VISIBLE)<1:stop_reason='window_closed';break
+                except cv2.error:stop_reason='window_closed';break
+    except KeyboardInterrupt:
+        stop_reason='ctrl_c'
+        print('Ctrl+C: stopping and saving the logs (do not press Ctrl+C again)...',flush=True)
     finally:
+        # Finish writing the video and logs even if Ctrl+C is pressed again.
+        signal.signal(signal.SIGINT,signal.SIG_IGN)
         stop.set()
         for th in threads:th.join(timeout=5)
         if recorder is not None:recorder.close()
@@ -276,22 +309,8 @@ def run(args):
         if shotlog is not None:shotlog.close()
         if framelog is not None:framelog.close()
         if not args.no_display:cv2.destroyAllWindows()
-    elapsed=clock()-session_start
-    summary=dict(session_seconds=elapsed,captured=worker.counters['received'],displayed=shown,
-        recorded=recorder.written if recorder else 0,recording_dropped=recorder.dropped if recorder else 0,
-        raw_recorded=raw_recorder.written if raw_recorder else 0,raw_recording_dropped=raw_recorder.dropped if raw_recorder else 0,
-        shots=dict(rim=rim,**judge.score(),events=judge.events) if judge else None,
-        tracking=worker.summary(),display_delay_s=stats(display_delay),result_margin_s=stats(result_margin),
-        missing_results=missing,discarded_unreleased=store.discarded,
-        display_delay_target_s=args.delay,lookahead_s=args.lookahead,max_backlog_s=args.max_backlog,
-        gpu_peak_allocated_bytes=torch.cuda.max_memory_allocated(detector.device) if args.device!='cpu' else None,
-        power=dict(start=power_start,end=power_state()),settings=dict(size=args.size,profile=args.profile,imgsz=cfg['imgsz'],
-            condition=args.condition,frontend=args.frontend,method=args.method,roi_imgsz=args.roi_imgsz,
-            roi_full_every=args.roi_full_every,max_interval=cfg['adaptive']['max_interval'],max_yolo_hz=cfg['adaptive']['max_yolo_hz']),
-        roi_calls=roi.counts if roi else None,
-        errors=errors,
-        scope='Capture-to-release delay on the host clock; camera and monitor latency excluded. Accuracy not evaluated here.')
-    if output is not None:save_json(output/'session.json',summary);print('Saved:',output)
+    summary=make_summary(final=True)
+    if output is not None:save_json(output/'session.json',summary);print('Saved:',output,f'(stop: {stop_reason})')
     print(json.dumps({k:summary[k] for k in ('session_seconds','captured','missing_results','discarded_unreleased')},indent=1))
     print('tracking:',json.dumps({k:v for k,v in summary['tracking'].items() if k not in ('processing_ms','backlog_s')}))
     print('processing_ms:',summary['tracking']['processing_ms']);print('backlog_s:',summary['tracking']['backlog_s'])
@@ -315,6 +334,7 @@ if __name__=='__main__':
     p.add_argument('--max-backlog',type=float,default=1.,help='skip frames older than this when newer ones wait, seconds')
     p.add_argument('--hold-margin',type=float,default=1.,help='extra seconds frames may wait for display before being discarded')
     p.add_argument('--display-scale',type=float,default=1.);p.add_argument('--no-display',action='store_true')
+    p.add_argument('--checkpoint-s',type=float,default=30.,help='with --record, rewrite session.json every this many seconds while running')
     p.add_argument('--duration',type=float,default=0.,help='stop automatically after this many seconds (0 = until q/Esc or end of file)')
     p.add_argument('--record',help='directory; saves delayed.mp4, frames.jsonl, run_config.json, session.json')
     p.add_argument('--record-raw',action='store_true',help='also save the camera frames without drawings as raw.mp4 (needs --record)')
@@ -332,7 +352,7 @@ if __name__=='__main__':
     p.add_argument('--select-rim',action='store_true',help='shot judgement: drag a box around the rim on the first frame')
     a=p.parse_args()
     if (a.imgsz<32 or a.imgsz%32 or a.delay<0 or a.lookahead<0 or a.max_bridge<=0 or a.max_backlog<0
-            or a.hold_margin<=0 or a.fps<=0 or a.display_scale<=0 or a.duration<0):
+            or a.hold_margin<=0 or a.fps<=0 or a.display_scale<=0 or a.duration<0 or a.checkpoint_s<=0):
         p.error('Invalid settings')
     if a.condition=='B' and (a.frontend!='lk' or a.roi_imgsz or a.max_interval or a.max_yolo_hz or a.imgsz!=960):
         p.error('--condition B runs full-frame YOLO on every frame at the val-selected imgsz 960; --frontend/--roi-*/--max-*/--imgsz are condition G options')

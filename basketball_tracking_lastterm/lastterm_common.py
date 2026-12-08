@@ -115,7 +115,13 @@ def build_command(method: str, extra: list[str], record_default: Path | None = N
 
 def run(command: list[str], **kwargs) -> int:
     print("実行:", subprocess.list2cmdline(command), flush=True)
-    return subprocess.run(command, cwd=MIDTERM, **kwargs).returncode
+    proc = subprocess.Popen(command, cwd=MIDTERM, **kwargs)
+    while True:
+        try:
+            return proc.wait()
+        except KeyboardInterrupt:
+            # Ctrl+C は同じコンソールの子プロセスにも届く。子が動画とログを保存し終えるまで待つ。
+            print("Ctrl+C を受け取りました。記録の保存が終わるまで待っています…", flush=True)
 
 
 def method_table() -> str:
