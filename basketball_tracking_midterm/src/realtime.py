@@ -38,6 +38,7 @@ class TrackingWorker:
         self.backlog_s = deque(maxlen=history)
         self.last_seq = -1
         self.last_source = 'none'
+        self.yolo_frames = deque(maxlen=4096)  # frame ids of recent YOLO calls, for policies without their own budget window
 
     def step(self, seq, t_capture, image, newer_waiting):
         if seq != self.last_seq+1:
@@ -57,6 +58,7 @@ class TrackingWorker:
             if detected:
                 candidates, _ = self.detect(image)
                 self.counters['yolo_calls'] += 1
+                self.yolo_frames.append(seq)
             row = self.policy.update(image, seq, candidates, detected)
             row['yolo_executed'] = detected
             self.counters['processed'] += 1
@@ -78,7 +80,13 @@ class TrackingWorker:
         return outputs
 
     def recent_yolo_hz(self):
-        return len(self.policy.calls)/(self.policy.window/self.fps)
+        if hasattr(self.policy, 'calls') and hasattr(self.policy, 'window'):
+            return len(self.policy.calls)/(self.policy.window/self.fps)
+        # Policies without a YOLO budget (condition B): count calls in the last second of frames.
+        window = max(1, round(self.fps))
+        while self.yolo_frames and self.yolo_frames[0] <= self.last_seq-window:
+            self.yolo_frames.popleft()
+        return len(self.yolo_frames)*self.fps/window
 
     def summary(self):
         received = self.counters['received']
@@ -155,3 +163,36 @@ class DelayedOutputStore:
             for _, (t_capture, _) in self.frames.items():
                 return t_capture+self.delay
             return None
+
+
+def accuracy_by_processing(per_frame, processed, fps):
+    """Split accuracy by whether the tracker actually ran on a frame.
+
+    per_frame: rows from evaluation.tracking_metrics (eligible, output, success_03, success_05).
+    processed: frame_id -> True (tracker ran), False (skipped under load; any position is
+    interpolated from neighbours) or None (no result reached the display in time).
+    Shows how much of the reported accuracy rests on interpolation rather than measurement.
+    """
+    groups = {'processed': [], 'skipped': [], 'no_result': []}
+    flags = []
+    for row in per_frame:
+        flag = processed.get(row['frame_id'])
+        flags.append(flag)
+        groups['processed' if flag is True else 'skipped' if flag is False else 'no_result'].append(row)
+    result = {}
+    for name, rows in groups.items():
+        visible = [r for r in rows if r['eligible']]
+        n = len(visible)
+        result[name] = dict(frames=len(rows), visible_frames=n,
+                            tsr_iou_05=sum(r['success_05'] for r in visible)/n if n else None,
+                            tsr_iou_03=sum(r['success_03'] for r in visible)/n if n else None,
+                            output_rate_visible=sum(r['output'] for r in visible)/n if n else None)
+    longest = run = 0
+    for flag in flags:
+        run = 0 if flag is True else run+1
+        longest = max(longest, run)
+    total = len(flags)
+    result.update(measured_fraction=len(groups['processed'])/total if total else None,
+                  effective_measurement_fps=len(groups['processed'])*fps/total if total else None,
+                  longest_unmeasured_s=longest/fps)
+    return result

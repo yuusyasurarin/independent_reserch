@@ -646,6 +646,21 @@ Eでは後から得たYOLO位置を起点に、最大0.4秒前まで画像を逆
 .\.venv\Scripts\python.exe scripts/evaluate_realtime_log.py results/realtime_dev/realtime_<timestamp>
 ```
 
+**体育館ではバッテリー駆動で使います。** バッテリー駆動ではGPUのクロックが下がり、標準の入力サイズ960では30fpsに追いつきません。2026-11-16にバッテリー駆動のまま入力サイズを変えて測り、暫定設定を `--imgsz 704` としました（TSR@0.5＝79.02%、間引き率26〜30%、2回測定）。結果と限界は [バッテリー駆動での入力サイズの実測](reports/2026-11-16-battery-operating-point/README.md) を参照してください。
+
+```powershell
+# 体育館向けの暫定設定（バッテリー駆動）
+.\.venv\Scripts\python.exe scripts/realtime_tracking.py --camera-index 0 --imgsz 704 --record results/realtime_sessions
+# 今の電源状態のまま、設定ごとの速度と精度を測る（出力先は未使用の名前にする）
+.\.venv\Scripts\python.exe scripts/sweep_realtime.py --imgsz 960 800 704 640 --output results/realtime_sweep_<日付>
+```
+
+同日に追加したもの：
+
+- `realtime_tracking.py` は電源（battery / ac）、残量、GPUクロックを開始時と終了時に `run_config.json` と `session.json` へ記録します。
+- `evaluate_realtime_log.py` は、実際に追跡処理したフレームと、間引いて補間で埋めたフレームに分けた精度（`by_processing`）、実測fps、実測のない最長時間を出します。
+- `scripts/sweep_realtime.py` は複数の設定を順に測って1つの表にまとめます。バッテリー残量が `--min-battery`（既定15%）を下回ると、以降の測定を始めずに「skipped」と記録します。
+
 ## 14. 次の目標に向けたプログラム（魚眼カメラ2台・3次元・得点判定）
 
 手順の全体は [リポジトリ直下のREADME「次の目標」](../README.md#次の目標魚眼カメラ2台による3次元追跡と得点判定) にまとめています。このフォルダに追加したものは次のとおりです。いずれも `tests/test_stereo.py` の合成シーンで動作を確認しただけで、実際の魚眼カメラ・体育館では未検証です。
@@ -656,6 +671,7 @@ Eでは後から得たYOLO位置を起点に、最大0.4秒前まで画像を逆
 | `scripts/court_pose.py` | コート基準点のクリックと solvePnP による外部パラメータ（R, t）の推定 |
 | `scripts/triangulate_ball.py` | 2台の追跡ログからコート座標の3次元軌道CSVを作成 |
 | `scripts/score_detector.py` | 3次元軌道からリング面の通過を判定し、手動の得点記録と照合 |
+| `scripts/evaluate_3d.py` | 座標が分かっている場所に置いたボールで3次元位置の誤差（m）を測る。軌道が得られた時間の割合も出す（2026-11-16追加） |
 | `scripts/import_cvat_gt.py` | CVATのYOLO 1.1エクスポートを追跡評価用の正解CSVへ変換（experiment10で既存CSVと全行一致を確認） |
 | `src/stereo.py` | 歪み補正・三角測量・時刻合わせ・得点判定の共通処理 |
 | `configs/court_fiba.json` | コート座標系と基準点・リング位置の定義（体育館の実測値に書き換える） |

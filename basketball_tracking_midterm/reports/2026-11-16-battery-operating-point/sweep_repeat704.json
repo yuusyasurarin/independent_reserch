@@ -1,0 +1,41 @@
+{
+  "started_utc": "2026-11-16T09:52:02.347867+00:00",
+  "video": "D:\\自主研究\\independent_reserch\\編集済み元データ\\experiment10_編集.mp4",
+  "config": "configs/experiment_f.json",
+  "size": "s",
+  "delay_s": 3.0,
+  "max_backlog_s": 1.0,
+  "min_battery_percent": 15,
+  "rows": [
+    {
+      "label": "s_G_f_704",
+      "status": "ok",
+      "imgsz": 704,
+      "profile": "f",
+      "power_source_start": "battery",
+      "power_source_end": "battery",
+      "battery_percent_start": 20,
+      "battery_percent_end": 19,
+      "gpu_clock_mhz_start": 1035.0,
+      "gpu_clock_mhz_end": 330.0,
+      "captured": 2512,
+      "drop_rate": 0.2587579617834395,
+      "measurement_fps": 22.237261146496817,
+      "yolo_calls": 974,
+      "processing_ms_median": 71.26735000019835,
+      "processing_ms_p95": 88.21682999960103,
+      "tsr_iou_05": 0.7902283590015932,
+      "tsr_iou_03": 0.8767923526287839,
+      "output_rate_visible": 0.9479553903345725,
+      "tsr_iou_05_processed": 0.7978642257818459,
+      "tsr_iou_05_skipped": 0.7727272727272727,
+      "longest_unmeasured_s": 0.2,
+      "longest_failure_at_05_s": 0.5666666666666667,
+      "display_delay_median_s": 3.0009411999990334,
+      "display_delay_p95_s": 3.002143525000156,
+      "missing_results": 0,
+      "run": "D:\\自主研究\\independent_reserch\\basketball_tracking_midterm\\results\\realtime_battery_sweep_20261116_repeat704\\s_G_f_704\\realtime_20261116T095238017616Z"
+    }
+  ],
+  "scope": "Paced-file development measurements on the annotated video under the power state recorded per row; one run per setting, so small differences are not statistically established."
+}

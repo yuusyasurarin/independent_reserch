@@ -13,6 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.common import ROOT, load_config, resolve, save_json, sha256
 from src.data import inspect_video, load_gt
 from src.evaluation import tracking_metrics
+from src.realtime import accuracy_by_processing
 
 
 def evaluate(run,config=None):
@@ -35,7 +36,9 @@ def evaluate(run,config=None):
             source=(r['source'] if r and r['source'] else 'none'),track_id=None))
     metrics,per_frame=tracking_metrics(gt,predictions,info['fps'])
     session=json.loads((run/'session.json').read_text(encoding='utf-8'))
-    result=dict(run=str(run),video_sha256=info['sha256'],gt_sha256=sha256(gt_path),tracking=metrics,
+    by_processing=accuracy_by_processing(per_frame,{i:(r['processed'] if r['result_ready'] else None) for i,r in rows.items()},info['fps'])
+    result=dict(run=str(run),video_sha256=info['sha256'],gt_sha256=sha256(gt_path),tracking=metrics,by_processing=by_processing,
+        power=session.get('power'),settings=session.get('settings'),processing_ms=session['tracking']['processing_ms'],
         released_frames=len(rows),captured=session['captured'],
         dropped_by_backlog_control=session['tracking']['dropped'],drop_rate=session['tracking']['drop_rate'],
         yolo_calls=session['tracking']['yolo_calls'],missing_results=session['missing_results'],
@@ -44,7 +47,9 @@ def evaluate(run,config=None):
     save_json(run/'evaluation.json',result)
     print(json.dumps(dict(tsr05=metrics['tsr_iou_05'],tsr03=metrics['tsr_iou_03'],output_rate=metrics['output_rate_visible'],
         drop_rate=result['drop_rate'],yolo_calls=result['yolo_calls'],delay_median=session['display_delay_s']['median'],
-        delay_p95=session['display_delay_s']['p95']),indent=1))
+        delay_p95=session['display_delay_s']['p95'],measurement_fps=by_processing['effective_measurement_fps'],
+        tsr05_processed=by_processing['processed']['tsr_iou_05'],tsr05_skipped=by_processing['skipped']['tsr_iou_05'],
+        longest_unmeasured_s=by_processing['longest_unmeasured_s']),indent=1))
     return result
 
 
