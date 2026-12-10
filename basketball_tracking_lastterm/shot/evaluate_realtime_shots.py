@@ -8,6 +8,11 @@
   正解のフレームがこの区間を前後 --tolerance フレーム（既定15＝0.5秒）広げた中にあれば、同じシュートとみなします。
   1本の正解には1本の判定だけを対応させます（区間の中心に近いものから）。
 
+採点から外す区間（label_shots.py の E キーで付けた shot_excluded.csv）
+  試合中ではない練習のシュートなどを外すための区間です。照合の前に、
+  区間の中にある正解と、区間に少しでも重なる判定（start_frame〜frame_id）を取り除きます。
+  取り除いた数は shot_evaluation.json の excluded_* と、表の「除外」の列に出ます。
+
 指標（中間実験の evaluate_shots.py と同じ定義）
   適合率          判定したシュートのうち、本当のシュートだった割合
   再現率          本当のシュートのうち、判定できた割合
@@ -35,6 +40,27 @@ def load_events(run):
 def load_labels(run):
     with (run/"shot_labels.csv").open(encoding="utf-8") as f:
         return [dict(frame=int(r["frame"]), result=r["result"]) for r in csv.DictReader(f)]
+
+
+def load_excluded(run):
+    """label_shots.py の E キーで付けた、採点から外す区間 [(start_frame, end_frame)]。なければ空。"""
+    path = run/"shot_excluded.csv"
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8") as f:
+        return [(int(r["start_frame"]), int(r["end_frame"])) for r in csv.DictReader(f)]
+
+
+def apply_excluded(events, labels, ranges):
+    """除外区間の中の正解と、区間に重なる判定を取り除く。(残った判定, 残った正解, 取り除いた判定, 取り除いた正解)"""
+    def label_out(l):
+        return any(s <= l["frame"] <= e for s, e in ranges)
+
+    def event_out(ev):
+        return any(ev["frame_id"] >= s and ev["start_frame"] <= e for s, e in ranges)
+
+    return ([ev for ev in events if not event_out(ev)], [l for l in labels if not label_out(l)],
+            [ev for ev in events if event_out(ev)], [l for l in labels if label_out(l)])
 
 
 def match(events, labels, tolerance):
@@ -70,7 +96,8 @@ def score(events, labels, pairs):
 
 
 def evaluate(run, tolerance):
-    events, labels = load_events(run), load_labels(run)
+    ranges = load_excluded(run)
+    events, labels, dropped_events, dropped_labels = apply_excluded(load_events(run), load_labels(run), ranges)
     pairs = match(events, labels, tolerance)
     result = score(events, labels, pairs)
     matched_e = {i for i, _ in pairs}
@@ -81,7 +108,12 @@ def evaluate(run, tolerance):
                for i, k in pairs],
         false_events=[dict(start_frame=e["start_frame"], frame_id=e["frame_id"], judged=e["result"], reason=e["reason"])
                       for i, e in enumerate(events) if i not in matched_e],
-        missed_labels=[labels[k] for k in range(len(labels)) if k not in matched_l])
+        missed_labels=[labels[k] for k in range(len(labels)) if k not in matched_l],
+        excluded_ranges=[dict(start_frame=s, end_frame=e) for s, e in sorted(ranges)],
+        excluded_frames=sum(e-s+1 for s, e in ranges),
+        excluded_labels=dropped_labels,
+        excluded_events=[dict(start_frame=e["start_frame"], frame_id=e["frame_id"], judged=e["result"], reason=e["reason"])
+                         for e in dropped_events])
     config = json.loads((run/"run_config.json").read_text(encoding="utf-8"))
     out = dict(run=str(run), method_args=config["args"], power_at_start=config.get("power_at_start"),
                tolerance_frames=tolerance, **result, **detail)
@@ -106,13 +138,15 @@ def main():
         sys.exit("shot_labels.csv のある実行フォルダが見つかりません。先に shot/label_shots.py で正解を付けてください")
     rows = [evaluate(run, a.tolerance) for run in runs]
     pct = lambda v: "−" if v is None else f"{v:.0%}"
-    lines = ["| 方式 | 実行 | 正解の本数（成功） | 判定の本数（成功） | 適合率 | 再現率 | 成功/失敗の正解率 | 通しの正解率 |",
-             "|---|---|---:|---:|---:|---:|---:|---:|"]
+    lines = ["| 方式 | 実行 | 正解の本数（成功） | 判定の本数（成功） | 適合率 | 再現率 | 成功/失敗の正解率 | 通しの正解率 | 除外（区間／正解／判定） |",
+             "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for r in rows:
         run = Path(r["run"])
+        excl = (f"{len(r['excluded_ranges'])}区間 {r['excluded_frames']/30:.0f}秒／{len(r['excluded_labels'])}本／{len(r['excluded_events'])}本"
+                if r["excluded_ranges"] else "−")
         lines.append(f"| {method_name(run)} | {run.name} | {r['labelled_attempts']}（{r['labelled_made']}） | "
                      f"{r['judged_events']}（{r['judged_made']}） | {pct(r['attempt_precision'])} | {pct(r['attempt_recall'])} | "
-                     f"{pct(r['outcome_accuracy'])} | {pct(r['end_to_end_accuracy'])} |")
+                     f"{pct(r['outcome_accuracy'])} | {pct(r['end_to_end_accuracy'])} | {excl} |")
     table = "\n".join(lines)
     print(table)
     if a.output:
