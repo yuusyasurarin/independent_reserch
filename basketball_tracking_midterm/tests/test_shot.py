@@ -49,6 +49,14 @@ class ShotTests(unittest.TestCase):
         _, events = feed(arc(600, 20, 598, 170, 8)+arc(598, 180, 598, 300, 5), near_px=40.)
         self.assertEqual(events, [])
 
+    def test_margin_decides_a_crossing_just_outside_the_box(self):
+        # crosses the rim line about 1.17 half widths right of centre, then drifts in under the ring
+        path = arc(560, 60, 544, 170, 10)+arc(543, 178, 536, 230, 6)
+        _, default = feed(path)
+        _, strict = feed(path, margin_halfwidths=0.)
+        self.assertEqual(default[0]['result'], 'made')
+        self.assertEqual([(e['result'], e['reason']) for e in strict], [('miss', 'passed_outside_rim')])
+
     def test_score_counts_several_shots(self):
         made = arc(560, 60, 522, 170, 10)+arc(522, 178, 521, 230, 6)
         miss = arc(600, 60, 552, 170, 10)+arc(551, 180, 550, 260, 5)

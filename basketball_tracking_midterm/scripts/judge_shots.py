@@ -37,9 +37,12 @@ if __name__ == '__main__':
     p.add_argument('trajectory')
     p.add_argument('--rim', required=True, help='x1,y1,x2,y2 around the ring opening')
     p.add_argument('--fps', type=float, default=30.)
+    p.add_argument('--shot-margin', type=float, default=None,
+                   help='crossing allowed this many half widths outside the rim box (default 0.35 = src/shot.py)')
     p.add_argument('--json')
     a = p.parse_args()
-    judge = ShotJudge([float(v) for v in a.rim.split(',')], a.fps)
+    options = {} if a.shot_margin is None else dict(margin_halfwidths=a.shot_margin)
+    judge = ShotJudge([float(v) for v in a.rim.split(',')], a.fps, **options)
     for frame_id, centre in centres(a.trajectory):
         if (e := judge.update(frame_id, centre)):
             print(f"{e['result']:4s} {e['reason']:20s} frames {e['start_frame']}-{e['frame_id']} "

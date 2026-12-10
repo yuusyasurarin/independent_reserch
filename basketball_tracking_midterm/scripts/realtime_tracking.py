@@ -116,6 +116,11 @@ def draw(image,result,trace,hud,rim=None):
         cv2.putText(image,line,(12,26+22*k),cv2.FONT_HERSHEY_SIMPLEX,.55,(255,255,255),1)
 
 
+def shot_options(args):
+    """ShotJudge options from the command line; empty = the defaults in src/shot.py."""
+    return {} if args.shot_margin is None else dict(margin_halfwidths=args.shot_margin)
+
+
 def parse_rim(text):
     values=[float(v) for v in text.split(',')]
     if len(values)!=4 or values[2]<=values[0] or values[3]<values[1]:raise ValueError('--rim needs x1,y1,x2,y2')
@@ -154,7 +159,7 @@ def run(args):
     fps,width,height=source.fps,source.width,source.height
     rim=parse_rim(args.rim) if args.rim else None
     if args.select_rim:rim=select_rim(source)
-    judge=ShotJudge(rim,fps) if rim else None
+    judge=ShotJudge(rim,fps,**shot_options(args)) if rim else None
     power_start=power_state()
     output=None;recorder=None;framelog=None;raw_recorder=None;shotlog=None
     if args.record:
@@ -165,7 +170,7 @@ def run(args):
         shotlog=(output/'shots.jsonl').open('w',encoding='utf-8') if judge else None
         framelog=(output/'frames.jsonl').open('w',encoding='utf-8')
         save_json(output/'run_config.json',dict(args=vars(args),config=cfg,source=source.info,weights=detector.metadata,
-            weights_path=str(detector.path),condition=args.condition,method=args.method,rim=rim,
+            weights_path=str(detector.path),condition=args.condition,method=args.method,rim=rim,shot_options=judge.o if judge else None,
             frontend=args.frontend if args.condition=='G' else 'TrackingPolicy(B)',
             roi=dict(roi_imgsz=args.roi_imgsz,full_every=args.roi_full_every) if args.roi_imgsz else None,environment=environment(),power_at_start=power_start,command=sys.argv,
             notes='Display delay is fixed after capture; the smoother looks ahead --lookahead seconds; '
@@ -218,7 +223,7 @@ def run(args):
             session_seconds=clock()-session_start,captured=worker.counters['received'],displayed=shown,
             recorded=recorder.written if recorder else 0,recording_dropped=recorder.dropped if recorder else 0,
             raw_recorded=raw_recorder.written if raw_recorder else 0,raw_recording_dropped=raw_recorder.dropped if raw_recorder else 0,
-            shots=dict(rim=rim,**judge.score(),events=list(judge.events)) if judge else None,
+            shots=dict(rim=rim,options=judge.o,**judge.score(),events=list(judge.events)) if judge else None,
             tracking=worker.summary(),display_delay_s=stats(display_delay),result_margin_s=stats(result_margin),
             missing_results=missing,discarded_unreleased=store.discarded,
             display_delay_target_s=args.delay,lookahead_s=args.lookahead,max_backlog_s=args.max_backlog,
@@ -350,6 +355,9 @@ if __name__=='__main__':
                    help='fixed-lag output: bridge interpolation (default) or forward = causal output as is (use --lookahead 0)')
     p.add_argument('--rim',help='shot judgement: rim box x1,y1,x2,y2 in frame pixels')
     p.add_argument('--select-rim',action='store_true',help='shot judgement: drag a box around the rim on the first frame')
+    p.add_argument('--shot-margin',type=float,default=None,
+                   help='shot judgement: how far outside the rim box the crossing may be, in half widths '
+                        '(default 0.35 = src/shot.py; 0 = exactly the marked box)')
     a=p.parse_args()
     if (a.imgsz<32 or a.imgsz%32 or a.delay<0 or a.lookahead<0 or a.max_bridge<=0 or a.max_backlog<0
             or a.hold_margin<=0 or a.fps<=0 or a.display_scale<=0 or a.duration<0 or a.checkpoint_s<=0):
@@ -361,5 +369,6 @@ if __name__=='__main__':
     if a.no_display and not a.record:p.error('--no-display needs --record, otherwise nothing is produced')
     if a.record_raw and not a.record:p.error('--record-raw needs --record')
     if a.select_rim and a.no_display:p.error('--select-rim needs a display; use --rim instead')
+    if a.shot_margin is not None and a.shot_margin<=-1:p.error('--shot-margin must be greater than -1')
     if a.roi_imgsz and (a.roi_imgsz%32 or a.roi_imgsz>a.imgsz):p.error('--roi-imgsz must be a multiple of 32 and <= --imgsz')
     run(a)

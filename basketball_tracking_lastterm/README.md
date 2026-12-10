@@ -177,6 +177,17 @@ winget install Gyan.FFmpeg
 
 判定のしくみ（`basketball_tracking_midterm/src/shot.py`）：ボールがリングの上の接近エリアに入ったら見張り始め、リングの高さを上から下へ口の中で通過し、その後リングの下に見えるか、ネットに隠れて見えなくなったら「成功」、弾かれて上に戻る・口の外を通る・リングの横に落ちたら「失敗」です。詳しくは [体育館準備のレポート](../basketball_tracking_midterm/reports/2026-11-26-gym-day-prep/README.md) を参照してください。
 
+**判定の余裕（`--shot-margin`）**：リングの高さを横切った位置が、手で囲んだ枠の外でもどこまでなら「通過」とみなすかを、枠の半幅の何倍かで指定します。
+
+```powershell
+& $py shot/run_shot.py --method roi30 --camera-index 0 --rim 728,128,782,144 --shot-margin 0
+```
+
+- 省略すると 0.35（枠の左右に35%広げた範囲、12/08までと同じ）です。初期値は変えていないので、これまでの結果はそのまま再現できます。
+- `0` にすると、手で囲んだ枠ぴったりになります。12/08では、枠の外を横切ったのに「成功」とした4本がこれで直り、正しい「成功」は1本も失わない試算でした（[原因の分析](reports/2026-12-10-false-made/README.md)）。ただし12/08のデータだけで確かめた結果なので、次の撮影でも確かめてください。
+- 使った値は `run_config.json` の `shot_options` と、`session.json` の `shots.options` に記録されます。
+- `compare_shots.py` に付けると、全方式の実行と採点の両方に同じ値を使います。中間実験の `scripts/judge_shots.py`・`scripts/evaluate_shots.py` にも同じ引数があります。
+
 ### レコードトラッキング＋得点判定で比べる：`compare_shots.py`
 
 ```powershell
