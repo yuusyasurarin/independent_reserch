@@ -86,6 +86,29 @@ class ShotEvaluationTests(unittest.TestCase):
         events = [dict(start_frame=100, frame_id=130, result="made"), dict(start_frame=110, frame_id=140, result="made")]
         self.assertEqual(len(match(events, [dict(frame=120, result="made")], 15)), 1)
 
+    def test_excluded_ranges_drop_labels_and_overlapping_events(self):
+        from shot.evaluate_realtime_shots import apply_excluded
+        events = [dict(start_frame=100, frame_id=130, result="made"),   # 区間の外
+                  dict(start_frame=190, frame_id=210, result="miss"),   # 区間に一部だけ重なる → 外す
+                  dict(start_frame=250, frame_id=270, result="made")]   # 区間の中 → 外す
+        labels = [dict(frame=125, result="made"), dict(frame=260, result="made"), dict(frame=320, result="miss")]
+        kept_e, kept_l, out_e, out_l = apply_excluded(events, labels, [(200, 300)])
+        self.assertEqual([e["start_frame"] for e in kept_e], [100])
+        self.assertEqual([l["frame"] for l in kept_l], [125, 320])
+        self.assertEqual(len(out_e), 2)
+        self.assertEqual([l["frame"] for l in out_l], [260])
+        self.assertEqual(apply_excluded(events, labels, [])[:2], (events, labels))
+
+    def test_excluded_ranges_round_trip(self):
+        import tempfile
+        from shot.label_shots import load_excluded, save_excluded
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)/"shot_excluded.csv"
+            save_excluded(path, [])
+            self.assertFalse(path.exists())          # 除外を使わなければファイルを作らない
+            save_excluded(path, [(500, 900), (10, 40)])
+            self.assertEqual(load_excluded(path), [(10, 40), (500, 900)])
+
 
 class BoxCheckTests(unittest.TestCase):
     def test_rates_use_only_frames_with_a_visible_ball(self):

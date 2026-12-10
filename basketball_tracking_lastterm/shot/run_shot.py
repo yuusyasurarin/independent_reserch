@@ -9,6 +9,8 @@ basketball_tracking_midterm/src/shot.py（ボール中心がリングの高さ�
 
   --select-rim        最初のフレームでリングの口を囲むようにドラッグ → Enter
   --rim x1,y1,x2,y2   前回表示された値を使い回す（画面なしの実行ではこちら）
+  --shot-margin 0     得点判定の余裕。ボールがリングの枠の外をどこまで横切っても「通過」とみなすか（枠の半幅の何倍か）。
+                      省略時は 0.35（12/08までと同じ）。0 で手で囲んだ枠ぴったり
 
 例:
   python shot/run_shot.py --method roi30 --camera-index 0 --select-rim

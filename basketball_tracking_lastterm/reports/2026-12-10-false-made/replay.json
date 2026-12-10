@@ -1,0 +1,26 @@
+{
+ "0.35": {
+  "labels": 84,
+  "events": 94,
+  "matched": 84,
+  "correct": 71,
+  "same_as_live": 10,
+  "runs": 10
+ },
+ "0.0": {
+  "labels": 84,
+  "events": 94,
+  "matched": 84,
+  "correct": 75,
+  "same_as_live": 5,
+  "runs": 10
+ },
+ "-0.34": {
+  "labels": 84,
+  "events": 94,
+  "matched": 84,
+  "correct": 78,
+  "same_as_live": 3,
+  "runs": 10
+ }
+}

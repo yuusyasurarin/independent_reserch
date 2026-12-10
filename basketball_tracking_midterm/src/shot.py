@@ -19,6 +19,9 @@ States, per ball centre (None = no position this frame):
                          the side, or is below the rim but outside the opening
                          (|x - centre| > confirm_halfwidths * half width; added
                          2026-11-26 after one false 'made' on experiment12)
+margin_halfwidths can be set per run (--shot-margin in scripts/realtime_tracking.py, judge_shots.py,
+evaluate_shots.py). On the 2026-12-08 real-time runs 4 of 13 false 'made' crossed outside the marked box
+(1.13-1.31 half widths); 0 = exactly the marked box. The default stays 0.35 so earlier runs reproduce.
 All thresholds are engineering defaults in pixels of a 1280x720 frame and were not
 tuned on labelled shots. A ball passing in front of / behind the ring cannot be told
 apart in 2D; this is a known limitation.

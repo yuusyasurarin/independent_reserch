@@ -99,9 +99,12 @@ if __name__ == '__main__':
     p.add_argument('--events', nargs='+', required=True, help='video=trajectory_file')
     p.add_argument('--labels', default=str(ROOT/'data/shot_labels_visual.csv'))
     p.add_argument('--tolerance', type=int, default=15)
+    p.add_argument('--shot-margin', type=float, default=None,
+                   help='crossing allowed this many half widths outside the rim box (default 0.35 = src/shot.py)')
     p.add_argument('--json')
     a = p.parse_args()
-    summary, per_video = evaluate([x.split('=', 1) for x in a.events], a.labels, a.tolerance)
+    options = {} if a.shot_margin is None else dict(margin_halfwidths=a.shot_margin)
+    summary, per_video = evaluate([x.split('=', 1) for x in a.events], a.labels, a.tolerance, **options)
     print(json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in summary.items()}, ensure_ascii=False))
     if a.json:
-        Path(a.json).write_text(json.dumps(dict(summary=summary, per_video=per_video), indent=2), encoding='utf-8')
+        Path(a.json).write_text(json.dumps(dict(summary=summary, options=options, per_video=per_video), indent=2), encoding='utf-8')

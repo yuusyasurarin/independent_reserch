@@ -1,0 +1,195 @@
+run_id,method,run,candidate,start_frame,end_frame,label,note
+R01,roi30,roi30/realtime_20261208T101516724907Z,R01_00,919,959,made,layup from right; off backboard and through the net
+R02,roi30,roi30/realtime_20261208T101858781776Z,R02_01,1327,1351,made,arc from left; through the net
+R02,roi30,roi30/realtime_20261208T101858781776Z,R02_02,1593,1899,camera_moved,camera moved at ~1593; rim no longer in the selected box until the end of the run
+R02,roi30,roi30/realtime_20261208T101858781776Z,R02_00,,,none,person walking in front of camera; no ball
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_00,138,162,made,from left; off backboard; down through the net
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_01,226,266,miss,from right; off backboard; rolled off left side of rim
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_03,1534,1574,miss,from right; off backboard; off left side of rim
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_04,2209,2236,made,from below-left; through the net
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_05,3418,3451,miss,long arc from left; dropped left of rim
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_06,3975,3990,uncertain,ball came flat from right and dropped past right edge of rim; shot or pass unclear
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_08,4643,4676,occluded,person in front of camera; rim hidden
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_09,4710,4731,occluded,heads near rim; rim partly hidden; no ball seen
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_10,6791,6821,miss,from right; off backboard; fell outside right side of rim
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_11,7500,7536,made,from right; off backboard; through the net
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_13,9357,9397,miss,arc from left; off rim/backboard; rebounded left
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_02,,,none,low pass near camera
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_07,,,none,throw up-left out of view; not toward rim
+R03,roi30,roi30/realtime_20261208T102050490351Z,R03_12,,,none,long pass high above backboard
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_00,64,104,made,arc from left; bounced up off rim then dropped through
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_01,175,187,uncertain,passed left of rim at rim height without contact (zoomed); airball or pass
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_03,670,710,made,arc from left; off backboard top; through the net
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_04,836,872,miss,arc from right; bounced up-left off rim; fell outside left
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_05,943,961,miss,arc from left; hit left side of rim and bounced back left
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_06,1054,1066,uncertain,passed left of rim at rim height without contact (zoomed); airball or pass
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_08,1141,1162,made,arc from left; entered rim and dropped through net (zoomed)
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_09,1250,1262,uncertain,passed left of rim at rim height without contact (zoomed); airball or pass
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_10,1404,1419,uncertain,passed left of rim at rim height without contact (zoomed); airball or pass
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_11,1465,1480,uncertain,passed at left part of rim and continued down-right; contact/through unclear (zoomed)
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_12,1565,1580,miss,arc from left; hit front-left of rim and bounced back left
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_13,1946,1961,made,arc from left; dropped vertically through net
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_14,2194,2209,uncertain,passed left of rim at rim height without contact (zoomed); airball or pass
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_15,2325,2331,occluded,head near rim briefly; no ball
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_16,2435,2441,occluded,person near camera; rim hidden briefly; no ball
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_17,2953,2965,occluded,person near camera; rim hidden; no ball
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_02,,,none,ball low near stanchion
+R04,roi30,roi30/realtime_20261208T102810736759Z,R04_07,,,none,ball bouncing low near stanchion
+R05,g,g/realtime_20261208T103347056765Z,R05_00,64,91,miss,layup from right; off backboard; fell outside right of rim (zoomed)
+R05,g,g/realtime_20261208T103347056765Z,R05_01,371,426,miss,high ball from right; hit rim; bounced up-left and fell left
+R05,g,g/realtime_20261208T103347056765Z,R05_02,537,558,occluded,person in front of camera; rim hidden
+R05,g,g/realtime_20261208T103347056765Z,R05_03,630,662,miss,arc from left; long; fell beyond right of rim
+R05,g,g/realtime_20261208T103347056765Z,R05_04,792,828,miss,layup from left; sat on rim; rolled off right (zoomed)
+R05,g,g/realtime_20261208T103347056765Z,R05_05,1328,1372,made,high ball from top right; through the net
+R05,g,g/realtime_20261208T103347056765Z,R05_06,1928,1993,occluded,person in front of camera; rim hidden
+R05,g,g/realtime_20261208T103347056765Z,R05_07,2379,2382,occluded,person passing camera
+R05,g,g/realtime_20261208T103347056765Z,R05_08,2968,2998,miss,short shot from left below; came down left of rim without contact
+R05,g,g/realtime_20261208T103347056765Z,R05_09,3426,3441,miss,arc from left; hit front-left of rim and bounced back left
+R05,g,g/realtime_20261208T103347056765Z,R05_10,5223,5259,miss,layup from right; off backboard; fell right of rim
+R05,g,g/realtime_20261208T103347056765Z,R05_11,5917,5944,made,arc from left; through the net
+R05,g,g/realtime_20261208T103347056765Z,R05_12,7502,7529,made,arc from left; through the net
+R05,g,g/realtime_20261208T103347056765Z,R05_13,8631,8655,made,layup from left; off backboard; through the net
+R05,g,g/realtime_20261208T103347056765Z,R05_14,10487,10502,made,arc from left; through the net
+R05,g,g/realtime_20261208T103347056765Z,R05_16,11131,11158,miss,layup from left; off backboard; off left side of rim
+R05,g,g/realtime_20261208T103347056765Z,R05_17,11909,11945,made,arc from left; through the net
+R05,g,g/realtime_20261208T103347056765Z,R05_18,12238,12274,made,layup from right; high off backboard; through the net
+R05,g,g/realtime_20261208T103347056765Z,R05_19,12530,12536,occluded,person passing camera
+R05,g,g/realtime_20261208T103347056765Z,R05_22,14028,14060,made,short shot from right; rolled on rim and dropped through
+R05,g,g/realtime_20261208T103347056765Z,R05_23,14123,14144,occluded,person removing bib in front of camera; rim partly hidden
+R05,g,g/realtime_20261208T103347056765Z,R05_24,14190,14208,occluded,person in front of camera; rim hidden
+R05,g,g/realtime_20261208T103347056765Z,R05_15,,,none,horizontal pass from left to player on right under rim height
+R05,g,g/realtime_20261208T103347056765Z,R05_20,,,none,nothing visible
+R05,g,g/realtime_20261208T103347056765Z,R05_21,,,none,nothing visible
+R06,template,template/realtime_20261208T104458394917Z,R06_00,309,327,occluded,person in front of camera; rim hidden
+R06,template,template/realtime_20261208T104458394917Z,R06_01,1141,1153,occluded,person in front of camera; rim hidden
+R06,template,template/realtime_20261208T104458394917Z,R06_02,1335,1344,occluded,person in front of camera; rim hidden
+R06,template,template/realtime_20261208T104458394917Z,R06_03,1439,1475,made,layup from right; off backboard; through the net
+R06,template,template/realtime_20261208T104458394917Z,R06_04,2405,2447,uncertain,layup from right; dropped along left edge of rim; in or off front-left unclear (zoomed)
+R06,template,template/realtime_20261208T104458394917Z,R06_05,3000,3096,occluded,people in front of camera for ~3 s; rim hidden
+R06,template,template/realtime_20261208T104458394917Z,R06_06,3526,3574,miss,layup from right; bounced on rim and rolled off left
+R06,template,template/realtime_20261208T104458394917Z,R06_07,3671,3701,miss,arc from left; long; passed right of rim (zoomed)
+R06,template,template/realtime_20261208T104458394917Z,R06_08,4289,4337,miss,layup from right; off backboard; off left side of rim
+R06,template,template/realtime_20261208T104458394917Z,R06_09,5626,5659,made,layup from right; off backboard; through the net
+R06,template,template/realtime_20261208T104458394917Z,R06_10,5811,5853,uncertain,shot from left; hovered on rim and dropped at left edge; in or off unclear (zoomed)
+R06,template,template/realtime_20261208T104458394917Z,R06_12,6400,6436,made,short shot from left; rolled on rim; dropped through center
+R06,template,template/realtime_20261208T104458394917Z,R06_13,7274,7307,made,flat arc from left; through the net
+R06,template,template/realtime_20261208T104458394917Z,R06_14,7843,7895,uncertain,layup from right; sat on rim; dropped at left edge; in or off unclear (zoomed)
+R06,template,template/realtime_20261208T104458394917Z,R06_15,8003,8027,miss,long arc from right; off front-left of rim; fell left
+R06,template,template/realtime_20261208T104458394917Z,R06_16,8181,8221,made,arc from left; through the net
+R06,template,template/realtime_20261208T104458394917Z,R06_17,9122,9161,made,shot from left; rolled on rim; dropped through center
+R06,template,template/realtime_20261208T104458394917Z,R06_18,10298,10325,miss,shot from left; off right side of rim
+R06,template,template/realtime_20261208T104458394917Z,R06_19,11368,11400,miss,high ball from left; hit front-left of rim and bounced up-left
+R06,template,template/realtime_20261208T104458394917Z,R06_19b,11404,11439,truncated,second ball above rim when recording ended; result not recorded
+R06,template,template/realtime_20261208T104458394917Z,R06_11,,,none,low pass near right
+R07,b,b/realtime_20261208T105257333838Z,R07_01,223,265,miss,layup from right; bounced on rim; rolled off right
+R07,b,b/realtime_20261208T105257333838Z,R07_03,2339,2357,made,arc from upper right; entered rim and through the net (zoomed)
+R07,b,b/realtime_20261208T105257333838Z,R07_04,3529,3559,miss,arc from left; hit rim and bounced out left
+R07,b,b/realtime_20261208T105257333838Z,R07_05,4158,4176,uncertain,ball came from right at rim height and passed under the rim; low layup or pass unclear (zoomed)
+R07,b,b/realtime_20261208T105257333838Z,R07_06,5149,5193,made,arc from left; entered rim; held in net then dropped (zoomed)
+R07,b,b/realtime_20261208T105257333838Z,R07_09,6481,6493,occluded,heads near rim; no ball seen
+R07,b,b/realtime_20261208T105257333838Z,R07_10,6573,6597,miss,shot from left below; off front-left of rim
+R07,b,b/realtime_20261208T105257333838Z,R07_00,,,none,nothing visible
+R07,b,b/realtime_20261208T105257333838Z,R07_02,,,none,nothing visible
+R07,b,b/realtime_20261208T105257333838Z,R07_07,,,none,fast pass low
+R07,b,b/realtime_20261208T105257333838Z,R07_08,,,none,nothing visible
+R08,b,b/realtime_20261208T110151799802Z,R08_00,33,57,miss,arc from top left; reached rim then rimmed out left (zoomed)
+R08,b,b/realtime_20261208T110151799802Z,R08_01,210,221,uncertain,passed at left edge of rim without visible contact; airball in front or in (zoomed)
+R08,b,b/realtime_20261208T110151799802Z,R08_02,313,334,miss,arc from left; hit front-left rim and bounced back left
+R08,b,b/realtime_20261208T110151799802Z,R08_03,577,589,occluded,person in front of camera
+R08,b,b/realtime_20261208T110151799802Z,R08_04,618,636,made,panel ball; arc from top left; dropped straight through
+R08,b,b/realtime_20261208T110151799802Z,R08_06,828,864,miss,panel ball from left hit front-left rim and bounced high; fell right (a second ball tossed near the camera in front of rim is not a shot)
+R08,b,b/realtime_20261208T110151799802Z,R08_07,911,923,made,ball from top right entered rim center and through (zoomed)
+R08,b,b/realtime_20261208T110151799802Z,R08_09,1162,1192,uncertain,flat arc from left; passed left of rim without contact; airball or pass
+R08,b,b/realtime_20261208T110151799802Z,R08_11o,1333,1345,occluded,person in front of camera
+R08,b,b/realtime_20261208T110151799802Z,R08_11,1345,1366,miss,high arc from top; passed just outside left edge of rim without going in
+R08,b,b/realtime_20261208T110151799802Z,R08_12,1451,1463,occluded,person in front of camera
+R08,b,b/realtime_20261208T110151799802Z,R08_13,1641,1665,made,arc from top left; through the net
+R08,b,b/realtime_20261208T110151799802Z,R08_14,1749,1785,miss,flat arc from left; rolled around rim and fell out left
+R08,b,b/realtime_20261208T110151799802Z,R08_15,2288,2300,occluded,person in front of camera
+R08,b,b/realtime_20261208T110151799802Z,R08_16,2728,2760,miss,shot from left; bounced around left side of rim and fell left
+R08,b,b/realtime_20261208T110151799802Z,R08_17,3835,3871,miss,arc from top left; bounced up off rim and fell left
+R08,b,b/realtime_20261208T110151799802Z,R08_18,4013,4049,miss,arc from left; bounced up off rim/backboard and fell left
+R08,b,b/realtime_20261208T110151799802Z,R08_19,4082,4109,miss,shot from left below; rolled on rim and off left
+R08,b,b/realtime_20261208T110151799802Z,R08_21,4707,4746,made,shot from left below; rolled on rim; dropped through near center
+R08,b,b/realtime_20261208T110151799802Z,R08_22,6126,6156,made,shot from left below; through center of rim
+R08,b,b/realtime_20261208T110151799802Z,R08_23,6561,6605,made,shot from right below; rolled around rim; dropped through center
+R08,b,b/realtime_20261208T110151799802Z,R08_24,7294,7312,occluded,heads near rim; no ball seen
+R08,b,b/realtime_20261208T110151799802Z,R08_25,7718,7748,miss,shot from right below; bounced up off front rim; fell off left
+R08,b,b/realtime_20261208T110151799802Z,R08_26,7779,7806,made,arc from left below; through center of rim
+R08,b,b/realtime_20261208T110151799802Z,R08_27,8667,8688,made,high arc from top right; through center of rim
+R08,b,b/realtime_20261208T110151799802Z,R08_28,9412,9444,miss,shot from left below; airball passing left of rim
+R08,b,b/realtime_20261208T110151799802Z,R08_29,9507,9534,made,shot from left below; through center of rim
+R08,b,b/realtime_20261208T110151799802Z,R08_30,10131,10163,miss,high ball from top right; bounced off rim to the left
+R08,b,b/realtime_20261208T110151799802Z,R08_31,10267,10303,miss,arc from top left; bounced up off rim; out left
+R08,b,b/realtime_20261208T110151799802Z,R08_32,11521,11557,miss,arc from top left; bounced up-left off front rim
+R08,b,b/realtime_20261208T110151799802Z,R08_33,12858,12882,made,high ball from top right; through the rim
+R08,b,b/realtime_20261208T110151799802Z,R08_35,13338,13350,occluded,head near rim
+R08,b,b/realtime_20261208T110151799802Z,R08_05,,,none,ball near camera and a ball passing far left of rim
+R08,b,b/realtime_20261208T110151799802Z,R08_08,,,none,ball tossed near camera
+R08,b,b/realtime_20261208T110151799802Z,R08_10,,,none,no ball
+R08,b,b/realtime_20261208T110151799802Z,R08_20,,,none,nothing visible
+R08,b,b/realtime_20261208T110151799802Z,R08_34,,,none,ball passing high above backboard
+R09,full30,full30/realtime_20261208T111722164218Z,R09_00a,15,60,miss,panel ball high from top right; hit backboard/rim; bounced up-left and fell left
+R09,full30,full30/realtime_20261208T111722164218Z,R09_00b,65,95,made,plain ball layup from right; through the rim
+R09,full30,full30/realtime_20261208T111722164218Z,R09_01,150,180,miss,high ball from top right; bounced off to the right
+R09,full30,full30/realtime_20261208T111722164218Z,R09_02,224,252,made,panel ball bank shot from right; through the net (zoomed)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_03,325,361,miss,layup from left; rolled on rim and off left
+R09,full30,full30/realtime_20261208T111722164218Z,R09_05,687,708,uncertain,arc from left; passed rim's left end in a straight line without deflection (zoomed)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_07,831,840,occluded,person passing camera
+R09,full30,full30/realtime_20261208T111722164218Z,R09_09,1801,1819,occluded,person in front of camera
+R09,full30,full30/realtime_20261208T111722164218Z,R09_10,2804,2848,miss,arc from left; bounced on rim; fell off left (zoomed)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_11,3481,3508,miss,layup from left; came down left of rim; off (zoomed)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_12,4209,4253,miss,arc from left; bounced up off rim; fell left
+R09,full30,full30/realtime_20261208T111722164218Z,R09_13,5329,5353,made,arc from left; through the net
+R09,full30,full30/realtime_20261208T111722164218Z,R09_15,6638,6659,miss,high arc from top left; long; came down outside right end of rim (zoomed)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_17,7540,7558,uncertain,high arc from left; passed rim's left end in a straight line without deflection (zoomed)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_20,8401,8431,made,shot from right below; through center of rim
+R09,full30,full30/realtime_20261208T111722164218Z,R09_22,8834,8864,made,shot from left below; rolled on rim; through center
+R09,full30,full30/realtime_20261208T111722164218Z,R09_23,9906,9930,uncertain,arc from left; dropped at rim's left end; in or off unclear (zoomed)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_25,10970,10997,made,high arc from top right; through the rim
+R09,full30,full30/realtime_20261208T111722164218Z,R09_27,12652,12677,miss,ball came down on rim (moment partly hidden by a face near camera); bounced up-left
+R09,full30,full30/realtime_20261208T111722164218Z,R09_27o,12702,12722,occluded,heads near rim
+R09,full30,full30/realtime_20261208T111722164218Z,R09_28,12821,12836,made,ball from top entered rim and dropped through (zoomed)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_29,12875,12960,uncertain,several balls in the air and players near camera; cannot separate attempts
+R09,full30,full30/realtime_20261208T111722164218Z,R09_30,12973,13003,occluded,person in front of camera
+R09,full30,full30/realtime_20261208T111722164218Z,R09_31,13026,13070,uncertain,ball descending to rim hidden by a head at the key moment
+R09,full30,full30/realtime_20261208T111722164218Z,R09_32,13104,13149,made,high arc; bounced up off rim then dropped through (zoomed)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_33,13181,13375,uncertain,several balls and people near camera; cannot separate attempts
+R09,full30,full30/realtime_20261208T111722164218Z,R09_34,13376,13724,occluded,camera covered by a face (~12 s)
+R09,full30,full30/realtime_20261208T111722164218Z,R09_35,13725,13795,uncertain,several balls and people near camera after camera uncovered
+R09,full30,full30/realtime_20261208T111722164218Z,R09_36,13834,13877,truncated,shot from right; ball in rim when recording ended
+R09,full30,full30/realtime_20261208T111722164218Z,R09_04,,,none,ball thrown up past right edge of backboard; not toward rim
+R09,full30,full30/realtime_20261208T111722164218Z,R09_06,,,none,nothing visible
+R09,full30,full30/realtime_20261208T111722164218Z,R09_08,,,none,nothing visible
+R09,full30,full30/realtime_20261208T111722164218Z,R09_14,,,none,pass thrown up-left
+R09,full30,full30/realtime_20261208T111722164218Z,R09_16,,,none,pass to right under rim height
+R09,full30,full30/realtime_20261208T111722164218Z,R09_18,,,none,nothing visible
+R09,full30,full30/realtime_20261208T111722164218Z,R09_19,,,none,pass above rim left to right
+R09,full30,full30/realtime_20261208T111722164218Z,R09_21,,,none,throw up-left
+R09,full30,full30/realtime_20261208T111722164218Z,R09_24,,,none,ball near camera
+R09,full30,full30/realtime_20261208T111722164218Z,R09_26,,,none,pass high above backboard
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_00,242,282,made,layup from right; off backboard; through the net
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_02,919,935,uncertain,arc from left; dropped at rim's left end; in or off unclear (zoomed)
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_03,1090,1105,uncertain,arc from left; passed rim's left end and continued diagonally (zoomed)
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_04,1274,1295,miss,arc from left; bounced back off front-left rim
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_05,1750,1783,made,layup from right; off backboard; through the net
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_06,1805,1838,made,layup from right; off backboard; dropped through left-center
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_07,2376,2420,made,layup from right; off backboard; through the net
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_09,3537,3567,miss,arc from right; bounced on rim and rolled off left
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_10,4511,4526,occluded,person in front of camera
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_11,4844,4874,made,shot from left below; rolled on rim; through the net
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_12,5496,5511,occluded,person in front of camera
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_13,5684,5726,miss,layup from left; rolled along rim and off left
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_14,5748,5800,uncertain,layup from left reached rim; outcome hidden by a head near camera
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_15,6780,6807,miss,layup from left; rolled off left of rim
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_16,7337,7355,uncertain,arc from left; passed rim's left end and continued diagonally
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_17,8105,8138,made,shot from left below; through the net
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_18,8198,8222,miss,layup from right; bounced off backboard/rim toward the camera
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_19,8843,8879,miss,arc from left; rolled across rim and off right
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_24,9381,9399,uncertain,arc from left; passed rim's left end and continued diagonally
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_01,,,none,nothing visible
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_08,,,none,ball thrown up-left out of view
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_20,,,none,nothing visible
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_21,,,none,nothing visible
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_22,,,none,nothing visible
+R10,template_roi30,template_roi30/realtime_20261208T112810968041Z,R10_23,,,none,nothing visible
