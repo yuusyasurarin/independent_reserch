@@ -1,0 +1,101 @@
+{
+ "labels": "data/shot_labels_visual.csv (Claude visual, not verified by the user)",
+ "results": {
+  "shot_dev_20261126 (condition G)": {
+   "v1": {
+    "labelled_attempts": 22,
+    "judged_events": 20,
+    "matched": 20,
+    "outcome_accuracy": 1.0,
+    "end_to_end_accuracy": 0.9090909090909091,
+    "made_precision": 1.0,
+    "made_recall": 0.9090909090909091,
+    "correct": 20
+   },
+   "v1_margin0": {
+    "labelled_attempts": 22,
+    "judged_events": 20,
+    "matched": 20,
+    "outcome_accuracy": 0.95,
+    "end_to_end_accuracy": 0.8636363636363636,
+    "made_precision": 1.0,
+    "made_recall": 0.8181818181818182,
+    "correct": 19
+   },
+   "v2": {
+    "labelled_attempts": 22,
+    "judged_events": 20,
+    "matched": 20,
+    "outcome_accuracy": 0.85,
+    "end_to_end_accuracy": 0.7727272727272727,
+    "made_precision": 1.0,
+    "made_recall": 0.6363636363636364,
+    "correct": 17
+   }
+  },
+  "shot_models_20261126 model1": {
+   "v1": {
+    "labelled_attempts": 22,
+    "judged_events": 21,
+    "matched": 20,
+    "outcome_accuracy": 0.95,
+    "end_to_end_accuracy": 0.8636363636363636,
+    "made_precision": 0.9,
+    "made_recall": 0.8181818181818182,
+    "correct": 19
+   },
+   "v1_margin0": {
+    "labelled_attempts": 22,
+    "judged_events": 21,
+    "matched": 20,
+    "outcome_accuracy": 0.9,
+    "end_to_end_accuracy": 0.8181818181818182,
+    "made_precision": 0.8888888888888888,
+    "made_recall": 0.7272727272727273,
+    "correct": 18
+   },
+   "v2": {
+    "labelled_attempts": 22,
+    "judged_events": 21,
+    "matched": 20,
+    "outcome_accuracy": 0.8,
+    "end_to_end_accuracy": 0.7272727272727273,
+    "made_precision": 0.8571428571428571,
+    "made_recall": 0.5454545454545454,
+    "correct": 16
+   }
+  },
+  "shot_models_20261126 model2": {
+   "v1": {
+    "labelled_attempts": 22,
+    "judged_events": 20,
+    "matched": 20,
+    "outcome_accuracy": 1.0,
+    "end_to_end_accuracy": 0.9090909090909091,
+    "made_precision": 1.0,
+    "made_recall": 0.9090909090909091,
+    "correct": 20
+   },
+   "v1_margin0": {
+    "labelled_attempts": 22,
+    "judged_events": 20,
+    "matched": 20,
+    "outcome_accuracy": 0.95,
+    "end_to_end_accuracy": 0.8636363636363636,
+    "made_precision": 1.0,
+    "made_recall": 0.8181818181818182,
+    "correct": 19
+   },
+   "v2": {
+    "labelled_attempts": 22,
+    "judged_events": 20,
+    "matched": 20,
+    "outcome_accuracy": 0.8,
+    "end_to_end_accuracy": 0.7272727272727273,
+    "made_precision": 1.0,
+    "made_recall": 0.5454545454545454,
+    "correct": 16
+   }
+  }
+ }
+}

@@ -1,0 +1,592 @@
+{
+ "data": "2026-12-08 realtime_shot runs with the user's labels (development set)",
+ "baselines": {
+  "v1": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 71
+  },
+  "v1_m0": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75
+  },
+  "v2_no_descent_check": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  }
+ },
+ "sweep": {
+  "0.05": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 54,
+   "made_lost": 30,
+   "false_made": 0
+  },
+  "0.06": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 55,
+   "made_lost": 29,
+   "false_made": 0
+  },
+  "0.07": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 55,
+   "made_lost": 29,
+   "false_made": 0
+  },
+  "0.08": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 56,
+   "made_lost": 28,
+   "false_made": 0
+  },
+  "0.09": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 60,
+   "made_lost": 24,
+   "false_made": 0
+  },
+  "0.1": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 65,
+   "made_lost": 19,
+   "false_made": 0
+  },
+  "0.11": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 70,
+   "made_lost": 14,
+   "false_made": 0
+  },
+  "0.12": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 9,
+   "false_made": 0
+  },
+  "0.13": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 9,
+   "false_made": 0
+  },
+  "0.14": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 78,
+   "made_lost": 6,
+   "false_made": 0
+  },
+  "0.15": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 80,
+   "made_lost": 4,
+   "false_made": 0
+  },
+  "0.16": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 81,
+   "made_lost": 2,
+   "false_made": 1
+  },
+  "0.17": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 80,
+   "made_lost": 2,
+   "false_made": 2
+  },
+  "0.18": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 79,
+   "made_lost": 1,
+   "false_made": 4
+  },
+  "0.19": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 77,
+   "made_lost": 1,
+   "false_made": 6
+  },
+  "0.2": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 1,
+   "false_made": 7
+  },
+  "0.21": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 1,
+   "false_made": 7
+  },
+  "0.22": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 1,
+   "false_made": 7
+  },
+  "0.23": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 1,
+   "false_made": 7
+  },
+  "0.24": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 1,
+   "false_made": 7
+  },
+  "0.25": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 77,
+   "made_lost": 0,
+   "false_made": 7
+  },
+  "0.26": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 77,
+   "made_lost": 0,
+   "false_made": 7
+  },
+  "0.27": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 77,
+   "made_lost": 0,
+   "false_made": 7
+  },
+  "0.28": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.29": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.3": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.31": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.32": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.33": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.34": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.35": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.36": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.37": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.38": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.39": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.4": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.41": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.42": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.43": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.44": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.45": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 76,
+   "made_lost": 0,
+   "false_made": 8
+  },
+  "0.46": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.47": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.48": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.49": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.5": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.51": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.52": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.53": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.54": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.55": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.56": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.57": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.58": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.59": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  },
+  "0.6": {
+   "labels": 84,
+   "events": 94,
+   "matched": 84,
+   "correct": 75,
+   "made_lost": 0,
+   "false_made": 9
+  }
+ },
+ "loro": [
+  {
+   "held_out": "b/realtime_20261208T105257333838Z",
+   "chosen_limit": 0.16,
+   "labels": 5,
+   "events": 7,
+   "matched": 5,
+   "correct": 5,
+   "made_lost": 0,
+   "false_made": 0
+  },
+  {
+   "held_out": "b/realtime_20261208T110151799802Z",
+   "chosen_limit": 0.16,
+   "labels": 16,
+   "events": 17,
+   "matched": 16,
+   "correct": 16,
+   "made_lost": 0,
+   "false_made": 0
+  },
+  {
+   "held_out": "full30/realtime_20261208T111722164218Z",
+   "chosen_limit": 0.16,
+   "labels": 10,
+   "events": 10,
+   "matched": 10,
+   "correct": 10,
+   "made_lost": 0,
+   "false_made": 0
+  },
+  {
+   "held_out": "g/realtime_20261208T103347056765Z",
+   "chosen_limit": 0.15,
+   "labels": 13,
+   "events": 15,
+   "matched": 13,
+   "correct": 10,
+   "made_lost": 3,
+   "false_made": 0
+  },
+  {
+   "held_out": "roi30/realtime_20261208T101516724907Z",
+   "chosen_limit": 0.16,
+   "labels": 1,
+   "events": 1,
+   "matched": 1,
+   "correct": 1,
+   "made_lost": 0,
+   "false_made": 0
+  },
+  {
+   "held_out": "roi30/realtime_20261208T101858781776Z",
+   "chosen_limit": 0.16,
+   "labels": 1,
+   "events": 1,
+   "matched": 1,
+   "correct": 1,
+   "made_lost": 0,
+   "false_made": 0
+  },
+  {
+   "held_out": "roi30/realtime_20261208T102050490351Z",
+   "chosen_limit": 0.16,
+   "labels": 9,
+   "events": 9,
+   "matched": 9,
+   "correct": 9,
+   "made_lost": 0,
+   "false_made": 0
+  },
+  {
+   "held_out": "roi30/realtime_20261208T102810736759Z",
+   "chosen_limit": 0.16,
+   "labels": 0,
+   "events": 0,
+   "matched": 0,
+   "correct": 0,
+   "made_lost": 0,
+   "false_made": 0
+  },
+  {
+   "held_out": "template/realtime_20261208T104458394917Z",
+   "chosen_limit": 0.18,
+   "labels": 14,
+   "events": 16,
+   "matched": 14,
+   "correct": 11,
+   "made_lost": 0,
+   "false_made": 3
+  },
+  {
+   "held_out": "template_roi30/realtime_20261208T112810968041Z",
+   "chosen_limit": 0.16,
+   "labels": 15,
+   "events": 18,
+   "matched": 15,
+   "correct": 14,
+   "made_lost": 1,
+   "false_made": 0
+  }
+ ],
+ "loro_total": {
+  "labels": 84,
+  "correct": 77,
+  "made_lost": 4,
+  "false_made": 3
+ },
+ "chosen_limit_all_runs": 0.16,
+ "chosen_result": {
+  "labels": 84,
+  "events": 94,
+  "matched": 84,
+  "correct": 81,
+  "made_lost": 2,
+  "false_made": 1
+ }
+}
