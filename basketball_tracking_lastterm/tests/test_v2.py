@@ -154,6 +154,22 @@ class GymTests(unittest.TestCase):
         for c in set(conds):
             self.assertEqual(conds.count(c), 2)
 
+    def test_per_game_slots_end_by_key_not_by_time(self):
+        from unittest import mock
+        from gym.run_session import slot_seconds, wait_for_start
+        self.assertEqual(slot_seconds("A", 6), 360)                              # これまでどおり
+        self.assertEqual(slot_seconds("A", 6, minutes=4), 240)
+        self.assertIsNone(slot_seconds("A", 6, per_game=True))                  # 試合ごと：時間で終えない
+        self.assertEqual(slot_seconds("A", 6, minutes=15, per_game=True), 900)  # --minutes は上限
+        self.assertEqual(slot_seconds("rim", 1.0, per_game=True), 60)
+        self.assertNotIn("--duration", command("g", Path("out"), camera_index=1, rim="1,2,3,4", seconds=None))
+        with mock.patch("builtins.input", return_value=""):
+            self.assertTrue(wait_for_start("A01", "b"))
+        with mock.patch("builtins.input", return_value=" Q "):
+            self.assertFalse(wait_for_start("A01", "b"))
+        with mock.patch("builtins.input", side_effect=KeyboardInterrupt):
+            self.assertFalse(wait_for_start("A01", "b"))
+
     def test_hints_ignore_exclude(self):
         from v2.label_shots_v2 import load_hints
         with tempfile.TemporaryDirectory() as d:

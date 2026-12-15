@@ -1,0 +1,2 @@
+frame,status,x1,y1,x2,y2,reason,recorded_at
+1755,absent,,,,,CVAT書き出し1回目（cvat_export_1）で付け漏れ。CVATのフレーム番号143（f01755.jpg）。本人がチャットで「absentでした」と回答,2026-12-15
