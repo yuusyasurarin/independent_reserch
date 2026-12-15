@@ -1,0 +1,21 @@
+{
+ "note": "12/14, all v1m0 events, labels not read",
+ "crop": 320,
+ "zoom_imgsz": 640,
+ "full_imgsz": 1280,
+ "frames": 2088,
+ "live_yolo_frames": {
+  "events": 113,
+  "median_rel_std": 0.043326457584622544
+ },
+ "zoom": {
+  "events": 108,
+  "median_rel_std": 0.04478561927036413
+ },
+ "full": {
+  "events": 111,
+  "median_rel_std": 0.036486974291392305
+ },
+ "zoom_found": 1673,
+ "full_found": 1806
+}

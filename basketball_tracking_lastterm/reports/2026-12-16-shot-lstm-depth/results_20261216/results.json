@@ -1,0 +1,268 @@
+{
+ "fixed": {
+  "variant": "traj",
+  "hidden": 32,
+  "epochs": 300,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "threshold": 0.5,
+  "size_t": 0.15
+ },
+ "main": {
+  "v1m0": {
+   "n": 106,
+   "correct": 94,
+   "made_pred": 53,
+   "made_hit": 42,
+   "made_true": 43,
+   "false_made": 11,
+   "false_miss": 1,
+   "non_shots": 8,
+   "non_shots_called_made": 0,
+   "only_this_correct": 0,
+   "only_v1m0_correct": 0,
+   "mcnemar_p": 1.0
+  },
+  "lstm_veto": {
+   "n": 106,
+   "correct": 96,
+   "made_pred": 47,
+   "made_hit": 40,
+   "made_true": 43,
+   "false_made": 7,
+   "false_miss": 3,
+   "non_shots": 8,
+   "non_shots_called_made": 0,
+   "only_this_correct": 4,
+   "only_v1m0_correct": 2,
+   "mcnemar_p": 0.6875
+  },
+  "lstm": {
+   "n": 106,
+   "correct": 96,
+   "made_pred": 47,
+   "made_hit": 40,
+   "made_true": 43,
+   "false_made": 7,
+   "false_miss": 3,
+   "non_shots": 8,
+   "non_shots_called_made": 0,
+   "only_this_correct": 4,
+   "only_v1m0_correct": 2,
+   "mcnemar_p": 0.6875
+  },
+  "size_veto": {
+   "n": 106,
+   "correct": 93,
+   "made_pred": 52,
+   "made_hit": 41,
+   "made_true": 43,
+   "false_made": 11,
+   "false_miss": 2,
+   "non_shots": 8,
+   "non_shots_called_made": 0,
+   "only_this_correct": 0,
+   "only_v1m0_correct": 1,
+   "mcnemar_p": 1.0
+  }
+ },
+ "A_traj_size": {
+  "lstm_veto": {
+   "n": 106,
+   "correct": 94,
+   "made_pred": 47,
+   "made_hit": 39,
+   "made_true": 43,
+   "false_made": 8,
+   "false_miss": 4,
+   "non_shots": 8,
+   "non_shots_called_made": 0,
+   "only_this_correct": 3,
+   "only_v1m0_correct": 3,
+   "mcnemar_p": 1.0
+  },
+  "lstm": {
+   "n": 106,
+   "correct": 94,
+   "made_pred": 47,
+   "made_hit": 39,
+   "made_true": 43,
+   "false_made": 8,
+   "false_miss": 4,
+   "non_shots": 8,
+   "non_shots_called_made": 0,
+   "only_this_correct": 3,
+   "only_v1m0_correct": 3,
+   "mcnemar_p": 1.0
+  }
+ },
+ "C_seeds_5_9": {
+  "lstm_veto": {
+   "n": 106,
+   "correct": 96,
+   "made_pred": 47,
+   "made_hit": 40,
+   "made_true": 43,
+   "false_made": 7,
+   "false_miss": 3,
+   "non_shots": 8,
+   "non_shots_called_made": 0,
+   "only_this_correct": 4,
+   "only_v1m0_correct": 2,
+   "mcnemar_p": 0.6875
+  },
+  "lstm": {
+   "n": 106,
+   "correct": 96,
+   "made_pred": 47,
+   "made_hit": 40,
+   "made_true": 43,
+   "false_made": 7,
+   "false_miss": 3,
+   "non_shots": 8,
+   "non_shots_called_made": 0,
+   "only_this_correct": 4,
+   "only_v1m0_correct": 2,
+   "mcnemar_p": 0.6875
+  }
+ },
+ "B_loro": {
+  "12/14": {
+   "v1m0": {
+    "n": 106,
+    "correct": 94,
+    "made_pred": 53,
+    "made_hit": 42,
+    "made_true": 43,
+    "false_made": 11,
+    "false_miss": 1,
+    "non_shots": 8,
+    "non_shots_called_made": 0,
+    "only_this_correct": 0,
+    "only_v1m0_correct": 0,
+    "mcnemar_p": 1.0
+   },
+   "lstm_veto": {
+    "n": 106,
+    "correct": 97,
+    "made_pred": 46,
+    "made_hit": 40,
+    "made_true": 43,
+    "false_made": 6,
+    "false_miss": 3,
+    "non_shots": 8,
+    "non_shots_called_made": 0,
+    "only_this_correct": 5,
+    "only_v1m0_correct": 2,
+    "mcnemar_p": 0.453125
+   },
+   "lstm": {
+    "n": 106,
+    "correct": 96,
+    "made_pred": 47,
+    "made_hit": 40,
+    "made_true": 43,
+    "false_made": 7,
+    "false_miss": 3,
+    "non_shots": 8,
+    "non_shots_called_made": 0,
+    "only_this_correct": 5,
+    "only_v1m0_correct": 3,
+    "mcnemar_p": 0.7265625
+   }
+  },
+  "12/08": {
+   "v1m0": {
+    "n": 84,
+    "correct": 75,
+    "made_pred": 40,
+    "made_hit": 31,
+    "made_true": 31,
+    "false_made": 9,
+    "false_miss": 0,
+    "non_shots": 10,
+    "non_shots_called_made": 0,
+    "only_this_correct": 0,
+    "only_v1m0_correct": 0,
+    "mcnemar_p": 1.0
+   },
+   "lstm_veto": {
+    "n": 84,
+    "correct": 78,
+    "made_pred": 31,
+    "made_hit": 28,
+    "made_true": 31,
+    "false_made": 3,
+    "false_miss": 3,
+    "non_shots": 10,
+    "non_shots_called_made": 0,
+    "only_this_correct": 6,
+    "only_v1m0_correct": 3,
+    "mcnemar_p": 0.5078125
+   },
+   "lstm": {
+    "n": 84,
+    "correct": 76,
+    "made_pred": 33,
+    "made_hit": 28,
+    "made_true": 31,
+    "false_made": 5,
+    "false_miss": 3,
+    "non_shots": 10,
+    "non_shots_called_made": 0,
+    "only_this_correct": 6,
+    "only_v1m0_correct": 5,
+    "mcnemar_p": 1.0
+   }
+  },
+  "両日": {
+   "v1m0": {
+    "n": 190,
+    "correct": 169,
+    "made_pred": 93,
+    "made_hit": 73,
+    "made_true": 74,
+    "false_made": 20,
+    "false_miss": 1,
+    "non_shots": 18,
+    "non_shots_called_made": 0,
+    "only_this_correct": 0,
+    "only_v1m0_correct": 0,
+    "mcnemar_p": 1.0
+   },
+   "lstm_veto": {
+    "n": 190,
+    "correct": 175,
+    "made_pred": 77,
+    "made_hit": 68,
+    "made_true": 74,
+    "false_made": 9,
+    "false_miss": 6,
+    "non_shots": 18,
+    "non_shots_called_made": 0,
+    "only_this_correct": 11,
+    "only_v1m0_correct": 5,
+    "mcnemar_p": 0.210113525390625
+   },
+   "lstm": {
+    "n": 190,
+    "correct": 172,
+    "made_pred": 80,
+    "made_hit": 68,
+    "made_true": 74,
+    "false_made": 12,
+    "false_miss": 6,
+    "non_shots": 18,
+    "non_shots_called_made": 0,
+    "only_this_correct": 11,
+    "only_v1m0_correct": 8,
+    "mcnemar_p": 0.6476058959960938
+   }
+  }
+ }
+}
