@@ -12,7 +12,7 @@
 - raw.mp4 に書けなかったフレームがある実行（session.json の raw_dropped_frames が空でない）は、
   フレーム番号がずれるので流さない。
 - リングの位置は元の実行と同じ値を使う。
-- 1回の流し直しは録画と同じ長さかかる（10分の録画×5方式で約50分）。
+- 1回の流し直しは録画と同じ長さかかる（10分の録画×6方式で約60分）。
 出力先の中に同じ名前のフォルダがあれば止まる（上書きしない）。
 """
 import argparse
@@ -24,7 +24,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from gym.gym_common import CONDITIONS, MIDTERM, command, read_json  # noqa: E402
 
-DEFAULT = ["roi30", "g", "template", "full30", "b"]
+DEFAULT = ["roi30", "g", "template", "template_roi30", "full30", "b"]
 
 
 def main():

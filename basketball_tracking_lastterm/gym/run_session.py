@@ -8,19 +8,27 @@
 
 計画（--plan）
   rim  1分だけ `g` を動かし、最初の画面でリングを囲む（--select-rim）。表示された rim を以降で使う
-  A    バッテリー駆動の比較。roi30 / roi30_la / g_la / g / g / g_la / roi30_la / roi30 を各7分
-       （_la は負荷適応あり。ABBA の順なので電池残量の影響が偏らない）
-  B    得点判定のデータ集め。roi30_la を10分×3回（AC 電源があればつないでよい。電源は自動で記録される）
+  A    バッテリー駆動のリアルタイム比較。b / g / g_la / roi30 / roi30_la / roi30_la / roi30 / g_la / g / b を各6分
+       （_la は負荷適応あり。前後対称の順なので電池残量の影響が偏らない）
+  B    残りの方式のリアルタイムの記録と得点判定のデータ集め。template / template_roi30 / roi30_la を各10分
+       （AC 電源があればつないでよい。電源は自動で記録される）
+
+試合ごとに動かす（--per-game、2026-12-14 追加）
+  1つの枠 = 試合1つ。各枠の前にコンソールで Enter を待つ（試合の合間は何も動かさない）
+  枠は時間では終わらない。試合が終わったら映像の窓で Q か Esc → 記録を保存して、次の枠の前で待つ
+  --minutes を一緒に付けたときだけ、その時間を上限として自動で終える
 
 止め方
-  1つの枠を早めに終える   … 映像の窓で Q か Esc（次の枠に進む）
+  1つの枠を終える         … 映像の窓で Q か Esc（--per-game なしならすぐ次の枠、ありなら Enter を待つ）
   計画全体を止める         … コンソールで Ctrl+C を1回だけ（記録を保存してから止まる。2回押さない）
-  途中から再開             … --start A5 のように枠の名前を指定
+                             --per-game で Enter を待っているときは q と Enter でも止まる
+  途中から再開             … --start A06 のように枠の名前を指定
 
 例:
   python gym/run_session.py --plan rim --camera-index 1
   python gym/run_session.py --plan A --camera-index 1 --rim 589,291,631,303
-  python gym/run_session.py --plan A --camera-index 1 --rim 589,291,631,303 --start A5
+  python gym/run_session.py --plan A --camera-index 1 --rim 589,291,631,303 --per-game
+  python gym/run_session.py --plan A --camera-index 1 --rim 589,291,631,303 --start A06
   python gym/run_session.py --plan B --camera-index 1 --rim 589,291,631,303
 """
 import argparse
@@ -56,6 +64,24 @@ def run_child(cmd):
             print("Ctrl+C を受け取りました。記録の保存が終わるまで待っています（もう押さないでください）…", flush=True)
 
 
+def slot_seconds(plan_name, plan_minutes, minutes=None, per_game=False):
+    """枠の長さ（秒）。None は「時間で終えない」（Q / Esc で終える）。"""
+    if plan_name == "rim":
+        return 60*plan_minutes
+    if per_game:
+        return 60*minutes if minutes else None
+    return 60*(minutes or plan_minutes)
+
+
+def wait_for_start(slot, condition):
+    """--per-game のとき、試合が始まるまで待つ。続けるなら True。"""
+    try:
+        answer = input(f"\n次は {slot}（{condition}）。試合が始まったら Enter（ここで終えるなら q と Enter）: ")
+    except (KeyboardInterrupt, EOFError):
+        return False
+    return answer.strip().lower() != "q"
+
+
 def row_for(slot, condition, started, folder):
     runs = sorted(folder.glob("realtime_*"))
     row = dict(slot=slot, condition=condition, started=started, folder=str(runs[-1]) if runs else "（なし）")
@@ -83,8 +109,10 @@ def main():
     p.add_argument("--plan", choices=list(PLANS), required=True)
     p.add_argument("--camera-index", type=int, required=True, help="カメラの番号（12/08 の体育館では 1）")
     p.add_argument("--rim", help="リングの位置 x1,y1,x2,y2（--plan rim 以外では必須）")
-    p.add_argument("--minutes", type=float, help="各枠の時間（分）。省略時は計画の値（A は7分、B は10分）")
-    p.add_argument("--start", help="この枠から始める（例 A5）")
+    p.add_argument("--minutes", type=float, help="各枠の時間（分）。省略時は計画の値（A は6分、B は10分）")
+    p.add_argument("--start", help="この枠から始める（例 A06）")
+    p.add_argument("--per-game", action="store_true",
+                   help="1つの枠を試合1つにする。各枠の前に Enter を待ち、枠は Q / Esc で終える（--minutes を付けたときだけ上限）")
     p.add_argument("--min-battery", type=float, default=20., help="バッテリー駆動でこの残量（%%）未満なら次の枠を始めない")
     p.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="保存先のフォルダ")
     a, extra = p.parse_known_args()
@@ -103,6 +131,10 @@ def main():
     for slot, condition, minutes in plan:
         if condition not in CONDITIONS:
             raise KeyError(condition)
+        per_game = a.per_game and a.plan != "rim"
+        if per_game and not wait_for_start(slot, condition):
+            print(f"ここで止めます。続きは --start {slot} で再開できます", flush=True)
+            break
         pw = power()
         if pw["source"] != "ac" and pw["battery_percent"] is not None and pw["battery_percent"] < a.min_battery:
             print(f"バッテリー残量 {pw['battery_percent']}% が {a.min_battery}% 未満なので、{slot} 以降は始めません。"
@@ -110,8 +142,9 @@ def main():
             break
         stamp = datetime.now().strftime("%H%M%S")
         folder = a.root/f"{slot}_{condition}_{stamp}"   # 同じ枠をやり直しても前の記録を上書きしない
-        seconds = 60*(a.minutes if a.minutes and a.plan != "rim" else minutes)
-        print(f"\n=== {slot}: {condition}（{seconds/60:g}分）  電源 {pw['source']} {pw['battery_percent']}%  "
+        seconds = slot_seconds(a.plan, minutes, a.minutes, per_game)
+        length = f"{seconds/60:g}分" if seconds else "試合が終わったら映像の窓で Q"
+        print(f"\n=== {slot}: {condition}（{length}）  電源 {pw['source']} {pw['battery_percent']}%  "
               f"バッテリー節約 {pw.get('battery_saver')} ===", flush=True)
         cmd = command(condition, folder, camera_index=a.camera_index, rim=a.rim, select_rim=a.plan == "rim",
                       seconds=seconds, extra=extra)
