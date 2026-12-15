@@ -8,7 +8,7 @@
 |---|---|---|
 | 1. 追跡方式の比較 | `tracking/` | 普通のカメラでリアルタイムトラッキングを行い、方式ごとに FPS・遅延を測る。正解付きの録画ではレコードトラッキングで TSR も比べる。得点判定なし |
 | 2. 追跡＋得点判定 | `shot/` | 1の各方式に得点判定（シュートの成功・失敗）を加えて、カメラでリアルタイムに動かす。判定の正しさはラベル付きの録画（レコードトラッキング）で比べる |
-| 3. 魚眼カメラの撮影 | `fisheye/` | Accuvision の魚眼カメラ（UVC）で撮影する。1台版と2台版。各フレームのPC受信時刻と iSerialNumber を記録する |
+| 3. 魚眼カメラの撮影 | （非公開） | 試作のみで実験に使わなかったため、GitHub には載せていない |
 | 5. 改良版と12/14の実験 | `v2/`、`gym/` | 負荷適応（遅れたら YOLO だけ省く）、得点判定 v2、12/14 の体育館実験の手順と道具（2026-12-10 追加。1〜4のプログラムは変更していない） |
 
 **12/14 の体育館での実験の手順とコマンドは [reports/2026-12-14-gym-plan](reports/2026-12-14-gym-plan/README.md) にまとめています。**
@@ -49,12 +49,6 @@ cd D:\自主研究\independent_reserch\basketball_tracking_lastterm
 
 ```powershell
 $py = "..\basketball_tracking_midterm\.venv\Scripts\python.exe"
-```
-
-魚眼カメラを1080p・60fpsで保存するときは、ffmpeg があると GPU（NVENC）で圧縮できて安定します（なくても動きます。後述）。
-
-```powershell
-winget install Gyan.FFmpeg
 ```
 
 テスト（カメラ・GPUは不要）：
@@ -214,88 +208,9 @@ winget install Gyan.FFmpeg
 
 ---
 
-## 3. 魚眼カメラの撮影（`fisheye/`）
+## 3. 魚眼カメラの撮影
 
-カメラの仕様：Accuvision、UVC、USB3.0、NV12 1920x1080 60fps、2台を同期させる機能なし、iSerialNumber で1台ずつ識別。
-1台あたり約1.5Gbps（1920×1080×1.5バイト×60fps）使うので、2台は別々のUSBコントローラーにつなぎます。
-
-### 手順1：カメラの確認 `list_cameras.py`
-
-```powershell
-& $py fisheye/list_cameras.py --probe
-```
-
-つながっているカメラごとに、OpenCVの番号・名前・**シリアル番号（iSerialNumber）**・**USBコントローラー**が出ます。
-`--probe` を付けると、各カメラを NV12 1920x1080 60fps で3秒開き、実際の形式と実測fpsを表示します。
-
-- 番号は挿し直すと変わることがあるので、撮影ではシリアル番号で指定します。
-- 2台が同じUSBコントローラーにつながっていると警告が出ます。ノートPCの左右のポートや、USB-Cポートは別のコントローラーのことが多いです。
-- シリアル番号は、DirectShow のデバイス情報から Windows のデバイスツリーをたどって読みます（追加のソフトは不要）。カメラがシリアル番号を持たない場合は「なし」と出ます。
-
-### 手順2：1台で撮る `record_one.py`
-
-```powershell
-& $py fisheye/record_one.py --serial <シリアル番号>
-```
-
-`q` か `Esc` で終了します。撮影中に `m` を押すと、その時刻が `markers.csv` に残ります。保存先は `results/fisheye/one_<日時>/` です。
-
-### 手順3：2台で撮る `record_two.py`
-
-```powershell
-& $py fisheye/record_two.py --serials <シリアル1> <シリアル2>
-```
-
-保存先は `results/fisheye/two_<日時>/` で、2台ぶんの `cam_<シリアル>.mp4` と `cam_<シリアル>_timestamps.csv` ができます。
-2台が同じ時計（同じプログラム内の QueryPerformanceCounter、開始時刻も共通）で時刻を記録するので、2台の時刻はそのまま引き算できます。
-撮影の最初にフラッシュを光らせるか手を叩いて `m` を押しておくと、後で2台の映像を目で見比べて、ずれを確認できます。
-
-### 共通の引数
-
-| 引数 | 既定 | 意味 |
-|---|---|---|
-| `--width --height --fps` | 1920 1080 60 | カメラに要求する解像度とfps |
-| `--fourcc` | NV12 | カメラに要求する画素形式 |
-| `--codec` | auto | 動画の圧縮方法。auto は ffmpeg+NVENC（GPU）→ ffmpeg+x264 → OpenCVのMJPG の順で使えるもの。`none` は動画を保存せず時刻だけ記録（fps・帯域の確認用） |
-| `--quality` | 20 | 画質（NVENCの -cq、x264の -crf。小さいほど高画質で大きいファイル） |
-| `--queue-frames` | 90 | 圧縮待ちで貯められるフレーム数（1080pで1枚約6MB）。あふれたフレームは動画に書かず、記録に残す |
-| `--duration` | 0 | 指定秒数で自動終了（0は手動） |
-| `--backend` | dshow | OpenCVの入力方式。シリアル番号での指定は dshow のみ。うまく60fps出ないときは `--backend msmf --index N` も試せる |
-| `--no-preview` | − | プレビュー画面を出さない（PCの負荷を下げる） |
-
-要求と違う形式（例：NV12でなくMJPG、60fpsでない）でカメラが動いたときは、開始時に「※要求と違う形式」と表示されます。
-
-### 保存されるファイル
-
-`<名前>_timestamps.csv`（1フレーム1行）：
-
-| 列 | 意味 |
-|---|---|
-| seq | 受け取った順の番号（0から） |
-| file_frame | 動画ファイルの中で何番目のフレームか。圧縮が追いつかず書けなかったフレームは -1 |
-| host_time_s | 撮影開始時刻 t0 からの、PCがフレームを受け取った時刻（秒、ナノ秒の桁まで）。2台版では2台で共通 |
-| host_perf_counter_ns | 同じ時刻の QueryPerformanceCounter の生の値（ナノ秒） |
-| host_unix_ns | 同じ時刻の UTC の時計（ナノ秒） |
-| interval_ms | 前のフレームとの間隔 |
-| suspected_gap | 間隔が1.5フレーム分を超えたら1（その間のフレームが失われた可能性） |
-
-**動画の k 番目のフレームの時刻は、file_frame が k の行の host_time_s を使ってください。** 動画ファイルに書かれたfps（60）は名目上の値で、実際の間隔とは違います。
-
-`session.json`：カメラごとのシリアル番号・VID/PID・USBコントローラー・実際の形式・実測fps・間隔の中央値/95%点/最大・欠落の疑いの数・書けなかった数、時計の情報（QueryPerformanceCounter の周波数、UTCとの対応）、共通の開始時刻。
-
-受信時刻について：DirectShow（既定）では、新しいフレームを受け取ってBGRに変換し終えた直後の時刻です。変換にかかる数msはどのフレームでもほぼ同じなので、2台の比較ではほぼ打ち消されます。カメラ内部で露光してからUSBで届くまでの遅れは含みません（同じ型番なら2台でほぼ同じと考えられますが、未測定です）。
-
-### 手順4：2台のフレームを組にする `pair_frames.py`
-
-```powershell
-& $py fisheye/pair_frames.py results/fisheye/two_20261205_101500
-```
-
-受信時刻が最も近いフレーム同士を1対1で組にして `pairs.csv`（各動画内のフレーム番号と時刻差）と `pairs_summary.json` を作ります。
-時刻差が半フレーム（60fpsで約8.3ms）を超える組は捨てます（`--max-diff-ms` で変更）。マーカーで2台の遅れの差がわかったら `--offset-ms` で補正できます。
-2台は同期していないので、撮影タイミングは最大で約8msずれます。速いボールの三角測量では、組にしたあと時刻で位置を補間するのが確実です。
-
-魚眼レンズのキャリブレーションと三角測量は、中間実験の `scripts/fisheye_calibrate.py` と `scripts/triangulate_ball.py` を使います。
+魚眼カメラ2台で撮影するプログラム（`fisheye/`）は、試作のみで実験に使わなかったため、GitHub には載せていません。
 
 ---
 
@@ -387,5 +302,3 @@ winget install Gyan.FFmpeg
 
 - 中間実験のテスト75件（追加した条件Bのテスト1件を含む）と、このフォルダのテスト11件がすべて通りました。
 - `compare_tracking.py` のレコードトラッキングで `template`・`b`・`full30` を experiment10 の最初の8秒で通して動かし、表ができることを確認しました。さらに `template` で experiment10 全編を流し、TSR@0.5・AUC・中心10px以内率まで採点できることを確認しました（バッテリー駆動で間引き率が82%だったため、TSR@0.5は50.0%と低く、方式の評価には使えません）。
-- PC内蔵カメラ（Surface Camera Front）で、番号とシリアル番号の対応づけ、USBコントローラーの表示、`record_one.py` による録画と時刻の記録を確認しました。内蔵カメラは NV12・60fps に対応していないため、警告が出ることも確認しました。
-- **魚眼カメラ本体と、2台同時の撮影（`record_two.py`）はまだ試せていません。** 最初に `list_cameras.py --probe` と `record_two.py --codec none --duration 30` で、2台とも60fps出るか、欠落の疑いが出ないかを確認してください。

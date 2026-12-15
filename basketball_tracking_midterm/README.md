@@ -661,21 +661,13 @@ Eでは後から得たYOLO位置を起点に、最大0.4秒前まで画像を逆
 - `evaluate_realtime_log.py` は、実際に追跡処理したフレームと、間引いて補間で埋めたフレームに分けた精度（`by_processing`）、実測fps、実測のない最長時間を出します。
 - `scripts/sweep_realtime.py` は複数の設定を順に測って1つの表にまとめます。バッテリー残量が `--min-battery`（既定15%）を下回ると、以降の測定を始めずに「skipped」と記録します。
 
-## 14. 次の目標に向けたプログラム（魚眼カメラ2台・3次元・得点判定）
-
-手順の全体は [リポジトリ直下のREADME「次の目標」](../README.md#次の目標魚眼カメラ2台による3次元追跡と得点判定) にまとめています。このフォルダに追加したものは次のとおりです。いずれも `tests/test_stereo.py` の合成シーンで動作を確認しただけで、実際の魚眼カメラ・体育館では未検証です。
+## 14. 正解データの変換と、別の動画での評価
 
 | ファイル | 用途 |
 |---|---|
-| `scripts/fisheye_calibrate.py` | チェスボード動画・画像から魚眼の内部パラメータ（K, D）を推定 |
-| `scripts/court_pose.py` | コート基準点のクリックと solvePnP による外部パラメータ（R, t）の推定 |
-| `scripts/triangulate_ball.py` | 2台の追跡ログからコート座標の3次元軌道CSVを作成 |
-| `scripts/score_detector.py` | 3次元軌道からリング面の通過を判定し、手動の得点記録と照合 |
-| `scripts/evaluate_3d.py` | 座標が分かっている場所に置いたボールで3次元位置の誤差（m）を測る。軌道が得られた時間の割合も出す（2026-11-16追加） |
 | `scripts/import_cvat_gt.py` | CVATのYOLO 1.1エクスポートを追跡評価用の正解CSVへ変換（experiment10で既存CSVと全行一致を確認） |
-| `src/stereo.py` | 歪み補正・三角測量・時刻合わせ・得点判定の共通処理 |
-| `configs/court_fiba.json` | コート座標系と基準点・リング位置の定義（体育館の実測値に書き換える） |
-| `configs/experiment_fisheye.template.json` | 魚眼動画用の実験設定のひな形 |
+
+魚眼カメラ2台による3次元追跡の試作（`src/stereo.py` など）は、実験に使っていないため GitHub には載せていません。
 
 `run_fixed_lag.py`、`realtime_tracking.py`、`evaluate_realtime_log.py` には `--config` を追加し、experiment10以外の動画・正解・重みを指定できるようにしました。省略時は従来どおり `configs/experiment_f.json` です。
 

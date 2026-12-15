@@ -8,8 +8,15 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/"fisheye"))
 
 from lastterm_common import DEFAULT_COMPARE, METHODS, REALTIME, absolutize, build_command  # noqa: E402
-from pair_frames import pair  # noqa: E402
-from uvc_devices import instance_id_from_path, usb_identity  # noqa: E402
+
+# fisheye/（魚眼カメラ2台の撮影）は実験に使っていないため GitHub には載せていない。無いときはそのテストを飛ばす。
+try:
+    from pair_frames import pair  # noqa: E402
+    from uvc_devices import instance_id_from_path, usb_identity  # noqa: E402
+    HAS_FISHEYE = True
+except ImportError:
+    HAS_FISHEYE = False
+SKIP_FISHEYE = unittest.skipUnless(HAS_FISHEYE, "fisheye/ は公開版に含めていない")
 
 
 class MethodTests(unittest.TestCase):
@@ -43,6 +50,7 @@ class MethodTests(unittest.TestCase):
         self.assertEqual(cmd.count("--record"), 1)
 
 
+@SKIP_FISHEYE
 class PairTests(unittest.TestCase):
     def test_pairs_nearest_frames_one_to_one(self):
         a = [(k/60, k) for k in range(10)]
@@ -121,6 +129,7 @@ class BoxCheckTests(unittest.TestCase):
         self.assertAlmostEqual(r["box_when_ball_not_visible_rate"], .5)
 
 
+@SKIP_FISHEYE
 class DevicePathTests(unittest.TestCase):
     def test_composite_device_path(self):
         path = r"\\?\usb#vid_045e&pid_0c1e&mi_00#6&2b18d1a0&0&0000#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\global"
