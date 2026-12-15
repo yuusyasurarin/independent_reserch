@@ -26,3 +26,55 @@ results/
 /colab_ball_tracking/bundle_sha256.txt
 /colab_ball_tracking/manifest.json
 /colab_ball_tracking/annotation_report.json
+
+# 公開しないもの（2026-12-16 整理）。手元には残し、GitHub には載せない。
+# 実験に使わなかった試作（3次元・魚眼、ByteTrack・Ultralytics版の試行）、置き換えたカメラ道具、
+# 作業記録・エディタ設定・計画書PDF。
+/.vscode/settings.json
+/CVAT_DATASET.md
+/TRACKING_TEST_09_10.md
+/docs/repository_cleanup_20261029.json
+/docs/repository_cleanup_20261029.md
+/camera_probe.py
+/camera_video_recorder.py
+/dual_camera_recorder.py
+/elp_camera_demo.py
+/project_runtime.py
+/synchronized_video_writer.py
+/requirements.txt
+/prepare_tracking_test.py
+/様式2_申請書・自主研究計画書(基)_v3_tanaka.pdf
+/colab_ball_tracking/README.md
+/colab_ball_tracking/build_bundle.py
+/colab_ball_tracking/bytetrack.yaml
+/colab_ball_tracking/make_notebook.py
+/colab_ball_tracking/requirements-colab.txt
+/colab_ball_tracking/run_tracking_test.py
+/colab_ball_tracking/test_tracking_colab.ipynb
+/colab_ball_tracking/test_tracking_eval.py
+/colab_ball_tracking/tracking_eval.py
+/colab_ball_yolo/README.md
+/colab_ball_yolo/requirements-colab.txt
+/colab_ball_yolo/train_ball_colab.ipynb
+/colab_ball_yolo/train_yolo.py
+/basketball_tracking_midterm/colab_upload.sha256
+/basketball_tracking_midterm/configs/court_fiba.json
+/basketball_tracking_midterm/configs/experiment_fisheye.template.json
+/basketball_tracking_midterm/scripts/court_pose.py
+/basketball_tracking_midterm/scripts/evaluate_3d.py
+/basketball_tracking_midterm/scripts/fisheye_calibrate.py
+/basketball_tracking_midterm/scripts/make_shot_reel.py
+/basketball_tracking_midterm/scripts/score_detector.py
+/basketball_tracking_midterm/scripts/triangulate_ball.py
+/basketball_tracking_midterm/scripts/verify_delivery.py
+/basketball_tracking_midterm/src/stereo.py
+/basketball_tracking_midterm/tests/test_stereo.py
+/basketball_tracking_lastterm/fisheye/capture_core.py
+/basketball_tracking_lastterm/fisheye/list_cameras.py
+/basketball_tracking_lastterm/fisheye/pair_frames.py
+/basketball_tracking_lastterm/fisheye/record_one.py
+/basketball_tracking_lastterm/fisheye/record_two.py
+/basketball_tracking_lastterm/fisheye/uvc_devices.py
+
+# CVAT の書き出し（アカウント情報を含むことがある）
+/basketball_tracking_lastterm/*.zip

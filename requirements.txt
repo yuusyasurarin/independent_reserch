@@ -1,4 +1,0 @@
-# Camera preview/recording tools at the repository root only.
-# For YOLOv5 experiments, use basketball_tracking_midterm/scripts/setup_windows.ps1.
-numpy==2.5.2
-opencv-contrib-python==4.14.0.94
