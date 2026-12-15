@@ -1,0 +1,99 @@
+{
+ "data": "2026-12-08 (development, 84 shots), leave-one-run-out",
+ "grid": {
+  "variant": [
+   "traj",
+   "traj_size"
+  ],
+  "hidden": [
+   16,
+   32
+  ],
+  "epochs": [
+   100,
+   300
+  ]
+ },
+ "rows": [
+  {
+   "variant": "traj",
+   "hidden": 16,
+   "epochs": 100,
+   "n": 84,
+   "v1m0": 75,
+   "lstm": 67,
+   "veto": 74,
+   "lstm_non_shots_called_made": 0
+  },
+  {
+   "variant": "traj",
+   "hidden": 16,
+   "epochs": 300,
+   "n": 84,
+   "v1m0": 75,
+   "lstm": 72,
+   "veto": 75,
+   "lstm_non_shots_called_made": 0
+  },
+  {
+   "variant": "traj",
+   "hidden": 32,
+   "epochs": 100,
+   "n": 84,
+   "v1m0": 75,
+   "lstm": 72,
+   "veto": 75,
+   "lstm_non_shots_called_made": 0
+  },
+  {
+   "variant": "traj",
+   "hidden": 32,
+   "epochs": 300,
+   "n": 84,
+   "v1m0": 75,
+   "lstm": 76,
+   "veto": 79,
+   "lstm_non_shots_called_made": 0
+  },
+  {
+   "variant": "traj_size",
+   "hidden": 16,
+   "epochs": 100,
+   "n": 84,
+   "v1m0": 75,
+   "lstm": 71,
+   "veto": 75,
+   "lstm_non_shots_called_made": 0
+  },
+  {
+   "variant": "traj_size",
+   "hidden": 16,
+   "epochs": 300,
+   "n": 84,
+   "v1m0": 75,
+   "lstm": 72,
+   "veto": 75,
+   "lstm_non_shots_called_made": 0
+  },
+  {
+   "variant": "traj_size",
+   "hidden": 32,
+   "epochs": 100,
+   "n": 84,
+   "v1m0": 75,
+   "lstm": 72,
+   "veto": 76,
+   "lstm_non_shots_called_made": 0
+  },
+  {
+   "variant": "traj_size",
+   "hidden": 32,
+   "epochs": 300,
+   "n": 84,
+   "v1m0": 75,
+   "lstm": 70,
+   "veto": 74,
+   "lstm_non_shots_called_made": 0
+  }
+ ]
+}
