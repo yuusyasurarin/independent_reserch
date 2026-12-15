@@ -67,7 +67,8 @@
 ### できなかったこと
 
 - 「ボール保持者の位置で補う」方法は作っていません。0.4 秒を超えて見えない区間は補えていません。
-- LSTM による得点判定は、正解付きのシュートが 27 本の段階で、成功・失敗の正解率が 52〜70% にとどまり、ルールに大きく劣りました。
+- LSTM による得点判定は、ルールを確かに上回るところまでは行きませんでした。12/08 の84本で学習し、12/14 の106本で採点すると 96本（90.6%）で、ルールの 94本（88.7%）と比べて差ははっきりしません（p=0.69）（[2026-12-16 の検証](basketball_tracking_lastterm/reports/2026-12-16-shot-lstm-depth/README.md)）。
+- ボールの見かけの大きさから奥行きを推定し、リングの手前・奥を見分ける方法は、測定の精度が足りず効きませんでした（同じ検証）。
 - 魚眼カメラ2台による3次元の追跡は、試作のみで実験には使っていません。
 
 ---
@@ -138,6 +139,7 @@
 | 12/10 | 得点判定の間違いの分析、v2 と負荷適応の開発 | [basketball_tracking_lastterm/reports/](basketball_tracking_lastterm/reports/) |
 | 12/14〜12/15 | 体育館での最後の撮影（評価用）と採点 | [2026-12-14-gym](basketball_tracking_lastterm/reports/2026-12-14-gym/README.md) |
 | 12/15 | 最終まとめ | [2026-12-17-final](basketball_tracking_lastterm/reports/2026-12-17-final/README.md) |
+| 12/16 | 得点判定の新しい方法（LSTM、大きさによる奥行き）の検証 | [2026-12-16-shot-lstm-depth](basketball_tracking_lastterm/reports/2026-12-16-shot-lstm-depth/README.md) |
 
 ---
 
