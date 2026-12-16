@@ -1,0 +1,767 @@
+frame,k_methods
+117,template_roi30
+118,template_roi30
+119,template_roi30
+120,template_roi30
+121,template_roi30
+122,template_roi30
+127,roi15
+128,roi15
+129,roi15
+131,roi15
+132,roi15
+133,template_roi30
+134,full30 template_roi30
+135,full30 template_roi30
+136,full30 template_roi30
+137,full30 template_roi30
+138,full30 template_roi30
+139,full30 template_roi30
+141,full30
+142,full30
+358,nolk
+359,nolk
+360,nolk
+361,nolk
+362,nolk
+363,nolk template template_roi30
+364,nolk template template_roi30
+365,nolk template template_roi30
+366,nolk template template_roi30
+367,template template_roi30
+368,template template_roi30
+369,template template_roi30
+370,template template_roi30
+377,g roi15 roi30
+378,g template roi15 full30 roi30
+379,g template roi15 full30 roi30
+380,g template full30
+381,g template full30
+382,g template full30
+383,g template full30
+384,g template full30
+385,g template full30 template_roi30
+386,template full30 template_roi30
+387,template_roi30
+388,template_roi30
+389,template_roi30
+390,template_roi30
+391,template_roi30
+392,template_roi30
+393,template_roi30
+394,nolk template full30 roi30
+395,nolk template full30 roi30
+397,nolk
+398,nolk
+399,nolk
+400,nolk
+401,nolk
+402,nolk
+664,nolk
+665,g nolk template roi15 full30 roi30 template_roi30
+666,g nolk template roi15 full30 roi30 template_roi30
+668,nolk template template_roi30
+669,nolk template template_roi30
+670,nolk template template_roi30
+671,nolk template_roi30
+672,nolk template_roi30
+673,template_roi30
+697,nolk roi30 template_roi30
+698,nolk roi30 template_roi30
+699,nolk template full30 roi30 template_roi30
+700,nolk template full30 roi30 template_roi30
+701,nolk template full30 roi30 template_roi30
+702,nolk full30 roi30 template_roi30
+703,roi30 template_roi30
+704,roi30 template_roi30
+705,template roi30 template_roi30
+706,template
+708,template
+709,template
+710,template
+711,template
+712,template
+716,template_roi30
+717,template_roi30
+719,template_roi30
+720,template_roi30
+721,template_roi30
+722,template_roi30
+723,template template_roi30
+724,template roi15 template_roi30
+725,template roi15
+726,template
+727,template
+728,template
+729,template
+730,template
+731,template
+743,nolk
+744,nolk full30 roi30 template_roi30
+745,nolk full30 roi30 template_roi30
+746,nolk full30 roi30 template_roi30
+747,nolk full30 roi30 template_roi30
+748,nolk full30 roi30 template_roi30
+749,nolk full30 roi30 template_roi30
+750,nolk full30 roi30 template_roi30
+751,nolk full30 roi30 template_roi30
+779,nolk
+780,nolk
+781,g nolk template roi15 full30 roi30 template_roi30
+782,g nolk template roi15 full30 roi30 template_roi30
+783,g nolk template roi15 full30 roi30 template_roi30
+784,nolk
+785,nolk
+786,nolk
+787,nolk
+794,g nolk template roi15
+795,g nolk template roi15
+797,nolk
+798,nolk
+799,nolk
+800,nolk
+801,nolk
+802,nolk
+805,full30 template_roi30
+806,full30 roi30 template_roi30
+808,full30 template_roi30
+809,full30 template_roi30
+810,full30 template_roi30
+811,full30 template_roi30
+813,template_roi30
+819,full30 roi30 template_roi30
+820,full30 roi30 template_roi30
+821,template_roi30
+822,template_roi30
+823,template_roi30
+824,template_roi30
+825,template_roi30
+826,template_roi30
+827,template_roi30
+842,g nolk template roi15 full30 roi30 template_roi30
+843,g nolk template roi15 full30 roi30 template_roi30
+844,g nolk template roi15 full30 roi30 template_roi30
+845,g nolk template roi15 full30 roi30 template_roi30
+846,g nolk template roi15 full30 roi30 template_roi30
+847,g nolk template roi15 full30 roi30 template_roi30
+848,g nolk template roi15 full30 roi30 template_roi30
+849,g nolk template roi15 full30 roi30 template_roi30
+850,g nolk template roi15 full30 roi30 template_roi30
+887,nolk
+888,nolk
+889,nolk
+890,nolk roi15
+891,g nolk template roi15 full30
+892,g nolk template full30 roi30 template_roi30
+893,nolk template roi30 template_roi30
+894,nolk roi30 template_roi30
+895,nolk roi30 template_roi30
+896,roi30 template_roi30
+897,roi30 template_roi30
+898,template_roi30
+1039,template template_roi30
+1055,g nolk full30
+1056,g nolk full30 roi30 template_roi30
+1057,g nolk full30 roi30 template_roi30
+1058,g nolk roi15 full30 roi30 template_roi30
+1059,g nolk roi15 full30 roi30 template_roi30
+1060,g nolk roi15 full30 roi30 template_roi30
+1061,g nolk roi15 full30 roi30 template_roi30
+1062,g nolk roi15 full30 roi30 template_roi30
+1063,g nolk roi15 full30 roi30 template_roi30
+1064,roi30 template_roi30
+1075,roi30 template_roi30
+1076,roi30 template_roi30
+1077,roi30 template_roi30
+1080,roi30 template_roi30
+1081,roi30 template_roi30
+1082,roi30
+1089,template full30 roi30 template_roi30
+1090,template full30 roi30 template_roi30
+1091,template full30 roi30 template_roi30
+1092,template full30 roi30 template_roi30
+1093,template full30 roi30 template_roi30
+1094,full30 roi30
+1095,full30 roi30
+1096,full30 roi30
+1097,full30 roi30
+1562,g nolk roi15
+1563,g nolk template roi15 template_roi30
+1564,g nolk template roi15 full30 roi30 template_roi30
+1565,g nolk template roi15 full30 roi30 template_roi30
+1566,g nolk roi15 full30 roi30
+1567,g nolk roi15
+1568,g nolk roi15
+1569,nolk
+1703,template
+1704,template
+1706,template
+1707,template
+1708,template
+1709,template
+1710,template
+1711,template
+1743,g template
+1744,g template
+1762,full30
+1763,full30
+1797,full30 roi30 template_roi30
+2099,full30 roi30
+2100,full30 roi30
+2106,template_roi30
+2107,template_roi30
+2167,roi30 template_roi30
+2168,full30 roi30 template_roi30
+2170,full30 roi30 template_roi30
+2331,nolk
+2332,nolk
+2333,nolk
+2334,nolk
+2335,g nolk template roi15 full30 roi30 template_roi30
+2336,g nolk template roi15 full30 roi30 template_roi30
+2337,g nolk template roi15 full30 roi30 template_roi30
+2338,g nolk template roi15 full30 roi30 template_roi30
+2340,g full30 roi30 template_roi30
+2341,full30 roi30 template_roi30
+2342,roi30 template_roi30
+2343,roi30 template_roi30
+2412,g nolk template roi15
+2413,g nolk template roi15 full30 roi30 template_roi30
+2414,g nolk template roi15 full30 roi30 template_roi30
+2415,g nolk template roi15 full30 roi30 template_roi30
+2416,g nolk template full30 roi30 template_roi30
+2417,g nolk template full30 roi30 template_roi30
+2418,g nolk template full30 roi30 template_roi30
+2419,g nolk template full30 roi30 template_roi30
+2420,g nolk full30 roi30 template_roi30
+2421,full30 roi30 template_roi30
+2430,g nolk template full30 roi30 template_roi30
+2431,g nolk template full30 roi30 template_roi30
+2432,g nolk template full30 roi30 template_roi30
+2433,g nolk template full30 roi30 template_roi30
+2434,g nolk template full30 roi30 template_roi30
+2435,g nolk template full30 roi30 template_roi30
+2436,nolk template template_roi30
+2437,nolk template template_roi30
+2438,nolk template template_roi30
+2459,g roi15
+2460,g nolk template roi15 full30 roi30
+2461,g nolk template roi15 full30 roi30
+2462,g nolk template roi15
+2463,nolk
+2464,nolk
+2465,nolk
+2466,nolk full30 roi30
+2467,nolk full30 roi30
+2468,nolk
+2574,nolk
+2808,nolk template_roi30
+2809,g nolk template roi15 full30 roi30 template_roi30
+2810,g nolk template roi15 full30 roi30 template_roi30
+2811,nolk template template_roi30
+2812,nolk template template_roi30
+2813,nolk template template_roi30
+2814,nolk template template_roi30
+2815,nolk template template_roi30
+2817,template
+2822,full30 roi30
+2823,full30 roi30
+2824,roi30
+3021,template template_roi30
+3056,template
+3058,template
+3083,template
+3084,template
+3085,g nolk template roi15
+3086,g nolk template roi15
+3087,g nolk template roi15
+3088,g nolk template roi15
+3089,g nolk template roi15
+3090,g nolk template roi15
+3091,template
+3106,nolk
+3107,nolk template
+3109,nolk template
+3110,nolk template
+3111,nolk template
+3112,nolk template
+3113,nolk template
+3114,nolk template
+3115,template full30 roi30
+3116,roi30
+3119,template_roi30
+3120,template_roi30
+3121,template_roi30
+3142,roi30
+3143,template full30 roi30 template_roi30
+3144,template full30 roi30 template_roi30
+3145,template full30 roi30 template_roi30
+3162,template
+3163,g nolk template
+3164,g nolk template
+3165,g nolk template
+3166,g nolk template roi15
+3167,g nolk roi15
+3168,g nolk roi15
+3189,full30
+3190,full30
+3192,roi30
+3193,roi30 template_roi30
+3194,roi30 template_roi30
+3195,roi30 template_roi30
+3196,roi30 template_roi30
+3574,template
+3575,template
+3576,template
+3577,template
+3578,template
+3580,template
+3634,roi15
+3635,nolk template roi15
+3636,g nolk template roi15 full30 roi30 template_roi30
+3638,g nolk template roi15 full30 roi30 template_roi30
+3639,g nolk template roi15 full30 roi30 template_roi30
+3640,g nolk template roi15 full30 roi30 template_roi30
+3641,g nolk template roi15 full30 roi30 template_roi30
+3642,nolk template roi15 full30 roi30 template_roi30
+3643,nolk template full30 roi30 template_roi30
+3644,roi30
+3845,nolk
+3846,nolk
+3847,nolk
+3848,g nolk template roi15
+3849,nolk template
+3850,nolk
+3851,nolk
+3852,nolk
+3853,nolk
+4256,nolk
+4257,nolk
+4258,nolk
+4259,nolk
+4260,nolk
+4261,nolk
+4262,nolk template
+4263,nolk template
+4264,nolk template
+4265,g template
+4267,template
+4268,template
+4269,template
+4270,template
+4302,roi15
+4303,roi15
+4304,roi15
+4305,roi15
+4306,roi15
+4308,roi15
+4370,roi15
+4371,roi15
+4372,roi15
+4373,roi15
+4374,roi15
+4375,roi15
+4376,g roi15
+4377,g
+4378,g
+4540,template
+4541,template roi15
+4542,template roi15
+4543,template roi15
+4545,template roi15
+4546,template roi15
+4547,roi15 full30 roi30 template_roi30
+4548,full30 roi30 template_roi30
+4549,template_roi30
+4551,template_roi30
+4552,template_roi30
+4632,g nolk template roi15 roi30 template_roi30
+4633,g nolk template roi15 roi30 template_roi30
+4634,g nolk template roi15 full30 roi30 template_roi30
+4635,g nolk template roi15 full30 roi30 template_roi30
+4636,g nolk template roi15 full30 roi30 template_roi30
+4637,g nolk template roi15 full30 roi30 template_roi30
+4638,g nolk template roi15 full30 roi30 template_roi30
+4639,g nolk template roi15 full30 roi30 template_roi30
+4640,g nolk template roi15 full30 roi30 template_roi30
+5415,nolk
+5416,g nolk template roi15 full30 roi30 template_roi30
+5417,g nolk template roi15 full30 roi30 template_roi30
+5418,g nolk template roi15 full30 roi30 template_roi30
+5419,g nolk template roi15 full30 roi30 template_roi30
+5420,g nolk template roi15 full30 roi30 template_roi30
+5421,g nolk template roi15 full30 roi30 template_roi30
+5422,g nolk template roi15 full30 roi30 template_roi30
+5423,g nolk template roi15 full30 roi30 template_roi30
+5424,g template roi15 full30 roi30 template_roi30
+5433,nolk full30
+5434,nolk full30
+5435,nolk full30
+5436,nolk full30 roi30 template_roi30
+5437,nolk full30 roi30 template_roi30
+5438,nolk full30 roi30 template_roi30
+5439,nolk full30 roi30 template_roi30
+5440,nolk full30 roi30 template_roi30
+5441,nolk full30 roi30 template_roi30
+5463,nolk roi30 template_roi30
+5464,nolk full30 roi30 template_roi30
+5465,nolk full30 roi30 template_roi30
+5466,nolk full30 roi30
+5467,nolk full30 roi30
+5468,nolk full30 roi30
+5469,nolk full30 roi30
+5470,nolk full30 roi30
+5484,g nolk template template_roi30
+5485,g nolk template template_roi30
+5486,g nolk template template_roi30
+5487,g nolk template template_roi30
+5488,nolk template template_roi30
+5489,nolk template template_roi30
+5490,template template_roi30
+5491,roi15 full30 roi30 template_roi30
+5604,nolk
+5605,nolk
+5606,nolk
+5607,nolk
+5608,nolk
+5609,nolk
+5610,nolk
+5611,nolk
+5612,nolk
+5727,g template roi15 roi30 template_roi30
+5728,g nolk template roi15 full30 roi30 template_roi30
+5729,nolk
+6431,nolk
+6432,nolk template
+6433,g nolk template roi15 full30 roi30 template_roi30
+6434,g nolk template roi15 full30 roi30 template_roi30
+6436,nolk template template_roi30
+6437,nolk template template_roi30
+6438,nolk template template_roi30
+6439,nolk template template_roi30
+6440,template template_roi30
+6591,roi15
+6592,roi15
+6622,nolk
+6623,nolk
+6624,nolk
+6625,nolk
+6626,nolk
+6627,nolk
+6637,nolk
+6638,nolk
+6639,nolk roi15
+6640,nolk roi15
+6641,nolk roi15
+6642,g nolk template roi15
+6643,g nolk template roi15
+6644,g nolk template
+6645,nolk
+6650,full30
+6651,full30 roi30 template_roi30
+6652,full30 roi30 template_roi30
+6654,full30 roi30 template_roi30
+6655,full30 roi30 template_roi30
+6657,full30 roi30 template_roi30
+6658,full30 roi30 template_roi30
+6659,roi30 template_roi30
+6694,nolk template
+6695,nolk template
+6696,nolk template
+6697,nolk template
+6698,nolk template full30
+6699,nolk template full30
+6700,nolk template full30
+6701,nolk template full30
+6703,full30
+6704,full30
+6705,full30
+6729,full30 roi30 template_roi30
+6730,roi30 template_roi30
+6731,roi30 template_roi30
+6732,roi30 template_roi30
+6733,roi30 template_roi30
+6734,roi30 template_roi30
+6735,roi15 roi30 template_roi30
+6736,roi15 roi30 template_roi30
+6737,roi15
+6738,g roi15
+6739,g roi15
+6740,g roi15
+6741,g roi15
+6742,g roi15
+6743,g roi15
+6786,full30
+6787,full30
+6788,full30
+6789,roi15 full30
+6790,roi15 full30 template_roi30
+6791,roi15 full30 template_roi30
+6792,full30 template_roi30
+6793,full30 template_roi30
+6923,full30 roi30 template_roi30
+6924,full30 roi30 template_roi30
+6925,full30 roi30 template_roi30
+6926,template_roi30
+6927,template_roi30
+6928,template_roi30
+6929,template_roi30
+6930,template_roi30
+6931,template_roi30
+6969,roi30 template_roi30
+6970,roi30 template_roi30
+6971,roi30 template_roi30
+6972,full30 roi30 template_roi30
+6973,full30 roi30 template_roi30
+6974,full30
+6975,full30
+6976,full30
+7013,roi30
+7014,roi30 template_roi30
+7015,roi30 template_roi30
+7016,roi30 template_roi30
+7017,roi30 template_roi30
+7018,template_roi30
+7096,nolk template
+7098,nolk template full30
+7099,nolk template full30
+7100,nolk template full30 template_roi30
+7101,nolk template full30 template_roi30
+7102,nolk template full30 roi30 template_roi30
+7103,nolk template full30
+7104,nolk template full30
+7178,g roi15
+7179,g nolk template roi15 full30 roi30 template_roi30
+7180,g nolk template full30 roi30 template_roi30
+7181,g nolk template template_roi30
+7182,g nolk template template_roi30
+7183,g nolk template template_roi30
+7184,g nolk template template_roi30
+7186,g nolk template template_roi30
+7187,nolk template template_roi30
+7398,g nolk roi15
+7400,g nolk template roi15 full30 roi30 template_roi30
+7401,g nolk template roi15 full30 roi30 template_roi30
+7402,nolk template template_roi30
+7403,nolk
+7404,nolk
+7405,nolk
+7406,nolk
+7491,g nolk template
+7492,g nolk template
+7496,full30
+7497,full30
+7550,g roi15
+7551,g roi15
+7594,nolk
+7595,g nolk template roi15
+7596,g nolk template roi15
+7597,nolk template
+7598,template
+7599,template
+7606,template_roi30
+7608,template_roi30
+7609,template_roi30
+7610,template roi15 full30 roi30 template_roi30
+7611,nolk template roi15 full30 roi30 template_roi30
+7612,g nolk template template_roi30
+7613,g nolk template
+7614,nolk template
+7615,nolk template
+7616,nolk template
+7617,template
+7618,template
+7632,nolk full30 roi30 template_roi30
+7633,nolk full30 roi30 template_roi30
+7635,nolk
+7636,nolk
+7637,nolk
+7638,nolk
+7639,nolk
+7640,nolk
+7885,g
+7886,g
+7887,g
+7888,g
+7889,g
+7890,g full30 roi30 template_roi30
+7891,g full30 roi30 template_roi30
+7892,g full30 roi30 template_roi30
+7893,g full30 roi30 template_roi30
+7917,template roi15
+7918,template roi15
+7920,roi15
+7922,roi15
+7923,roi15
+7924,roi15
+7934,g template
+7935,g nolk template
+7936,g nolk template full30
+7937,g nolk template full30
+7938,g nolk template
+7939,nolk template
+7940,nolk template
+7941,nolk template
+7942,nolk template
+7943,nolk
+8143,template_roi30
+8144,template_roi30
+8145,template_roi30
+8159,g nolk template roi15 full30 roi30 template_roi30
+8160,g nolk template roi15 full30 roi30 template_roi30
+8161,g nolk template roi15 full30 roi30 template_roi30
+8162,g nolk template roi15 full30 roi30 template_roi30
+8163,g nolk template roi15 full30 roi30 template_roi30
+8164,nolk
+8165,nolk
+8166,nolk
+8167,nolk
+8184,roi30 template_roi30
+8185,roi30 template_roi30
+8186,roi30 template_roi30
+8188,full30 roi30 template_roi30
+8189,full30 roi30 template_roi30
+8190,roi30 template_roi30
+8191,roi30 template_roi30
+8192,roi30 template_roi30
+8393,g nolk template roi15 full30 roi30 template_roi30
+8394,g nolk template roi15 full30 roi30 template_roi30
+8395,nolk template template_roi30
+8396,nolk template template_roi30
+8397,nolk
+8398,nolk
+8399,nolk
+8400,nolk
+8401,nolk
+8614,g nolk template roi15 roi30 template_roi30
+8616,g nolk template roi15 roi30 template_roi30
+8617,g nolk template roi15 roi30 template_roi30
+8618,g nolk template roi15 roi30 template_roi30
+8619,g nolk template roi15 roi30 template_roi30
+8620,g nolk template roi15 roi30 template_roi30
+8621,g nolk template roi15 roi30 template_roi30
+8622,g nolk template roi15 roi30 template_roi30
+8629,g nolk template roi15 roi30 template_roi30
+8630,g nolk template roi15 roi30 template_roi30
+8631,g nolk template roi15 full30 roi30 template_roi30
+8632,g nolk template roi15 full30 roi30 template_roi30
+8633,g nolk template roi15 full30 roi30 template_roi30
+8634,g nolk template roi15 full30 roi30 template_roi30
+8636,g nolk template roi15 full30 roi30 template_roi30
+8637,g nolk template roi15 full30 roi30 template_roi30
+8657,full30
+8658,full30
+8659,full30
+8660,full30 roi30
+8661,full30 roi30 template_roi30
+8662,full30 roi30 template_roi30
+8663,full30 roi30 template_roi30
+8664,full30 roi30 template_roi30
+8665,full30 roi30 template_roi30
+9130,g nolk template roi15 full30
+9131,g nolk template roi15 full30
+9132,g nolk template roi15 full30 roi30 template_roi30
+9135,g nolk template roi15 full30 roi30 template_roi30
+9136,g nolk template roi15 full30 roi30 template_roi30
+9137,g nolk template roi15 full30 roi30 template_roi30
+9138,g nolk template roi15 full30 roi30 template_roi30
+9139,roi30 template_roi30
+9140,roi30 template_roi30
+9283,nolk roi15
+9284,g nolk roi15
+9285,nolk
+9286,nolk
+9312,nolk
+9313,nolk
+9314,nolk
+9315,nolk
+9316,nolk
+9317,nolk
+9318,nolk
+9319,nolk
+9320,nolk full30 roi30 template_roi30
+9321,full30 roi30 template_roi30
+9322,full30 roi30 template_roi30
+9323,full30 roi30 template_roi30
+9324,full30 roi30 template_roi30
+9325,full30 roi30 template_roi30
+9326,full30 roi30 template_roi30
+9328,full30
+9594,nolk
+9595,nolk
+9596,nolk
+9597,nolk
+9598,nolk
+9599,nolk
+9600,nolk
+9602,nolk
+9604,g template roi15 full30 roi30 template_roi30
+9605,g template roi15 full30 roi30 template_roi30
+9606,g template roi15 full30 roi30 template_roi30
+9607,g template roi15 full30 roi30 template_roi30
+9609,g template roi15 full30 roi30 template_roi30
+9610,g template roi15 full30 roi30 template_roi30
+9611,g template roi15 full30 roi30 template_roi30
+9612,g template roi15 full30 roi30 template_roi30
+9636,nolk template_roi30
+9637,nolk template_roi30
+9638,nolk template_roi30
+9639,nolk template_roi30
+9642,nolk template_roi30
+9643,nolk template template_roi30
+9644,nolk template template_roi30
+9645,template
+9646,template
+9647,template
+9648,template
+9650,template
+9651,template
+9653,template_roi30
+9654,nolk template_roi30
+9655,nolk template_roi30
+9656,g nolk template full30 template_roi30
+9657,g nolk template full30 roi30 template_roi30
+9658,g nolk template full30 roi30 template_roi30
+9660,g nolk template full30 roi30 template_roi30
+9661,g nolk template full30 roi30
+9662,g nolk template full30
+9663,g template full30
+9664,g template full30
+9676,full30 roi30 template_roi30
+9677,full30 roi30 template_roi30
+9678,template_roi30
+9679,template_roi30
+9720,g nolk roi15
+9721,g nolk template roi15 template_roi30
+9722,g nolk template roi15 full30 roi30 template_roi30
+9723,g nolk template roi15 full30 roi30 template_roi30
+9724,g nolk template roi15 full30 roi30 template_roi30
+9726,g nolk template roi15 full30 roi30 template_roi30
+9727,g nolk template roi15 full30 roi30 template_roi30
+9728,g nolk template roi15 full30 roi30 template_roi30
+9729,template full30 roi30 template_roi30
+9750,g nolk roi15
+9751,g nolk roi15
+9752,g nolk template roi15 roi30 template_roi30
+9754,g nolk template roi15 roi30 template_roi30
+9755,g nolk template roi15 roi30 template_roi30
+9756,g nolk template roi15 full30 roi30 template_roi30
+9757,g nolk template roi15 full30 roi30 template_roi30
+9758,g nolk roi15 full30 roi30 template_roi30
+9759,full30 roi30 template_roi30
+9760,full30
+9761,full30
+9762,full30
+9763,full30
+9780,nolk
+9782,g nolk template roi15 full30
+9784,g template full30
+9785,g template full30
+9786,g template full30
+9787,g template full30
+9788,g full30
+9789,g full30
+9824,full30 roi30
+9826,roi30
+9838,g roi15
+9839,g nolk template roi15
