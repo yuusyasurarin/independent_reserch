@@ -1,0 +1,21 @@
+{
+ "method": "g",
+ "run_config": "results/gym_20261214_replay/A02_g_172139/g/realtime_20261214T140501303263Z/run_config.json",
+ "frames": 9840,
+ "worker": {
+  "received": 9840,
+  "processed": 9840,
+  "dropped": 0,
+  "yolo_calls": 3655,
+  "emitted": 9840
+ },
+ "yolo_budget": {
+  "budget": 15,
+  "window": 30
+ },
+ "check_against_bridge_sources": {
+  "file": "../2026-12-16-bridge-sources/a02_replay_20261216/per_frame_g.csv",
+  "same_online_source_and_yolo": 9840,
+  "frames": 9840
+ }
+}
