@@ -2,6 +2,7 @@
 
 `tracking/compare_tracking.py` が既定で比べる5方式の処理の流れです。実際のコード（`basketball_tracking_midterm/scripts/realtime_tracking.py`、`src/realtime.py`、`src/adaptive_tracking.py`、`src/alternatives.py`、`src/tracking.py`、`src/lag_tracking.py`）に沿って描いています。
 同じ図のSVG画像は [flowcharts/](flowcharts/) にあります（スライドなどに貼るとき用）。
+得点判定（シュートの成功・失敗）の流れは [shot_flowcharts.md](shot_flowcharts.md) にあります。
 
 図の中の数値は既定値です（30fps入力、YOLOの入力サイズ960、表示遅延3秒）。
 

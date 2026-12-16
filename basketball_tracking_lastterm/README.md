@@ -175,6 +175,7 @@ $py = "..\basketball_tracking_midterm\.venv\Scripts\python.exe"
 - 方式名とその他の引数は `run_tracking.py` と同じです。`--camera-index` の代わりに `--video 録画.mp4 --rim ...` を指定すると、レコードトラッキング＋得点判定になり、`results/record_shot/` に保存されます。
 
 判定のしくみ（`basketball_tracking_midterm/src/shot.py`）：ボールがリングの上の接近エリアに入ったら見張り始め、リングの高さを上から下へ口の中で通過し、その後リングの下に見えるか、ネットに隠れて見えなくなったら「成功」、弾かれて上に戻る・口の外を通る・リングの横に落ちたら「失敗」です。詳しくは [体育館準備のレポート](../basketball_tracking_midterm/reports/2026-11-26-gym-day-prep/README.md) を参照してください。
+判定の流れ（v1・v1m0・v2）は [得点判定のフローチャート](docs/shot_flowcharts.md) にまとめています。
 
 **判定の余裕（`--shot-margin`）**：リングの高さを横切った位置が、手で囲んだ枠の外でもどこまでなら「通過」とみなすかを、枠の半幅の何倍かで指定します。
 
