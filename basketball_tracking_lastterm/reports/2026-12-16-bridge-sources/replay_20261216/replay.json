@@ -1,0 +1,130 @@
+{
+ "A02_g_172139": {
+  "setup": {
+   "frontend": "lk",
+   "load_aware": false,
+   "roi_imgsz": 0,
+   "max_interval": 3,
+   "max_yolo_hz": 15
+  },
+  "frames": 9840,
+  "worker": {
+   "received": 9840,
+   "processed": 9840,
+   "dropped": 0,
+   "yolo_calls": 3655,
+   "emitted": 9840
+  },
+  "roi_calls": null,
+  "categories": {
+   "none → そのまま": 6437,
+   "LK → 補間で置き換え": 1526,
+   "YOLO → そのまま": 1231,
+   "LK → そのまま": 211,
+   "motion_prediction → 補間で置き換え": 196,
+   "none → 補間で埋めた": 143,
+   "YOLO_low → そのまま": 59,
+   "motion_prediction → そのまま": 37
+  },
+  "check_against_live": {
+   "frames_compared": 9840,
+   "same_final_source_kind": 9390,
+   "same_has_box": 9468,
+   "both_box_centre_within_3px": 2805,
+   "live_final_sources": {
+    "none": 6367,
+    "G_bridge": 3258,
+    "LK": 177,
+    "motion_prediction": 38
+   },
+   "live_yolo_executed": 3658,
+   "replay_yolo_executed": 3655
+  }
+ },
+ "A09_g_181023": {
+  "setup": {
+   "frontend": "lk",
+   "load_aware": false,
+   "roi_imgsz": 0,
+   "max_interval": 3,
+   "max_yolo_hz": 15
+  },
+  "frames": 4592,
+  "worker": {
+   "received": 4592,
+   "processed": 4592,
+   "dropped": 0,
+   "yolo_calls": 1681,
+   "emitted": 4592
+  },
+  "roi_calls": null,
+  "categories": {
+   "none → そのまま": 2929,
+   "LK → 補間で置き換え": 696,
+   "YOLO → そのまま": 471,
+   "LK → そのまま": 249,
+   "none → 補間で埋めた": 91,
+   "motion_prediction → 補間で置き換え": 84,
+   "YOLO_low → そのまま": 53,
+   "motion_prediction → そのまま": 19
+  },
+  "check_against_live": {
+   "frames_compared": 4592,
+   "same_final_source_kind": 4133,
+   "same_has_box": 4263,
+   "both_box_centre_within_3px": 1169,
+   "live_final_sources": {
+    "none": 2884,
+    "G_bridge": 1425,
+    "LK": 253,
+    "motion_prediction": 20,
+    "null": 10
+   },
+   "live_yolo_executed": 1670,
+   "replay_yolo_executed": 1681
+  }
+ },
+ "A03_g_la_173107": {
+  "setup": {
+   "frontend": "lk",
+   "load_aware": true,
+   "roi_imgsz": 0,
+   "max_interval": 3,
+   "max_yolo_hz": 15
+  },
+  "frames": 9334,
+  "worker": {
+   "received": 9334,
+   "processed": 9334,
+   "dropped": 0,
+   "yolo_calls": 3474,
+   "emitted": 9334,
+   "yolo_skipped_load": 0
+  },
+  "roi_calls": null,
+  "categories": {
+   "none → そのまま": 5884,
+   "LK → 補間で置き換え": 1503,
+   "YOLO → そのまま": 1180,
+   "motion_prediction → 補間で置き換え": 223,
+   "LK → そのまま": 207,
+   "none → 補間で埋めた": 196,
+   "YOLO_low → そのまま": 82,
+   "motion_prediction → そのまま": 59
+  },
+  "check_against_live": {
+   "frames_compared": 9334,
+   "same_final_source_kind": 8995,
+   "same_has_box": 9098,
+   "both_box_centre_within_3px": 2864,
+   "live_final_sources": {
+    "G_bridge": 3127,
+    "LK": 218,
+    "motion_prediction": 55,
+    "none": 5934
+   },
+   "live_yolo_executed": 3477,
+   "replay_yolo_executed": 3474
+  }
+ }
+}

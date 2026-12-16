@@ -1,0 +1,20 @@
+{
+ "method": "nolk",
+ "run_config": "results/gym_20261214_replay/A02_g_172139/nolk/realtime_20261214T141043864007Z/run_config.json",
+ "frames": 9840,
+ "worker": {
+  "received": 9840,
+  "processed": 9840,
+  "dropped": 0,
+  "yolo_calls": 3313,
+  "emitted": 9840
+ },
+ "roi_calls": null,
+ "check_against_1215_replay": {
+  "frames": 9840,
+  "same_final_source_kind": 9840,
+  "both_have_box": 3567,
+  "centre_within_3px": 3567,
+  "ref_yolo_executed": 3313
+ }
+}

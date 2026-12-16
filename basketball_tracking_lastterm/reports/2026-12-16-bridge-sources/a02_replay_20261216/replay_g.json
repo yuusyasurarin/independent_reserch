@@ -1,0 +1,20 @@
+{
+ "method": "g",
+ "run_config": "results/gym_20261214_replay/A02_g_172139/g/realtime_20261214T140501303263Z/run_config.json",
+ "frames": 9840,
+ "worker": {
+  "received": 9840,
+  "processed": 9840,
+  "dropped": 0,
+  "yolo_calls": 3655,
+  "emitted": 9840
+ },
+ "roi_calls": null,
+ "check_against_1215_replay": {
+  "frames": 9840,
+  "same_final_source_kind": 9840,
+  "both_have_box": 3403,
+  "centre_within_3px": 3403,
+  "ref_yolo_executed": 3655
+ }
+}

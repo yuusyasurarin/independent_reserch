@@ -1,0 +1,757 @@
+{
+ "labels_k": {
+  "visible": 99,
+  "absent": 523,
+  "unknown": 144
+ },
+ "methods": {
+  "g": {
+   "added": {
+    "n": 233,
+    "visible": 34,
+    "absent": 134,
+    "unknown": 65,
+    "hit": 0.8823529411764706,
+    "hit_ci": [
+     0.7647058823529411,
+     0.9705882352941176
+    ],
+    "tsr": 0.6764705882352942,
+    "dist_median": 5.810732572385282,
+    "by_source": {
+     "LK": {
+      "n_visible": 28,
+      "hit": 0.8928571428571429,
+      "n_absent": 121
+     },
+     "motion_prediction": {
+      "n_visible": 6,
+      "hit": 0.8333333333333334,
+      "n_absent": 13
+     }
+    },
+    "misses": [
+     {
+      "frame": 2459,
+      "dist": 15.4
+     },
+     {
+      "frame": 5728,
+      "dist": 68.5
+     },
+     {
+      "frame": 9722,
+      "dist": 10.8
+     },
+     {
+      "frame": 9723,
+      "dist": 13.8
+     }
+    ]
+   },
+   "labels_800": {
+    "n": 15,
+    "visible": 2,
+    "absent": 7,
+    "unknown": 6,
+    "hit": 1.0,
+    "hit_ci": [
+     1.0,
+     1.0
+    ],
+    "tsr": 0.5,
+    "dist_median": 7.991149209464194,
+    "by_source": {
+     "LK": {
+      "n_visible": 2,
+      "hit": 1.0,
+      "n_absent": 6
+     },
+     "motion_prediction": {
+      "n_visible": 0,
+      "hit": null,
+      "n_absent": 1
+     }
+    },
+    "misses": []
+   }
+  },
+  "nolk": {
+   "added": {
+    "n": 414,
+    "visible": 51,
+    "absent": 263,
+    "unknown": 100,
+    "hit": 0.5490196078431373,
+    "hit_ci": [
+     0.4117647058823529,
+     0.6862745098039216
+    ],
+    "tsr": 0.35294117647058826,
+    "dist_median": 18.63881501061696,
+    "by_source": {
+     "LK": {
+      "n_visible": 51,
+      "hit": 0.5490196078431373,
+      "n_absent": 263
+     },
+     "motion_prediction": {
+      "n_visible": 0,
+      "hit": null,
+      "n_absent": 0
+     }
+    },
+    "misses": [
+     {
+      "frame": 360,
+      "dist": 37.4
+     },
+     {
+      "frame": 361,
+      "dist": 60.9
+     },
+     {
+      "frame": 362,
+      "dist": 83.5
+     },
+     {
+      "frame": 888,
+      "dist": 26.1
+     },
+     {
+      "frame": 889,
+      "dist": 38.7
+     },
+     {
+      "frame": 890,
+      "dist": 50.9
+     },
+     {
+      "frame": 891,
+      "dist": 58.7
+     },
+     {
+      "frame": 2333,
+      "dist": 19.2
+     },
+     {
+      "frame": 2468,
+      "dist": 37.6
+     },
+     {
+      "frame": 3638,
+      "dist": 25.4
+     },
+     {
+      "frame": 3639,
+      "dist": 29.0
+     },
+     {
+      "frame": 3640,
+      "dist": 38.0
+     },
+     {
+      "frame": 7404,
+      "dist": 72.9
+     },
+     {
+      "frame": 7405,
+      "dist": 71.1
+     },
+     {
+      "frame": 7406,
+      "dist": 63.7
+     },
+     {
+      "frame": 7597,
+      "dist": 35.3
+     },
+     {
+      "frame": 9285,
+      "dist": 36.7
+     },
+     {
+      "frame": 9642,
+      "dist": 292.3
+     },
+     {
+      "frame": 9643,
+      "dist": 261.9
+     },
+     {
+      "frame": 9644,
+      "dist": 228.7
+     },
+     {
+      "frame": 9721,
+      "dist": 13.2
+     },
+     {
+      "frame": 9722,
+      "dist": 19.8
+     },
+     {
+      "frame": 9723,
+      "dist": 24.8
+     }
+    ]
+   },
+   "labels_800": {
+    "n": 28,
+    "visible": 4,
+    "absent": 16,
+    "unknown": 8,
+    "hit": 0.25,
+    "hit_ci": [
+     0.0,
+     0.75
+    ],
+    "tsr": 0.25,
+    "dist_median": 30.388497825618487,
+    "by_source": {
+     "LK": {
+      "n_visible": 4,
+      "hit": 0.25,
+      "n_absent": 16
+     },
+     "motion_prediction": {
+      "n_visible": 0,
+      "hit": null,
+      "n_absent": 0
+     }
+    },
+    "misses": [
+     {
+      "frame": 2575,
+      "dist": 39.4
+     },
+     {
+      "frame": 3637,
+      "dist": 21.3
+     },
+     {
+      "frame": 9641,
+      "dist": 322.7
+     }
+    ]
+   }
+  },
+  "template": {
+   "added": {
+    "n": 336,
+    "visible": 42,
+    "absent": 209,
+    "unknown": 85,
+    "hit": 0.5714285714285714,
+    "hit_ci": [
+     0.42857142857142855,
+     0.7142857142857143
+    ],
+    "tsr": 0.4523809523809524,
+    "dist_median": 9.99642997020922,
+    "by_source": {
+     "LK": {
+      "n_visible": 40,
+      "hit": 0.55,
+      "n_absent": 192
+     },
+     "motion_prediction": {
+      "n_visible": 2,
+      "hit": 1.0,
+      "n_absent": 17
+     }
+    },
+    "misses": [
+     {
+      "frame": 1709,
+      "dist": 95.2
+     },
+     {
+      "frame": 1710,
+      "dist": 107.0
+     },
+     {
+      "frame": 1711,
+      "dist": 119.9
+     },
+     {
+      "frame": 3021,
+      "dist": 9.4
+     },
+     {
+      "frame": 3575,
+      "dist": 42.0
+     },
+     {
+      "frame": 3638,
+      "dist": 28.1
+     },
+     {
+      "frame": 3639,
+      "dist": 29.0
+     },
+     {
+      "frame": 3640,
+      "dist": 36.5
+     },
+     {
+      "frame": 4269,
+      "dist": 224.2
+     },
+     {
+      "frame": 4270,
+      "dist": 210.3
+     },
+     {
+      "frame": 7597,
+      "dist": 125.2
+     },
+     {
+      "frame": 7936,
+      "dist": 56.9
+     },
+     {
+      "frame": 9646,
+      "dist": 67.7
+     },
+     {
+      "frame": 9647,
+      "dist": 183.4
+     },
+     {
+      "frame": 9648,
+      "dist": 335.7
+     },
+     {
+      "frame": 9650,
+      "dist": 428.4
+     },
+     {
+      "frame": 9651,
+      "dist": 472.4
+     },
+     {
+      "frame": 9723,
+      "dist": 12.6
+     }
+    ]
+   },
+   "labels_800": {
+    "n": 30,
+    "visible": 3,
+    "absent": 20,
+    "unknown": 7,
+    "hit": 0.3333333333333333,
+    "hit_ci": [
+     0.0,
+     1.0
+    ],
+    "tsr": 0.0,
+    "dist_median": 25.714673826436076,
+    "by_source": {
+     "LK": {
+      "n_visible": 3,
+      "hit": 0.3333333333333333,
+      "n_absent": 18
+     },
+     "motion_prediction": {
+      "n_visible": 0,
+      "hit": null,
+      "n_absent": 2
+     }
+    },
+    "misses": [
+     {
+      "frame": 3637,
+      "dist": 25.7
+     },
+     {
+      "frame": 9649,
+      "dist": 383.4
+     }
+    ]
+   }
+  },
+  "roi15": {
+   "added": {
+    "n": 210,
+    "visible": 42,
+    "absent": 130,
+    "unknown": 38,
+    "hit": 0.7619047619047619,
+    "hit_ci": [
+     0.6190476190476191,
+     0.8809523809523809
+    ],
+    "tsr": 0.5714285714285714,
+    "dist_median": 6.097488115667479,
+    "by_source": {
+     "LK": {
+      "n_visible": 34,
+      "hit": 0.7352941176470589,
+      "n_absent": 112
+     },
+     "motion_prediction": {
+      "n_visible": 8,
+      "hit": 0.875,
+      "n_absent": 18
+     }
+    },
+    "misses": [
+     {
+      "frame": 2459,
+      "dist": 15.4
+     },
+     {
+      "frame": 4372,
+      "dist": 62.7
+     },
+     {
+      "frame": 4373,
+      "dist": 81.1
+     },
+     {
+      "frame": 4374,
+      "dist": 102.8
+     },
+     {
+      "frame": 4375,
+      "dist": 123.5
+     },
+     {
+      "frame": 4376,
+      "dist": 124.3
+     },
+     {
+      "frame": 5728,
+      "dist": 64.3
+     },
+     {
+      "frame": 7924,
+      "dist": 579.4
+     },
+     {
+      "frame": 9722,
+      "dist": 10.9
+     },
+     {
+      "frame": 9723,
+      "dist": 14.0
+     }
+    ]
+   },
+   "labels_800": {
+    "n": 17,
+    "visible": 2,
+    "absent": 12,
+    "unknown": 3,
+    "hit": 1.0,
+    "hit_ci": [
+     1.0,
+     1.0
+    ],
+    "tsr": 0.5,
+    "dist_median": 8.286461349619875,
+    "by_source": {
+     "LK": {
+      "n_visible": 2,
+      "hit": 1.0,
+      "n_absent": 10
+     },
+     "motion_prediction": {
+      "n_visible": 0,
+      "hit": null,
+      "n_absent": 2
+     }
+    },
+    "misses": []
+   }
+  },
+  "full30": {
+   "added": {
+    "n": 297,
+    "visible": 14,
+    "absent": 222,
+    "unknown": 61,
+    "hit": 0.7857142857142857,
+    "hit_ci": [
+     0.5714285714285714,
+     1.0
+    ],
+    "tsr": 0.42857142857142855,
+    "dist_median": 12.980125063236551,
+    "by_source": {
+     "LK": {
+      "n_visible": 8,
+      "hit": 1.0,
+      "n_absent": 195
+     },
+     "motion_prediction": {
+      "n_visible": 6,
+      "hit": 0.5,
+      "n_absent": 27
+     }
+    },
+    "misses": [
+     {
+      "frame": 819,
+      "dist": 141.2
+     },
+     {
+      "frame": 820,
+      "dist": 140.9
+     },
+     {
+      "frame": 2823,
+      "dist": 757.5
+     }
+    ]
+   },
+   "labels_800": {
+    "n": 22,
+    "visible": 1,
+    "absent": 18,
+    "unknown": 3,
+    "hit": 1.0,
+    "hit_ci": [
+     1.0,
+     1.0
+    ],
+    "tsr": 0.0,
+    "dist_median": 13.320527391961578,
+    "by_source": {
+     "LK": {
+      "n_visible": 1,
+      "hit": 1.0,
+      "n_absent": 14
+     },
+     "motion_prediction": {
+      "n_visible": 0,
+      "hit": null,
+      "n_absent": 4
+     }
+    },
+    "misses": []
+   }
+  },
+  "roi30": {
+   "added": {
+    "n": 290,
+    "visible": 16,
+    "absent": 217,
+    "unknown": 57,
+    "hit": 0.625,
+    "hit_ci": [
+     0.375,
+     0.875
+    ],
+    "tsr": 0.3125,
+    "dist_median": 19.62912728777561,
+    "by_source": {
+     "LK": {
+      "n_visible": 9,
+      "hit": 0.7777777777777778,
+      "n_absent": 186
+     },
+     "motion_prediction": {
+      "n_visible": 7,
+      "hit": 0.42857142857142855,
+      "n_absent": 31
+     }
+    },
+    "misses": [
+     {
+      "frame": 819,
+      "dist": 141.2
+     },
+     {
+      "frame": 820,
+      "dist": 140.9
+     },
+     {
+      "frame": 2342,
+      "dist": 93.6
+     },
+     {
+      "frame": 2343,
+      "dist": 83.1
+     },
+     {
+      "frame": 2823,
+      "dist": 757.5
+     },
+     {
+      "frame": 2824,
+      "dist": 756.3
+     }
+    ]
+   },
+   "labels_800": {
+    "n": 22,
+    "visible": 1,
+    "absent": 18,
+    "unknown": 3,
+    "hit": 1.0,
+    "hit_ci": [
+     1.0,
+     1.0
+    ],
+    "tsr": 0.0,
+    "dist_median": 14.284810989299059,
+    "by_source": {
+     "LK": {
+      "n_visible": 1,
+      "hit": 1.0,
+      "n_absent": 14
+     },
+     "motion_prediction": {
+      "n_visible": 0,
+      "hit": null,
+      "n_absent": 4
+     }
+    },
+    "misses": []
+   }
+  },
+  "template_roi30": {
+   "added": {
+    "n": 388,
+    "visible": 28,
+    "absent": 284,
+    "unknown": 76,
+    "hit": 0.32142857142857145,
+    "hit_ci": [
+     0.14285714285714285,
+     0.5
+    ],
+    "tsr": 0.17857142857142858,
+    "dist_median": 62.88095493801338,
+    "by_source": {
+     "LK": {
+      "n_visible": 26,
+      "hit": 0.2692307692307692,
+      "n_absent": 259
+     },
+     "motion_prediction": {
+      "n_visible": 2,
+      "hit": 1.0,
+      "n_absent": 25
+     }
+    },
+    "misses": [
+     {
+      "frame": 819,
+      "dist": 135.5
+     },
+     {
+      "frame": 820,
+      "dist": 158.6
+     },
+     {
+      "frame": 821,
+      "dist": 207.3
+     },
+     {
+      "frame": 822,
+      "dist": 265.2
+     },
+     {
+      "frame": 823,
+      "dist": 481.6
+     },
+     {
+      "frame": 824,
+      "dist": 283.1
+     },
+     {
+      "frame": 825,
+      "dist": 512.5
+     },
+     {
+      "frame": 826,
+      "dist": 286.7
+     },
+     {
+      "frame": 827,
+      "dist": 276.8
+     },
+     {
+      "frame": 2342,
+      "dist": 94.8
+     },
+     {
+      "frame": 2343,
+      "dist": 91.0
+     },
+     {
+      "frame": 3021,
+      "dist": 9.2
+     },
+     {
+      "frame": 3638,
+      "dist": 26.5
+     },
+     {
+      "frame": 3639,
+      "dist": 26.8
+     },
+     {
+      "frame": 3640,
+      "dist": 34.3
+     },
+     {
+      "frame": 9642,
+      "dist": 293.4
+     },
+     {
+      "frame": 9643,
+      "dist": 262.9
+     },
+     {
+      "frame": 9644,
+      "dist": 229.8
+     },
+     {
+      "frame": 9723,
+      "dist": 12.7
+     }
+    ]
+   },
+   "labels_800": {
+    "n": 35,
+    "visible": 2,
+    "absent": 27,
+    "unknown": 6,
+    "hit": 0.0,
+    "hit_ci": [
+     0.0,
+     0.0
+    ],
+    "tsr": 0.0,
+    "dist_median": 173.6634619900611,
+    "by_source": {
+     "LK": {
+      "n_visible": 2,
+      "hit": 0.0,
+      "n_absent": 23
+     },
+     "motion_prediction": {
+      "n_visible": 0,
+      "hit": null,
+      "n_absent": 4
+     }
+    },
+    "misses": [
+     {
+      "frame": 3637,
+      "dist": 23.5
+     },
+     {
+      "frame": 9641,
+      "dist": 323.8
+     }
+    ]
+   }
+  }
+ }
+}

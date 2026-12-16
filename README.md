@@ -140,6 +140,7 @@
 | 12/14〜12/15 | 体育館での最後の撮影（評価用）と採点 | [2026-12-14-gym](basketball_tracking_lastterm/reports/2026-12-14-gym/README.md) |
 | 12/15 | 最終まとめ | [2026-12-17-final](basketball_tracking_lastterm/reports/2026-12-17-final/README.md) |
 | 12/16 | 得点判定の新しい方法（LSTM、大きさによる奥行き）の検証 | [2026-12-16-shot-lstm-depth](basketball_tracking_lastterm/reports/2026-12-16-shot-lstm-depth/README.md) |
+| 12/16 | bridge 補間が LK・速度の予測の位置をどれだけ置き換えるか（全方式、正解で確認） | [2026-12-16-bridge-sources](basketball_tracking_lastterm/reports/2026-12-16-bridge-sources/README.md) |
 
 ---
 
