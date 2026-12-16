@@ -1,0 +1,102 @@
+{
+ "A04_roi30_173750": {
+  "frames": 9601,
+  "worker": {
+   "received": 9601,
+   "processed": 9601,
+   "dropped": 0,
+   "yolo_calls": 9601,
+   "emitted": 9601
+  },
+  "roi_calls": {
+   "full": 6436,
+   "roi": 3165
+  },
+  "categories": {
+   "none → そのまま": 5471,
+   "YOLO → そのまま": 3075,
+   "LK → 補間で置き換え": 248,
+   "none → 補間で埋めた": 237,
+   "LK → そのまま": 215,
+   "YOLO_low → そのまま": 158,
+   "motion_prediction → 補間で置き換え": 142,
+   "motion_prediction → そのまま": 55
+  },
+  "moved_px": {
+   "motion_prediction": {
+    "n": 142,
+    "median": 18.570187374476973,
+    "p90": 82.04674940302833,
+    "max": 297.2500390769951
+   },
+   "LK": {
+    "n": 248,
+    "median": 15.593299339285636,
+    "p90": 115.03952728220237,
+    "max": 284.7277106815762
+   }
+  },
+  "check_against_live": {
+   "frames_compared": 9601,
+   "same_final_source_kind": 9300,
+   "same_has_box": 9381,
+   "both_box_centre_within_3px": 3550,
+   "live_final_sources": {
+    "none": 5503,
+    "G_bridge": 3818,
+    "motion_prediction": 57,
+    "LK": 223
+   }
+  }
+ },
+ "A07_roi30_175327": {
+  "frames": 11579,
+  "worker": {
+   "received": 11579,
+   "processed": 11579,
+   "dropped": 0,
+   "yolo_calls": 11579,
+   "emitted": 11579
+  },
+  "roi_calls": {
+   "full": 8774,
+   "roi": 2805
+  },
+  "categories": {
+   "none → そのまま": 7926,
+   "YOLO → そのまま": 2715,
+   "LK → 補間で置き換え": 230,
+   "none → 補間で埋めた": 198,
+   "LK → そのまま": 181,
+   "YOLO_low → そのまま": 161,
+   "motion_prediction → 補間で置き換え": 120,
+   "motion_prediction → そのまま": 48
+  },
+  "moved_px": {
+   "LK": {
+    "n": 230,
+    "median": 4.822679399533569,
+    "p90": 47.96070800603088,
+    "max": 152.88625531616952
+   },
+   "motion_prediction": {
+    "n": 120,
+    "median": 11.418929532972655,
+    "p90": 46.919082873259114,
+    "max": 204.19335172851328
+   }
+  },
+  "check_against_live": {
+   "frames_compared": 11579,
+   "same_final_source_kind": 11219,
+   "same_has_box": 11302,
+   "both_box_centre_within_3px": 3173,
+   "live_final_sources": {
+    "none": 7911,
+    "G_bridge": 3424,
+    "LK": 192,
+    "motion_prediction": 52
+   }
+  }
+ }
+}
