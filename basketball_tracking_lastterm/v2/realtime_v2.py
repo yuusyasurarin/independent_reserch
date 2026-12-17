@@ -10,6 +10,8 @@
                         shots.jsonl にも書く（evaluate_realtime_shots.py はこれを読む）
   その場で正解を記録   画面で M（成功）・X（失敗）・E（試合外の区間の始まり/終わり）を押すと、そのとき画面に出ている
                         フレーム番号を live_labels.csv に残す（後で label_shots.py で確かめる下書き）
+  条件 D（2026-12-17 追加） --condition D --method forward --lookahead 0：全画面 YOLO を 3 フレームに 1 回、間は枠を置いたまま
+                        （中間の src/tracking.py の TrackingPolicy('D') をそのまま使う。B・G の動きは変えていない）
   生映像の欠け         raw.mp4 に書けなかったフレームの番号を session.json の raw_dropped_frames に残す
                         （0なら raw.mp4 の k 番目＝frame_id k）
 """
@@ -96,11 +98,12 @@ def run(args):
             weights_path=str(detector.path),condition=args.condition,method=args.method,rim=rim,shot_options=judge.o if judge else None,runner=RUNNER,
             v2=dict(load_aware=args.load_aware,yolo_skip_backlog_s=args.yolo_skip_backlog if args.load_aware else None,
                     shot_judges={name:j.o for name,j in judges.items()},primary_judge=args.shot_judge if judges else None,shot_v2_frozen=FROZEN),
-            frontend=args.frontend if args.condition=='G' else 'TrackingPolicy(B)',
+            frontend=args.frontend if args.condition=='G' else f'TrackingPolicy({args.condition})',
             roi=dict(roi_imgsz=args.roi_imgsz,full_every=args.roi_full_every) if args.roi_imgsz else None,environment=environment(),power_at_start=power_start,command=sys.argv,
             notes='Display delay is fixed after capture; the smoother looks ahead --lookahead seconds; '
                   'frames older than --max-backlog are skipped when newer frames wait.'))
     if args.condition=='B':policy=TrackingPolicy('B',cfg,fps)  # full-frame YOLO on every processed frame
+    elif args.condition=='D':policy=TrackingPolicy('D',cfg,fps)  # 2026-12-17 追加：全画面 YOLO を detect_interval（3）フレームに 1 回、間は枠を置いたまま（中間の条件 D）
     else:policy={'nolk':NoLKBallPolicy,'template':TemplateBallPolicy}.get(args.frontend,AdaptiveBallPolicy)(cfg,fps)
     smoother=FixedLagBall(fps,width,height,args.lookahead,args.method,max_bridge_s=args.max_bridge)
     roi=RoiScheduler(cfg['imgsz'],args.roi_imgsz,args.roi_full_every) if args.roi_imgsz else None
@@ -293,8 +296,9 @@ if __name__=='__main__':
     p.add_argument('--max-yolo-hz',type=float,default=0,help='override adaptive max_yolo_hz')
     p.add_argument('--frontend',choices=['lk','template','nolk'],default='lk',
                    help='System 1 of condition G: lk (default), template = colour template matching, nolk = ablation without LK (YOLO every --max-interval frames + constant-velocity prediction)')
-    p.add_argument('--condition',choices=['G','B'],default='G',
-                   help='G (default) = adaptive YOLO + System 1; B = baseline that runs full-frame YOLO on every processed frame (imgsz 960 only)')
+    p.add_argument('--condition',choices=['G','B','D'],default='G',
+                   help='G (default) = adaptive YOLO + System 1; B = baseline that runs full-frame YOLO on every processed frame (imgsz 960 only); '
+                        'D = full-frame YOLO every detect_interval (3) frames, box held in between (midterm condition D, added 2026-12-17)')
     p.add_argument('--method',choices=['bridge','forward'],default='bridge',
                    help='fixed-lag output: bridge interpolation (default) or forward = causal output as is (use --lookahead 0)')
     p.add_argument('--rim',help='shot judgement: rim box x1,y1,x2,y2 in frame pixels')
@@ -307,14 +311,16 @@ if __name__=='__main__':
     if (a.imgsz<32 or a.imgsz%32 or a.delay<0 or a.lookahead<0 or a.max_bridge<=0 or a.max_backlog<0
             or a.hold_margin<=0 or a.fps<=0 or a.display_scale<=0 or a.duration<0 or a.checkpoint_s<=0):
         p.error('Invalid settings')
-    if a.condition=='B' and (a.frontend!='lk' or a.roi_imgsz or a.max_interval or a.max_yolo_hz or a.imgsz!=960):
-        p.error('--condition B runs full-frame YOLO on every frame at the val-selected imgsz 960; --frontend/--roi-*/--max-*/--imgsz are condition G options')
+    if a.condition=='D' and (a.method!='forward' or a.lookahead!=0):
+        p.error('--condition D has no interpolation: use --method forward --lookahead 0')
+    if a.condition in ('B','D') and (a.frontend!='lk' or a.roi_imgsz or a.max_interval or a.max_yolo_hz or a.imgsz!=960):
+        p.error('--condition B/D runs full-frame YOLO on every frame at the val-selected imgsz 960; --frontend/--roi-*/--max-*/--imgsz are condition G options')
     if a.method=='bridge' and a.lookahead<a.max_bridge:p.error('--lookahead must be at least --max-bridge, or bridge cannot see its later anchor')
     if a.lookahead+a.max_backlog>a.delay:p.error('--lookahead + --max-backlog must not exceed --delay, or results arrive after display time')
     if a.no_display and not a.record:p.error('--no-display needs --record, otherwise nothing is produced')
     if a.record_raw and not a.record:p.error('--record-raw needs --record')
     if a.select_rim and a.no_display:p.error('--select-rim needs a display; use --rim instead')
-    if a.load_aware and a.condition=='B':p.error('--load-aware needs a tracker between YOLO calls (condition G); condition B has none')
+    if a.load_aware and a.condition in ('B','D'):p.error('--load-aware needs a tracker between YOLO calls (condition G); conditions B and D have none')
     if a.load_aware and not 0<=a.yolo_skip_backlog<=a.max_backlog:p.error('--yolo-skip-backlog must be between 0 and --max-backlog')
     if a.roi_imgsz and (a.roi_imgsz%32 or a.roi_imgsz>a.imgsz):p.error('--roi-imgsz must be a multiple of 32 and <= --imgsz')
     run(a)
