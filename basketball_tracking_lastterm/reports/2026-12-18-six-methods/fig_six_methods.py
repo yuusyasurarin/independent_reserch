@@ -8,10 +8,10 @@ plt.rcParams["font.family"] = ["Yu Gothic", "Meiryo", "sans-serif"]
 HERE = Path(__file__).parent
 d = json.loads((HERE/"results_20261218/report_numbers_v2.json").read_text(encoding="utf-8"))
 acc, sp = d["accuracy"], d["speed"]
-ROWS = [("① b：毎フレーム全画面 YOLO", "①b", "b"), ("② 3フレームに1回・枠を置いたまま", "②every3_run", "every3"),
-        ("③ g：LK＋必要なときだけ YOLO＋bridge", "g_after", "g"), ("④ template：LK の代わりにテンプレート", "template_after", "template"),
-        ("④ nolk：LK なし・等速の予測だけ", "nolk_after", "nolk"), ("⑤ roi30：ROI で毎フレーム YOLO＋bridge", "roi30_after", "roi30"),
-        ("⑥ full30：毎フレーム全画面 YOLO＋bridge", "full30_after", "full30")]
+ROWS = [("① 全フレーム検出法（b）", "①b", "b"), ("② 間引き検出・枠保持法（every3）", "②every3_run", "every3"),
+        ("③ LK 適応検出法（g、提案手法）", "g_after", "g"), ("④ テンプレート適応検出法（template）", "template_after", "template"),
+        ("④ 等速予測検出法（nolk、比較用）", "nolk_after", "nolk"), ("⑤ ROI 全フレーム検出法（roi30）", "roi30_after", "roi30"),
+        ("⑥ 全フレーム検出＋補間法（full30）", "full30_after", "full30")]
 M = [("center_hit", "中心の一致率", "#1f5fa8"), ("tsr50", "TSR@0.5", "#e08a00")]
 fig, ax = plt.subplots(figsize=(9.2, 5.2))
 h = 0.36
