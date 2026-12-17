@@ -6,7 +6,7 @@
 を描く。顔の有無は目で確かめ、下の SKIP_FACE に飛ばした番号を書く。
 
 使い方:
-  python early_images.py candidates   → 候補の一覧を scratchpad に描く（目で顔を確かめるため）
+  python early_images.py candidates   → 候補の一覧を candidates/ に描く（目で顔を確かめるため）
   python early_images.py final        → img/early_calls_noface.png、img/early_irreplaceable_noface.png
 """
 import json, math, random, sys
@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 LT = HERE.parents[1]
 R = LT/"results"
 VIDEO = next((R/"gym_20261214/A02_g_172139").glob("realtime_*"))/"raw.mp4"
-SCR = Path("C:/Users/taise/AppData/Local/Temp/claude/s/547580402758/scratchpad/early_call")
+SCR = HERE/"candidates"   # 候補の一覧（顔の確認用、*.png は .gitignore で公開しない）
 REC = json.loads((HERE/"results_20261218/early_frames.json").read_text(encoding="utf-8"))["g"]
 sys.stdout.reconfigure(encoding="utf-8")
 import csv  # noqa: E402
