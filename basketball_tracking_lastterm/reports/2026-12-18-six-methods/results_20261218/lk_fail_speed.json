@@ -1,0 +1,50 @@
+{
+ "frames": 1796,
+ "early": 420,
+ "by_move": [
+  {
+   "bin": "0.5 未満",
+   "frames": 678,
+   "early": 32,
+   "pct": 4.7
+  },
+  {
+   "bin": "0.5〜1",
+   "frames": 806,
+   "early": 256,
+   "pct": 31.8
+  },
+  {
+   "bin": "1〜2",
+   "frames": 277,
+   "early": 120,
+   "pct": 43.3
+  },
+  {
+   "bin": "2 以上",
+   "frames": 35,
+   "early": 12,
+   "pct": 34.3
+  }
+ ],
+ "by_rim": [
+  {
+   "bin": "40px 未満",
+   "frames": 116,
+   "early": 20,
+   "pct": 17.2
+  },
+  {
+   "bin": "40〜100px",
+   "frames": 191,
+   "early": 57,
+   "pct": 29.8
+  },
+  {
+   "bin": "100px 以上",
+   "frames": 1489,
+   "early": 343,
+   "pct": 23.0
+  }
+ ]
+}
