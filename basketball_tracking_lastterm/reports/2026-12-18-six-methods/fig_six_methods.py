@@ -1,4 +1,4 @@
-"""図: 6 方式の中心の一致率と TSR@0.5（12/14 A02、AC 電源、同じ 235 フレーム、95% 区間つき）。results_20261218/report_numbers_v2.json を読む。"""
+"""図: 7 方式の中心の一致率と TSR@0.5（12/14 A02、AC 電源、同じ 235 フレーム、95% 区間つき）。results_20261218/report_numbers_v2.json を読む。"""
 import json
 from pathlib import Path
 import matplotlib
@@ -10,8 +10,8 @@ d = json.loads((HERE/"results_20261218/report_numbers_v2.json").read_text(encodi
 acc, sp = d["accuracy"], d["speed"]
 ROWS = [("① 全フレーム検出法（b）", "①b", "b"), ("② 間引き検出・枠保持法（every3）", "②every3_run", "every3"),
         ("③ LK 適応検出法（g、提案手法）", "g_after", "g"), ("④ テンプレート適応検出法（template）", "template_after", "template"),
-        ("④ 等速予測検出法（nolk、比較用）", "nolk_after", "nolk"), ("⑤ ROI 全フレーム検出法（roi30）", "roi30_after", "roi30"),
-        ("⑥ 全フレーム検出＋補間法（full30）", "full30_after", "full30")]
+        ("⑤ 等速予測検出法（nolk、比較用）", "nolk_after", "nolk"), ("⑥ ROI 全フレーム検出法（roi30）", "roi30_after", "roi30"),
+        ("⑦ 全フレーム検出＋補間法（full30）", "full30_after", "full30")]
 M = [("center_hit", "中心の一致率", "#1f5fa8"), ("tsr50", "TSR@0.5", "#e08a00")]
 fig, ax = plt.subplots(figsize=(9.2, 5.2))
 h = 0.36
@@ -29,6 +29,6 @@ for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 ax.grid(axis="x", color="0.92"); ax.set_axisbelow(True)
 ax.legend(loc="lower left", fontsize=8.5, frameon=False, bbox_to_anchor=(0, -0.22), ncol=2)
-ax.set_title("6 方式の追跡の正しさ（12/14 A02、AC 電源で流し直し、同じフレーム、線は 95% 区間）", fontsize=10)
+ax.set_title("7 方式の追跡の正しさ（12/14 A02、AC 電源で流し直し、同じフレーム、線は 95% 区間）", fontsize=10)
 fig.tight_layout(); fig.savefig(HERE/"fig_six_methods.png", dpi=150)
 print("saved fig_six_methods.png")
