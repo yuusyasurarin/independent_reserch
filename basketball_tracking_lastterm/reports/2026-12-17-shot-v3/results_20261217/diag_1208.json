@@ -1,0 +1,50 @@
+{
+ "seed0_made": {
+  "shots": 31,
+  "in_frames_median": 13,
+  "in_frames_min": 3,
+  "in_frames_max": 33,
+  "zero_or_one": 0,
+  "mean_p_median": 0.479
+ },
+ "seed0_miss": {
+  "shots": 9,
+  "in_frames_median": 7,
+  "in_frames_min": 1,
+  "in_frames_max": 25,
+  "zero_or_one": 1,
+  "mean_p_median": 0.432
+ },
+ "seed1_made": {
+  "shots": 31,
+  "in_frames_median": 3,
+  "in_frames_min": 0,
+  "in_frames_max": 14,
+  "zero_or_one": 11,
+  "mean_p_median": 0.121
+ },
+ "seed1_miss": {
+  "shots": 9,
+  "in_frames_median": 0,
+  "in_frames_min": 0,
+  "in_frames_max": 0,
+  "zero_or_one": 9,
+  "mean_p_median": 0.01
+ },
+ "seed2_made": {
+  "shots": 31,
+  "in_frames_median": 6,
+  "in_frames_min": 1,
+  "in_frames_max": 29,
+  "zero_or_one": 2,
+  "mean_p_median": 0.247
+ },
+ "seed2_miss": {
+  "shots": 9,
+  "in_frames_median": 1,
+  "in_frames_min": 0,
+  "in_frames_max": 6,
+  "zero_or_one": 5,
+  "mean_p_median": 0.149
+ }
+}
