@@ -65,7 +65,7 @@ for row, (d2, k) in enumerate(qs):
             ax.text(3, s-6, f"ずれ {dd:.1f}×半径", color="white", fontsize=8, bbox=dict(fc="black", alpha=0.55, lw=0))
         rect(ax, D[f]["bbox"], (x1, y1), "#d62728")
     axes[row][0].set_ylabel(f"ずれの{['中央値', '75%点', '90%点'][row]}の例", fontsize=9)
-fig.suptitle("② 3フレームに1回だけ YOLO、間は枠を置いたまま（実際に動かした記録）：置いた枠（赤）と、そのフレームの本当の位置（青の点線、① の YOLO）", fontsize=9.5)
+fig.suptitle("② 間引き検出・枠保持法（3フレームに1回だけ YOLO、間は枠を置いたまま、実際に動かした記録）：置いた枠（赤）と、そのフレームの本当の位置（青の点線、① の YOLO）", fontsize=9.5)
 fig.tight_layout(rect=(0, 0.04, 1, 0.95))
 fig.text(0.01, 0.005, "「ずれ」= 置いた枠の中心と本当の位置の中心の距離 ÷ ボールの半径（1 を超えると中心がボールの外）。12/14 A02、AC 電源での流し直し。"
          f"例は、2 フレーム後のずれで並べた {len(cands)} 区間の中央値・75%点・90%点を自動で選んだ。", fontsize=7.5, color="0.3")

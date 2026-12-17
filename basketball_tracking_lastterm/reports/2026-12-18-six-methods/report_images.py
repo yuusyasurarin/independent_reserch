@@ -1,13 +1,14 @@
 """実験レポート用の画像（2026-12-17 夜、非公開：選手が写る）。12/14 A02_g_172139 の生映像と、AC 電源での流し直しの記録を使う。
 
-  ① m1_b_missed.png        b（毎フレーム全画面 YOLO）が、ボールが見えるのに枠を出さなかったフレーム（正解の 235 枚のうち）
-  ② m2_every3_seq.png      3 フレームに 1 回 YOLO・間は枠を置いたまま：置いた枠と、そのフレームの本当の位置（b の YOLO）のずれ
-  ③ m3_g_strip.png         g：YOLO をかけたフレーム、LK で追ったフレーム、bridge で置き換えたフレームの並び
-  ④ m4_compare_strip.png   同じフレームで、bridge の前の LK・テンプレート・等速の予測の位置、と bridge の後
-     m4_gt_examples.png    正解のフレームで、LK は当たり・等速の予測は外れ（bridge の前）の例
-  ⑤ m5_roi30.png           roi30：ROI の窓（約 427px 四方）と、b が見逃したのに roi30 が当てたフレーム
-  ⑥ m6_full30_filled.png   full30：b が見逃したのに、補間で当たったフレーム
-     m6_full30_false.png   full30：ボールが無いのに枠を出したフレーム（b は出していない）
+  番号と名前は実験レポートのもの（2026-12-18 に ⑤ 等速予測検出法を足して①〜⑦に振り直した）。ファイル名は前のまま。
+  ① m1_b_missed.png        ① 全フレーム検出法（b）が、ボールが見えるのに枠を出さなかったフレーム（正解の 235 枚のうち）
+  ② m2_every3_seq.png      ② 間引き検出・枠保持法（b の記録から作ったもの。実際に動かした記録の図は m2_run_image.py）。3 フレームに 1 回 YOLO・間は枠を置いたまま：置いた枠と、そのフレームの本当の位置（b の YOLO）のずれ
+  ③ m3_g_strip.png         ③ LK 適応検出法（g）：YOLO をかけたフレーム、LK で追ったフレーム、bridge で置き換えたフレームの並び
+  ③④⑤ m4_compare_*.png    同じフレームで、bridge の前の ③ LK・④ テンプレート・⑤ 等速の予測の位置、と bridge の後
+  ③⑤ m4_gt_examples.png  正解のフレームで、③ LK は当たり・⑤ 等速の予測は外れ（bridge の前）の例
+  ⑥ m5_roi30_*.png         ⑥ ROI 全フレーム検出法（roi30）：ROI の窓（約 427px 四方）と、b が見逃したのに roi30 が当てたフレーム
+  ⑦ m6_full30_filled.png   ⑦ 全フレーム検出＋補間法（full30）：b が見逃したのに、補間で当たったフレーム
+     m6_full30_false.png   ⑦：ボールが無いのに枠を出したフレーム（b は出していない）
 例の選び方はスクリプトの中に書いた決まり（数値の大小）で自動で選ぶ。出力（既にあれば止まる）: img/
 """
 import csv, json, math, statistics, sys
@@ -59,7 +60,7 @@ def load_pf(m):
 
 PFD = {m: load_pf(m) for m in ("g", "template", "nolk", "roi30", "full30")}
 C = EB.center
-COL = dict(gt="#2ca02c", yolo="#1f77b4", hold="#d62728", before="#ff7f0e", after="#2ca02c", lk="#1f77b4", tmpl="#9467bd", nolk="#d62728", roi="#17becf")
+COL = dict(gt="#ffd400", yolo="#1f77b4", hold="#d62728", before="#ff7f0e", after="#2ca02c", lk="#1f77b4", tmpl="#9467bd", nolk="#d62728", roi="#17becf")
 
 
 def crop_box(cx, cy, w, h):
@@ -82,8 +83,8 @@ def rect(ax, b, off, color, ls="-", lw=1.8):
 
 
 def gtcircle(ax, gt, off):
-    cx, cy = C(gt)
-    ax.add_patch(Circle((cx-off[0], cy-off[1]), (gt[2]-gt[0])/2, fill=False, ec=COL["gt"], lw=1.5, ls=":"))
+    """本人が CVAT で付けた正解の四角をそのまま描く（2026-12-18 に円から変更。色は方式の枠と分けるため黄色）。"""
+    ax.add_patch(Rectangle((gt[0]-off[0], gt[1]-off[1]), gt[2]-gt[0], gt[3]-gt[1], fill=False, ec=COL["gt"], lw=1.8, ls=":"))
 
 
 def save(fig, name, note):
@@ -108,8 +109,8 @@ m1 = [k for k in vis if B[k] is None]
 def d1(ax, f, s):
     gt = user[f][1]; off = show(ax, f, crop_box(*C(gt), s, s), f"f{f}（{'間引き' if B_SRC[f] == 'dropped' else '検出なし'}）")
     gtcircle(ax, gt, off)
-grid(m1, 7, d1, "m1_b_missed.png", f"① 毎フレーム全画面 YOLO（b）が、ボールが見えるのに枠を出さなかったフレーム（正解で見える 235 枚中 {len(m1)} 枚）",
-     "緑の点線の円 = 本人の正解のボール。12/14 A02、AC 電源での流し直し。")
+grid(m1, 7, d1, "m1_b_missed.png", f"① 全フレーム検出法（b）が、ボールが見えるのに枠を出さなかったフレーム（正解で見える 235 枚中 {len(m1)} 枚）",
+     "黄色の点線の四角 = 本人が CVAT で付けた正解の枠。12/14 A02、AC 電源での流し直し。")
 
 # ---- ② 3 フレームに 1 回 YOLO・間は枠を置いたまま（位置 0：フレーム番号が 3 の倍数で YOLO）----
 cands = []
@@ -138,7 +139,7 @@ for row, (d2, k) in enumerate(qs):
             ax.text(3, s-6, f"ずれ {dd:.1f}×半径", color="white", fontsize=8, bbox=dict(fc="black", alpha=0.55, lw=0))
         rect(ax, held, off, COL["hold"])
     axes[row][0].set_ylabel(f"ずれの{['中央値', '75%点', '90%点'][row]}の例", fontsize=9)
-fig.suptitle("② 3フレームに1回だけ YOLO、間は枠を置いたまま：置いた枠（赤）と、そのフレームの本当の位置（青の点線、毎フレーム YOLO の結果）", fontsize=10)
+fig.suptitle("② 間引き検出・枠保持法（3フレームに1回だけ YOLO、間は枠を置いたまま）：置いた枠（赤）と、そのフレームの本当の位置（青の点線、毎フレーム YOLO の結果）", fontsize=10)
 fig.tight_layout(rect=(0, 0.03, 1, 0.96))
 save(fig, "m2_every3_seq.png", "「ずれ」は、置いた枠の中心と本当の位置の中心の距離を、ボールの半径で割ったもの（1 を超えると中心がボールの外）。例は、2 フレーム後のずれの大きさの中央値・75%点・90%点の場面を自動で選んだ。")
 
@@ -172,12 +173,12 @@ for ax, f in zip(axes.flat, fr):
     rect(ax, fin[f], off, COL["after"], "-", 1.6)
     if f in user and user[f][0] == "visible":
         gtcircle(ax, user[f][1], off)
-fig.suptitle("③ g：YOLO をかけたフレームと、間を LK で追ったフレーム（橙の点線 = LK の位置、緑 = bridge の後に表示した位置）", fontsize=10)
+fig.suptitle("③ LK 適応検出法（g）：YOLO をかけたフレームと、間を LK で追ったフレーム（橙の点線 = LK の位置、緑 = bridge の後に表示した位置）", fontsize=10)
 fig.tight_layout(rect=(0, 0.04, 1, 0.95))
-save(fig, "m3_g_strip.png", f"12 フレーム連続（f{fr[0]}〜f{fr[-1]}、0.4 秒）。各フレームはボールの周りを切り出している。YOLO が 3 回以上・LK が 4 回以上・bridge で 3px 以上動かした LK が 2 回以上ある区間のうち、ボールの移動が一番大きい区間を自動で選んだ。")
+save(fig, "m3_g_strip.png", f"12 フレーム連続（f{fr[0]}〜f{fr[-1]}、0.4 秒）。黄色の点線の四角 = 本人が付けた正解の枠（正解を付けたフレームだけ）。各フレームはボールの周りを切り出している。YOLO が 3 回以上・LK が 4 回以上・bridge で 3px 以上動かした LK が 2 回以上ある区間のうち、ボールの移動が一番大きい区間を自動で選んだ。")
 m3_frames = fr
 
-# ---- ④ LK・テンプレート・等速の予測（bridge の前）と bridge の後 ----
+# ---- ③④⑤ LK・テンプレート・等速の予測（bridge の前）と bridge の後 ----
 ong, ont, onn = PFD["g"][0], PFD["template"][0], PFD["nolk"][0]
 srcn = PFD["nolk"][2]
 wins = []
@@ -217,11 +218,11 @@ for tag, s0 in ex4.items():
                 gtcircle(axes[r][i], user[f][1], off)
     axes[0][0].set_ylabel("bridge の前", fontsize=9); axes[1][0].set_ylabel("bridge の後", fontsize=9)
     head = "LK の方が近かった区間の、中央値の例" if tag == "typical" else "極端な例：等速の予測が速度 0 のまま枠を置き続けた"
-    fig.suptitle(f"④ {head}。LK（青の実線、g）・テンプレート照合（紫の破線）・等速の予測（赤の点線、LK なし）", fontsize=10)
+    fig.suptitle(f"③④⑤ {head}。③ LK（青の実線）・④ テンプレート照合（紫の破線）・⑤ 等速の予測（赤の点線）", fontsize=10)
     fig.tight_layout(rect=(0, 0.04, 1, 0.94))
     rule = ("3 つの方式の枠と b（毎フレーム YOLO）の枠がすべて出ていて、等速の予測が 3 フレーム以上動いている 8 フレームの区間のうち、b の位置に LK の方が近い区間を、その差の大きさで並べた中央値の区間を自動で選んだ（b の位置を本当の位置の代わりにした）"
             if tag == "typical" else "等速の予測の枠が動かない区間のうち、LK との距離が一番大きい区間。初めて見つけた直後で速度が分からず、その後の YOLO も外れたため、bridge でも直らなかった")
-    save(fig, f"m4_compare_{tag}.png", f"8 フレーム連続（f{fr[0]}〜f{fr[-1]}）。{rule}。")
+    save(fig, f"m4_compare_{tag}.png", f"8 フレーム連続（f{fr[0]}〜f{fr[-1]}）。黄色の点線の四角 = 本人が付けた正解の枠（正解を付けたフレームだけ）。{rule}。")
 
 m4 = [k for k in vis if ong[k] and EB.judge(ong[k], user[k][1])["hit"] and not EB.judge(onn[k], user[k][1])["hit"]]
 def d4(ax, f, sz):
@@ -230,10 +231,10 @@ def d4(ax, f, sz):
     sz2 = int(min(700, max(sz, max(abs(p[0]-pts[0][0]) for p in pts)*2+70, max(abs(p[1]-pts[0][1]) for p in pts)*2+70)))
     off = show(ax, f, crop_box(*C(gt), sz2, sz2), f"f{f}")
     gtcircle(ax, gt, off); rect(ax, ong[f], off, COL["lk"]); rect(ax, ont[f], off, COL["tmpl"], "--"); rect(ax, onn[f], off, COL["nolk"], ":", 2.0)
-grid(m4, 7, d4, "m4_gt_examples.png", f"④ 正解のフレームで、bridge の前に LK は当たり・等速の予測は外れ（{len(m4)} 枚）",
-     "緑の点線の円 = 正解、青の実線 = LK（g）、紫の破線 = テンプレート、赤の点線 = 等速の予測（LK なし）。すべて bridge の前の位置。", 150)
+grid(m4, 7, d4, "m4_gt_examples.png", f"③⑤ 正解のフレームで、bridge の前に ③ LK は当たり・⑤ 等速の予測は外れ（{len(m4)} 枚）",
+     "黄色の点線の四角 = 本人が付けた正解の枠、青の実線 = ③ LK 適応検出法の LK、紫の破線 = ④ テンプレート適応検出法、赤の点線 = ⑤ 等速予測検出法。すべて bridge の前の位置。", 150)
 
-# ---- ⑤ roi30 ----
+# ---- ⑥ roi30 ----
 onr, finr, osr, fsr, yxr = PFD["roi30"]
 m5 = [k for k in vis if B[k] is None and finr[k] and EB.judge(finr[k], user[k][1])["hit"]]
 side = round(320/(960/1280))
@@ -243,29 +244,29 @@ ax.imshow(frame(ex)); ax.set_xticks([]); ax.set_yticks([])
 x1, y1, _ = (int(min(max(0, round(C(onr[ex-1])[0]-side/2)), 1280-side)), int(min(max(0, round(C(onr[ex-1])[1]-side/2)), 720-side)), side)
 ax.add_patch(Rectangle((x1, y1), side, side, fill=False, ec=COL["roi"], lw=2, ls="--"))
 rect(ax, finr[ex], (0, 0), COL["after"], "-", 1.6)
-ax.set_title(f"⑤ roi30：前のフレームの位置の周り（水色の破線、{side}px 四方）だけを YOLO にかける（f{ex}、5 回に 1 回は全画面）", fontsize=9)
+ax.set_title(f"⑥ ROI 全フレーム検出法（roi30）：前のフレームの位置の周り（水色の破線、{side}px 四方）だけを YOLO にかける（f{ex}、5 回に 1 回は全画面）", fontsize=9)
 save(fig, "m5_roi30_window.png", "窓の位置は、前のフレームの位置を中心にして描いたおおよそのもの（実際は LK・予測の位置を中心にする）。")
 def d5(ax, f, s):
     gt = user[f][1]; off = show(ax, f, crop_box(*C(gt), s, s), f"f{f}")
     gtcircle(ax, gt, off); rect(ax, finr[f], off, COL["roi"])
 if m5:
-    grid(m5, 7, d5, "m5_roi30_filled.png", f"⑤ b（毎フレーム全画面 YOLO）は枠を出さなかったが、roi30 は当てたフレーム（{len(m5)} 枚）",
-         "緑の点線の円 = 正解、水色 = roi30 の表示した枠（b はこのフレームで枠なし）。")
+    grid(m5, 7, d5, "m5_roi30_filled.png", f"⑥ ROI 全フレーム検出法（roi30）が、① 全フレーム検出法（b）の見逃しを当てたフレーム（{len(m5)} 枚）",
+         "黄色の点線の四角 = 本人が付けた正解の枠、水色 = ⑥ の表示した枠（① はこのフレームで枠なし）。")
 
-# ---- ⑥ full30 ----
+# ---- ⑦ full30 ----
 onf, finf, osf, fsf, yxf = PFD["full30"]
 m6 = [k for k in vis if B[k] is None and finf[k] and EB.judge(finf[k], user[k][1])["hit"]]
 def d6(ax, f, s):
     gt = user[f][1]; off = show(ax, f, crop_box(*C(gt), s, s), f"f{f}（{ {'LK': 'LK', 'motion_prediction': '予測', 'none': '見失い→bridge', 'YOLO_low': 'YOLO 低'}.get(osf[f], osf[f]) }）")
     gtcircle(ax, gt, off); rect(ax, finf[f], off, COL["after"])
-grid(m6, 7, d6, "m6_full30_filled.png", f"⑥ b は枠を出さなかったが、full30（b ＋ 補間）は当てたフレーム（{len(m6)} 枚）",
-     "緑の点線の円 = 正解、緑の実線 = full30 の枠。括弧はオンラインの出どころ（none = 見失っていたところを bridge が埋めた）。")
+grid(m6, 7, d6, "m6_full30_filled.png", f"⑦ 全フレーム検出＋補間法（full30）が、① 全フレーム検出法（b）の見逃しを当てたフレーム（{len(m6)} 枚）",
+     "黄色の点線の四角 = 本人が付けた正解の枠、緑の実線 = ⑦ の枠。括弧はオンラインの出どころ（none = 見失っていたところを bridge が埋めた）。")
 m6f = [k for k in absn if finf[k] and B[k] is None]
 step = max(1, len(m6f)//14); pick = m6f[::step][:14]
 def d6f(ax, f, s):
     off = show(ax, f, crop_box(*C(finf[f]), s, s), f"f{f}")
     rect(ax, finf[f], off, COL["hold"])
-grid(pick, 7, d6f, "m6_full30_false.png", f"⑥ ボールが無い（正解）のに full30 が枠を出したフレーム（b は出していない {len(m6f)} 枚から等間隔に {len(pick)} 枚）",
-     "赤 = full30 の枠。12/15 の調べでは、こうした枠はすべて、ボールを見失った直後か見つける直前の 0.5 秒以内に出ていた（box_eval の explore.md）。")
+grid(pick, 7, d6f, "m6_full30_false.png", f"⑦ ボールが無い（正解）のに全フレーム検出＋補間法（full30）が枠を出したフレーム（① は出していない {len(m6f)} 枚から等間隔に {len(pick)} 枚）",
+     "赤 = ⑦ の枠。12/15 の調べでは、こうした枠はすべて、ボールを見失った直後か見つける直前の 0.5 秒以内に出ていた（box_eval の explore.md）。")
 json.dump(dict(m1=m1, m2=[k for _, k in qs], m3=m3_frames, m4=m4, m4_strips=ex4, m5=m5, m6=m6, m6_false_total=len(m6f), m6_false_pick=pick),
           (OUT/"picked_frames.json").open("w", encoding="utf-8"), ensure_ascii=False)
