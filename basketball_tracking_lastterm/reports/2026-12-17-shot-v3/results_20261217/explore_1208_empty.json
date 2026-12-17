@@ -1,0 +1,216 @@
+{
+ "protocol": "PROTOCOL.md (addendum: empty-rim frames added after seeing 12/08; exploratory)",
+ "trained_on": "12/14 frame labels, 1031 frames (in 275)",
+ "runs": [
+  "results/realtime_shot/b/realtime_20261208T105257333838Z",
+  "results/realtime_shot/b/realtime_20261208T110151799802Z",
+  "results/realtime_shot/full30/realtime_20261208T111722164218Z",
+  "results/realtime_shot/g/realtime_20261208T103347056765Z",
+  "results/realtime_shot/roi30/realtime_20261208T101516724907Z",
+  "results/realtime_shot/roi30/realtime_20261208T101858781776Z",
+  "results/realtime_shot/roi30/realtime_20261208T102050490351Z",
+  "results/realtime_shot/roi30/realtime_20261208T102810736759Z",
+  "results/realtime_shot/template/realtime_20261208T104458394917Z",
+  "results/realtime_shot/template_roi30/realtime_20261208T112810968041Z"
+ ],
+ "results": {
+  "0": {
+   "v1m0": {
+    "correct": 75,
+    "labels": 84,
+    "rate": 0.8929,
+    "ci": [
+     0.809,
+     0.943
+    ],
+    "made_precision": "31/40",
+    "made_recall": "31/31"
+   },
+   "v2": {
+    "correct": 81,
+    "labels": 84,
+    "rate": 0.9643,
+    "ci": [
+     0.9,
+     0.988
+    ],
+    "made_precision": "29/30",
+    "made_recall": "29/31"
+   },
+   "v3": {
+    "correct": 79,
+    "labels": 84,
+    "rate": 0.9405,
+    "ci": [
+     0.868,
+     0.974
+    ],
+    "made_precision": "27/28",
+    "made_recall": "27/31",
+    "vs_v1m0": {
+     "only_first": 8,
+     "only_second": 4,
+     "p": 0.3876953125
+    },
+    "vs_v2": {
+     "only_first": 2,
+     "only_second": 4,
+     "p": 0.6875
+    }
+   },
+   "v3b": {
+    "correct": 74,
+    "labels": 84,
+    "rate": 0.881,
+    "ci": [
+     0.795,
+     0.934
+    ],
+    "made_precision": "27/33",
+    "made_recall": "27/31",
+    "vs_v1m0": {
+     "only_first": 8,
+     "only_second": 9,
+     "p": 1.0
+    },
+    "vs_v2": {
+     "only_first": 2,
+     "only_second": 9,
+     "p": 0.0654296875
+    }
+   }
+  },
+  "1": {
+   "v1m0": {
+    "correct": 75,
+    "labels": 84,
+    "rate": 0.8929,
+    "ci": [
+     0.809,
+     0.943
+    ],
+    "made_precision": "31/40",
+    "made_recall": "31/31"
+   },
+   "v2": {
+    "correct": 81,
+    "labels": 84,
+    "rate": 0.9643,
+    "ci": [
+     0.9,
+     0.988
+    ],
+    "made_precision": "29/30",
+    "made_recall": "29/31"
+   },
+   "v3": {
+    "correct": 82,
+    "labels": 84,
+    "rate": 0.9762,
+    "ci": [
+     0.917,
+     0.993
+    ],
+    "made_precision": "29/29",
+    "made_recall": "29/31",
+    "vs_v1m0": {
+     "only_first": 9,
+     "only_second": 2,
+     "p": 0.0654296875
+    },
+    "vs_v2": {
+     "only_first": 3,
+     "only_second": 2,
+     "p": 1.0
+    }
+   },
+   "v3b": {
+    "correct": 79,
+    "labels": 84,
+    "rate": 0.9405,
+    "ci": [
+     0.868,
+     0.974
+    ],
+    "made_precision": "29/32",
+    "made_recall": "29/31",
+    "vs_v1m0": {
+     "only_first": 9,
+     "only_second": 5,
+     "p": 0.4239501953125
+    },
+    "vs_v2": {
+     "only_first": 3,
+     "only_second": 5,
+     "p": 0.7265625
+    }
+   }
+  },
+  "2": {
+   "v1m0": {
+    "correct": 75,
+    "labels": 84,
+    "rate": 0.8929,
+    "ci": [
+     0.809,
+     0.943
+    ],
+    "made_precision": "31/40",
+    "made_recall": "31/31"
+   },
+   "v2": {
+    "correct": 81,
+    "labels": 84,
+    "rate": 0.9643,
+    "ci": [
+     0.9,
+     0.988
+    ],
+    "made_precision": "29/30",
+    "made_recall": "29/31"
+   },
+   "v3": {
+    "correct": 80,
+    "labels": 84,
+    "rate": 0.9524,
+    "ci": [
+     0.884,
+     0.981
+    ],
+    "made_precision": "31/35",
+    "made_recall": "31/31",
+    "vs_v1m0": {
+     "only_first": 5,
+     "only_second": 0,
+     "p": 0.0625
+    },
+    "vs_v2": {
+     "only_first": 2,
+     "only_second": 3,
+     "p": 1.0
+    }
+   },
+   "v3b": {
+    "correct": 61,
+    "labels": 84,
+    "rate": 0.7262,
+    "ci": [
+     0.623,
+     0.81
+    ],
+    "made_precision": "31/54",
+    "made_recall": "31/31",
+    "vs_v1m0": {
+     "only_first": 5,
+     "only_second": 19,
+     "p": 0.006610751152038574
+    },
+    "vs_v2": {
+     "only_first": 2,
+     "only_second": 22,
+     "p": 3.5881996154785156e-05
+    }
+   }
+  }
+ }
+}
