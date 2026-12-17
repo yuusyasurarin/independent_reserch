@@ -1,0 +1,163 @@
+{
+ "note": "experiment10 は学習に使っていない別の撮影（学習は experiment11・12）。同じ日に続けて測った記録。",
+ "setting": {
+  "s_A": {
+   "imgsz": 960,
+   "confidence": 0.25,
+   "nms_iou": 0.45,
+   "half": false
+  },
+  "s_B": {
+   "imgsz": 960,
+   "confidence": 0.25,
+   "nms_iou": 0.45,
+   "half": false
+  },
+  "m_A": {
+   "imgsz": 960,
+   "confidence": 0.25,
+   "nms_iou": 0.45,
+   "half": false
+  },
+  "m_B": {
+   "imgsz": 960,
+   "confidence": 0.25,
+   "nms_iou": 0.45,
+   "half": false
+  }
+ },
+ "video": {
+  "s_A": {
+   "run": "results/comparison_20261027/s_A_20261026T160346085599Z",
+   "class_name": "sports ball",
+   "weights_sha256": "8b3b748c1e592ddd8868022e8732fde20025197328490623cc16c6f24d0782ee",
+   "frames": 2512,
+   "position_frames": 1883,
+   "tsr05": 20.18,
+   "tsr03": 31.7,
+   "output_rate": 45.67,
+   "cle_mean_px": 87.11,
+   "cle_median_px": 2.87,
+   "cle_n": 860,
+   "det_precision": 0.3833,
+   "det_recall": 0.2119,
+   "det_f1": 0.2729,
+   "det_ap50": 0.169,
+   "det_tp": 399,
+   "det_fp": 642,
+   "det_fn": 1484,
+   "wall_fps": 25.94,
+   "proc_ms_mean": 38.5
+  },
+  "s_B": {
+   "run": "results/comparison_20261027/s_B_20261026T160528226567Z",
+   "class_name": "ball",
+   "weights_sha256": "e9591189566b289a8488e63e38d5f285fafb4c7dc3afbc023ea2f3db33d12b7e",
+   "frames": 2512,
+   "position_frames": 1883,
+   "tsr05": 81.47,
+   "tsr03": 86.51,
+   "output_rate": 88.42,
+   "cle_mean_px": 8.08,
+   "cle_median_px": 2.63,
+   "cle_n": 1665,
+   "det_precision": 0.8344,
+   "det_recall": 0.8216,
+   "det_f1": 0.8279,
+   "det_ap50": 0.8426,
+   "det_tp": 1547,
+   "det_fp": 307,
+   "det_fn": 336,
+   "wall_fps": 27.21,
+   "proc_ms_mean": 36.7
+  },
+  "m_A": {
+   "run": "results/comparison_20261027/m_A_20261026T155237344976Z",
+   "class_name": "sports ball",
+   "weights_sha256": "61d933360ba5a7733a36764996c800287d973889d875227f5beedd2473a97a56",
+   "frames": 2512,
+   "position_frames": 1883,
+   "tsr05": 36.06,
+   "tsr03": 49.81,
+   "output_rate": 59.69,
+   "cle_mean_px": 58.08,
+   "cle_median_px": 2.66,
+   "cle_n": 1124,
+   "det_precision": 0.5286,
+   "det_recall": 0.3675,
+   "det_f1": 0.4336,
+   "det_ap50": 0.3088,
+   "det_tp": 692,
+   "det_fp": 617,
+   "det_fn": 1191,
+   "wall_fps": 15.26,
+   "proc_ms_mean": 65.5
+  },
+  "m_B": {
+   "run": "results/comparison_20261027/m_B_20261026T155535216005Z",
+   "class_name": "ball",
+   "weights_sha256": "85cf5fc79646b25b73104ea3fb3ca4b11bc5bc2653d89864181128e336aa684a",
+   "frames": 2512,
+   "position_frames": 1883,
+   "tsr05": 84.23,
+   "tsr03": 89.11,
+   "output_rate": 97.66,
+   "cle_mean_px": 64.81,
+   "cle_median_px": 2.75,
+   "cle_n": 1839,
+   "det_precision": 0.4175,
+   "det_recall": 0.8593,
+   "det_f1": 0.562,
+   "det_ap50": 0.8176,
+   "det_tp": 1618,
+   "det_fp": 2257,
+   "det_fn": 265,
+   "wall_fps": 15.56,
+   "proc_ms_mean": 64.3
+  }
+ },
+ "static_finetuned": {
+  "s_val": {
+   "precision": 0.8431,
+   "recall": 0.896,
+   "ap50": 0.9053,
+   "ap50_95": 0.3928
+  },
+  "s_test": {
+   "precision": 0.8581,
+   "recall": 0.8066,
+   "ap50": 0.9221,
+   "ap50_95": 0.5218
+  },
+  "m_val": {
+   "precision": 1.0,
+   "recall": 0.9311,
+   "ap50": 0.9861,
+   "ap50_95": 0.4043
+  },
+  "m_test": {
+   "precision": 0.8894,
+   "recall": 0.8667,
+   "ap50": 0.9051,
+   "ap50_95": 0.5062
+  }
+ },
+ "training": {
+  "s": {
+   "imgsz": 960,
+   "epochs": 100,
+   "batch": 4,
+   "seed": 0,
+   "patience": 20,
+   "optimizer": "SGD"
+  },
+  "m": {
+   "imgsz": 960,
+   "epochs": 100,
+   "batch": 4,
+   "seed": 0,
+   "patience": 20,
+   "optimizer": "SGD"
+  }
+ }
+}
