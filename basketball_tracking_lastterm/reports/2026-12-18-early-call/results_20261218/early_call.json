@@ -1,0 +1,280 @@
+{
+ "g": {
+  "bridge_reproduction_mismatch": 0,
+  "bridge_rounding_edge": 0,
+  "yolo_calls": 3655,
+  "tracking_calls": {
+   "P": 833,
+   "E": 613
+  },
+  "tracking_hits": {
+   "P": 699,
+   "E": 499
+  },
+  "E": 499,
+  "E_miss": 45,
+  "P": 699,
+  "P_miss": 100,
+  "p_stratified_perm": 0.2821,
+  "observed_excess_E": -3.04,
+  "p_fisher_unstratified": 0.0069,
+  "strata": [
+   {
+    "stratum": "間隔2",
+    "E": 214,
+    "E_miss": 1,
+    "P": 0,
+    "P_miss": 0
+   },
+   {
+    "stratum": "間隔3",
+    "E": 80,
+    "E_miss": 6,
+    "P": 0,
+    "P_miss": 0
+   },
+   {
+    "stratum": "間隔4",
+    "E": 123,
+    "E_miss": 4,
+    "P": 106,
+    "P_miss": 9
+   },
+   {
+    "stratum": "間隔5",
+    "E": 42,
+    "E_miss": 5,
+    "P": 42,
+    "P_miss": 7
+   },
+   {
+    "stratum": "間隔6",
+    "E": 4,
+    "E_miss": 1,
+    "P": 477,
+    "P_miss": 35
+   },
+   {
+    "stratum": "間隔7",
+    "E": 7,
+    "E_miss": 3,
+    "P": 4,
+    "P_miss": 1
+   },
+   {
+    "stratum": "間隔8",
+    "E": 3,
+    "E_miss": 2,
+    "P": 2,
+    "P_miss": 1
+   },
+   {
+    "stratum": "間隔9",
+    "E": 2,
+    "E_miss": 1,
+    "P": 25,
+    "P_miss": 8
+   },
+   {
+    "stratum": "間隔10",
+    "E": 0,
+    "E_miss": 0,
+    "P": 2,
+    "P_miss": 1
+   },
+   {
+    "stratum": "間隔11",
+    "E": 5,
+    "E_miss": 3,
+    "P": 3,
+    "P_miss": 3
+   },
+   {
+    "stratum": "間隔12",
+    "E": 0,
+    "E_miss": 0,
+    "P": 8,
+    "P_miss": 5
+   },
+   {
+    "stratum": "前か後ろに12フレーム以内の節が無い",
+    "E": 16,
+    "E_miss": 16,
+    "P": 26,
+    "P_miss": 26
+   },
+   {
+    "stratum": "前後の節の間が12フレームを超える",
+    "E": 2,
+    "E_miss": 2,
+    "P": 4,
+    "P_miss": 4
+   },
+   {
+    "stratum": "動きが大きすぎる・大きさが変わりすぎる",
+    "E": 1,
+    "E_miss": 1,
+    "P": 0,
+    "P_miss": 0
+   }
+  ],
+  "dist_median": {
+   "E": 0.13,
+   "P": 0.29
+  },
+  "dist_p90": {
+   "E": 0.63,
+   "P": 1.03
+  },
+  "gt_overlap": {
+   "E": {
+    "yolo1_interp1": 36,
+    "yolo1_interp0": 3
+   },
+   "P": {
+    "yolo0_interp0": 2,
+    "yolo1_interp1": 41,
+    "yolo1_interp0": 9
+   }
+  }
+ },
+ "template": {
+  "bridge_reproduction_mismatch": 0,
+  "bridge_rounding_edge": 1,
+  "yolo_calls": 3520,
+  "tracking_calls": {
+   "P": 893,
+   "E": 472
+  },
+  "tracking_hits": {
+   "P": 717,
+   "E": 341
+  },
+  "E": 341,
+  "E_miss": 41,
+  "P": 717,
+  "P_miss": 120,
+  "p_stratified_perm": 0.0475,
+  "observed_excess_E": -6.43,
+  "p_fisher_unstratified": 0.0542,
+  "strata": [
+   {
+    "stratum": "間隔2",
+    "E": 49,
+    "E_miss": 2,
+    "P": 0,
+    "P_miss": 0
+   },
+   {
+    "stratum": "間隔3",
+    "E": 59,
+    "E_miss": 3,
+    "P": 0,
+    "P_miss": 0
+   },
+   {
+    "stratum": "間隔4",
+    "E": 94,
+    "E_miss": 3,
+    "P": 47,
+    "P_miss": 13
+   },
+   {
+    "stratum": "間隔5",
+    "E": 100,
+    "E_miss": 8,
+    "P": 97,
+    "P_miss": 9
+   },
+   {
+    "stratum": "間隔6",
+    "E": 6,
+    "E_miss": 2,
+    "P": 485,
+    "P_miss": 31
+   },
+   {
+    "stratum": "間隔7",
+    "E": 6,
+    "E_miss": 1,
+    "P": 7,
+    "P_miss": 2
+   },
+   {
+    "stratum": "間隔8",
+    "E": 4,
+    "E_miss": 3,
+    "P": 3,
+    "P_miss": 0
+   },
+   {
+    "stratum": "間隔9",
+    "E": 4,
+    "E_miss": 1,
+    "P": 18,
+    "P_miss": 8
+   },
+   {
+    "stratum": "間隔10",
+    "E": 2,
+    "E_miss": 1,
+    "P": 0,
+    "P_miss": 0
+   },
+   {
+    "stratum": "間隔11",
+    "E": 2,
+    "E_miss": 2,
+    "P": 4,
+    "P_miss": 4
+   },
+   {
+    "stratum": "間隔12",
+    "E": 0,
+    "E_miss": 0,
+    "P": 14,
+    "P_miss": 11
+   },
+   {
+    "stratum": "前か後ろに12フレーム以内の節が無い",
+    "E": 12,
+    "E_miss": 12,
+    "P": 27,
+    "P_miss": 27
+   },
+   {
+    "stratum": "前後の節の間が12フレームを超える",
+    "E": 2,
+    "E_miss": 2,
+    "P": 14,
+    "P_miss": 14
+   },
+   {
+    "stratum": "動きが大きすぎる・大きさが変わりすぎる",
+    "E": 1,
+    "E_miss": 1,
+    "P": 1,
+    "P_miss": 1
+   }
+  ],
+  "dist_median": {
+   "E": 0.17,
+   "P": 0.31
+  },
+  "dist_p90": {
+   "E": 0.78,
+   "P": 1.11
+  },
+  "gt_overlap": {
+   "E": {
+    "yolo1_interp1": 31,
+    "yolo1_interp0": 4
+   },
+   "P": {
+    "yolo0_interp0": 2,
+    "yolo1_interp1": 46,
+    "yolo1_interp0": 9
+   }
+  }
+ }
+}
