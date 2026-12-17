@@ -25,6 +25,12 @@ STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 G1214 = LT/"results/gym_20261214"
 LABELS = HERE/"labels" if (HERE/"labels").is_dir() else LT/"results/net_cls/frame_label"   # 資料のフォルダでは labels/ を読む
 
+try:   # 長い学習の途中で PC がスリープしないように（このプロセスが動いている間だけ。2026-12-17、dev_cv が途中で止まったため）
+    import ctypes
+    ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+except (AttributeError, OSError):
+    pass
+
 
 # ---------- 画像 ----------
 def crop(img, rim):
@@ -102,10 +108,14 @@ def run1214(slot):
     return next((G1214/slot).glob("realtime_*"))
 
 
-def frame_labels():
+BASE_LABEL_FILES = ("frame_labels.csv", "frame_labels_extra.csv")
+EMPTY_LABEL_FILES = BASE_LABEL_FILES+("frame_labels_empty.csv",)   # 12/08 の結果を見た後に足した版（PROTOCOL.md の追記）
+
+
+def frame_labels(files=BASE_LABEL_FILES):
     """[(slot, frame, y)]、y: 1 = 中、0 = 外。不明と未付与は除く。"""
     out = []
-    for name in ("frame_labels.csv", "frame_labels_extra.csv"):
+    for name in files:
         for r in csv.DictReader((LABELS/name).open(encoding="utf-8")):
             if r["label"] in ("in", "out"):
                 out.append((r["slot"], int(r["frame"]), 1 if r["label"] == "in" else 0))
