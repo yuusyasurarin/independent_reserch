@@ -1,6 +1,8 @@
 # 得点判定 v1・v1m0・v2 の採点（12/14 のリアルタイムの記録、H2）
 
 2026-12-15 作成。
+
+> **追記（2026-12-17）：** A03 4201 のシュートは、本人の確認で失敗から成功に訂正しました（[label_corrections.csv](../../2026-12-17-shot-v3/labels/label_corrections.csv)）。この資料の数値は訂正前のものです。訂正後は v1m0 95/106、v2 93/106 です（[2026-12-17-shot-v3](../../2026-12-17-shot-v3/README.md)）。
 - 正解は、本人が生映像（raw.mp4）を見て [v2/label_shots_v2.py](../../../v2/label_shots_v2.py) で付けました。
 - 採点は [gym/evaluate_judges.py](../../../gym/evaluate_judges.py) で行いました（12/10 に作ったもので、変更していません）。
 - 表の数値は、このフォルダの [judges.md](judges.md) と [judges.json](judges.json) から写しています。どちらも採点プログラムが書き出したファイルです。

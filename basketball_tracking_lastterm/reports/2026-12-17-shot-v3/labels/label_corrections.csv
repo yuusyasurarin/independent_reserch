@@ -1,0 +1,2 @@
+slot,frame,old_result,new_result,corrected_on,reason
+A03_g_la_173107,4171,miss,made,2026-12-17,"本人がフレームごとのラベル（net_cls/frame_label）で 4199・4200 をネットの中と判断。リングで跳ねてから入ったシュートで、最初に当たった 4171 で失敗と付けていた。shot_labels.csv は書き換えず、この訂正は 12/17 以降の評価だけで使う"

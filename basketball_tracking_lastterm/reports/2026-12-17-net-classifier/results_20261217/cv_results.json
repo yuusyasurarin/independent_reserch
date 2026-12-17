@@ -1,0 +1,97 @@
+{
+ "settings": {
+  "before": 2,
+  "after": 6,
+  "crop": "120x140 x1.6",
+  "folds": 5,
+  "epochs": 15,
+  "batch": 32,
+  "lr": 0.0001,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "split_seed": 20261217,
+  "threshold": 0.5,
+  "model": "resnet18 imagenet"
+ },
+ "shots": 53,
+ "n_in": 42,
+ "n_out": 11,
+ "v1m0": {
+  "correct": 42,
+  "out_caught": 0,
+  "in_wrong": 0
+ },
+ "v2": {
+  "correct": 42,
+  "out_caught": 8,
+  "in_wrong": 8
+ },
+ "seeds": {
+  "0": {
+   "correct": 52,
+   "correct_ci": [
+    0.901,
+    0.997
+   ],
+   "out_caught": 10,
+   "in_wrong": 0,
+   "frame_correct": 457,
+   "frames": 477,
+   "vs_v1m0": {
+    "only_a": 10,
+    "only_b": 0,
+    "p": 0.001953125
+   },
+   "vs_v2": {
+    "only_a": 11,
+    "only_b": 1,
+    "p": 0.00634765625
+   }
+  },
+  "1": {
+   "correct": 53,
+   "correct_ci": [
+    0.932,
+    1.0
+   ],
+   "out_caught": 11,
+   "in_wrong": 0,
+   "frame_correct": 454,
+   "frames": 477,
+   "vs_v1m0": {
+    "only_a": 11,
+    "only_b": 0,
+    "p": 0.0009765625
+   },
+   "vs_v2": {
+    "only_a": 11,
+    "only_b": 0,
+    "p": 0.0009765625
+   }
+  },
+  "2": {
+   "correct": 52,
+   "correct_ci": [
+    0.901,
+    0.997
+   ],
+   "out_caught": 10,
+   "in_wrong": 0,
+   "frame_correct": 455,
+   "frames": 477,
+   "vs_v1m0": {
+    "only_a": 10,
+    "only_b": 0,
+    "p": 0.001953125
+   },
+   "vs_v2": {
+    "only_a": 11,
+    "only_b": 1,
+    "p": 0.00634765625
+   }
+  }
+ }
+}

@@ -1,0 +1,349 @@
+{
+ "summary": {
+  "used": 9,
+  "made_kept": 9,
+  "made_total": 9,
+  "miss_caught": 0,
+  "miss_total": 0
+ },
+ "rows": [
+  {
+   "video": "experiment11",
+   "start": 444,
+   "crossed": 451,
+   "truth": "made",
+   "note": "",
+   "positions": "追跡（model1）",
+   "rim_w": 54.0,
+   "prob_out": 0.026,
+   "frame_probs": [
+    0.02,
+    0.01,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.03,
+    0.03,
+    0.05
+   ],
+   "pred": "made"
+  },
+  {
+   "video": "experiment11",
+   "start": 785,
+   "crossed": 807,
+   "truth": "made",
+   "note": "",
+   "positions": "追跡（model1）",
+   "rim_w": 54.0,
+   "prob_out": 0.023,
+   "frame_probs": [
+    0.05,
+    0.02,
+    0.01,
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.04,
+    0.04
+   ],
+   "pred": "made"
+  },
+  {
+   "video": "experiment11",
+   "start": 1367,
+   "crossed": 1382,
+   "truth": "made",
+   "note": "",
+   "positions": "追跡（model1）",
+   "rim_w": 54.0,
+   "prob_out": 0.023,
+   "frame_probs": [
+    0.0,
+    0.01,
+    0.01,
+    0.04,
+    0.1,
+    0.01,
+    0.01,
+    0.02,
+    0.01
+   ],
+   "pred": "made"
+  },
+  {
+   "video": "experiment11",
+   "start": 1772,
+   "crossed": 1785,
+   "truth": "made",
+   "note": "",
+   "positions": "追跡（model1）",
+   "rim_w": 54.0,
+   "prob_out": 0.006,
+   "frame_probs": [
+    0.01,
+    0.0,
+    0.01,
+    0.0,
+    0.0,
+    0.01,
+    0.01,
+    0.01,
+    0.0
+   ],
+   "pred": "made"
+  },
+  {
+   "video": "experiment11",
+   "start": 2553,
+   "crossed": 2597,
+   "truth": "made",
+   "note": "",
+   "positions": "追跡（model1）",
+   "rim_w": 54.0,
+   "prob_out": 0.018,
+   "frame_probs": [
+    0.01,
+    0.01,
+    0.01,
+    0.0,
+    0.01,
+    0.02,
+    0.03,
+    0.03,
+    0.03
+   ],
+   "pred": "made"
+  },
+  {
+   "video": "experiment12",
+   "start": 669,
+   "crossed": 679,
+   "truth": "made",
+   "note": "",
+   "positions": "追跡（model1）",
+   "rim_w": 54.0,
+   "prob_out": 0.006,
+   "frame_probs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.01,
+    0.0,
+    0.01,
+    0.01,
+    0.02
+   ],
+   "pred": "made"
+  },
+  {
+   "video": "experiment12",
+   "start": 2531,
+   "crossed": 2543,
+   "truth": "made",
+   "note": "",
+   "positions": "追跡（model1）",
+   "rim_w": 54.0,
+   "prob_out": 0.037,
+   "frame_probs": [
+    0.0,
+    0.01,
+    0.04,
+    0.15,
+    0.03,
+    0.02,
+    0.04,
+    0.02,
+    0.02
+   ],
+   "pred": "made"
+  },
+  {
+   "video": "experiment12",
+   "start": 3112,
+   "crossed": 3120,
+   "truth": "made",
+   "note": "",
+   "positions": "追跡（model1）",
+   "rim_w": 54.0,
+   "prob_out": 0.014,
+   "frame_probs": [
+    0.0,
+    0.01,
+    0.0,
+    0.03,
+    0.01,
+    0.02,
+    0.02,
+    0.02,
+    0.03
+   ],
+   "pred": "made"
+  },
+  {
+   "video": "experiment12",
+   "start": 3199,
+   "crossed": 3230,
+   "truth": "made",
+   "note": "rolled on the ring then in",
+   "positions": "追跡（model1）",
+   "rim_w": 54.0,
+   "prob_out": 0.017,
+   "frame_probs": [
+    0.02,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.04,
+    0.04
+   ],
+   "pred": "made"
+  }
+ ],
+ "skipped": [
+  {
+   "video": "experiment10",
+   "start": 141,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment10",
+   "start": 454,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment10",
+   "start": 1111,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment10",
+   "start": 1535,
+   "truth": "miss",
+   "v1m0": "判定なし"
+  },
+  {
+   "video": "experiment10",
+   "start": 2345,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment11",
+   "start": 164,
+   "truth": "miss",
+   "v1m0": [
+    "miss:left_near_rim"
+   ]
+  },
+  {
+   "video": "experiment11",
+   "start": 965,
+   "truth": "miss",
+   "v1m0": [
+    "miss:dropped_beside_rim"
+   ]
+  },
+  {
+   "video": "experiment11",
+   "start": 1183,
+   "truth": "made",
+   "v1m0": "判定なし"
+  },
+  {
+   "video": "experiment11",
+   "start": 1985,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment11",
+   "start": 2220,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment11",
+   "start": 2361,
+   "truth": "miss",
+   "v1m0": [
+    "miss:left_near_rim"
+   ]
+  },
+  {
+   "video": "experiment11",
+   "start": 2701,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment12",
+   "start": 243,
+   "truth": "made",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment12",
+   "start": 1380,
+   "truth": "miss",
+   "v1m0": "判定なし"
+  },
+  {
+   "video": "experiment12",
+   "start": 1646,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment12",
+   "start": 2208,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment12",
+   "start": 2862,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  },
+  {
+   "video": "experiment12",
+   "start": 3597,
+   "truth": "miss",
+   "v1m0": [
+    "miss:passed_outside_rim"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "protocol": "PROTOCOL.md",
+ "note": "development check on 12/14 (same day as training); seed 0",
+ "labels_corrected": "label_corrections.csv",
+ "results": {
+  "v1m0": {
+   "correct": 95,
+   "labels": 106,
+   "rate": 0.8962,
+   "ci": [
+    0.824,
+    0.941
+   ],
+   "made_precision": "43/53",
+   "made_recall": "43/44"
+  },
+  "v2": {
+   "correct": 93,
+   "labels": 106,
+   "rate": 0.8774,
+   "ci": [
+    0.801,
+    0.927
+   ],
+   "made_precision": "34/37",
+   "made_recall": "34/44"
+  },
+  "v3": {
+   "correct": 105,
+   "labels": 106,
+   "rate": 0.9906,
+   "ci": [
+    0.948,
+    0.998
+   ],
+   "made_precision": "43/43",
+   "made_recall": "43/44",
+   "vs_v1m0": {
+    "only_first": 10,
+    "only_second": 0,
+    "p": 0.001953125
+   },
+   "vs_v2": {
+    "only_first": 12,
+    "only_second": 0,
+    "p": 0.00048828125
+   }
+  },
+  "v3b": {
+   "correct": 99,
+   "labels": 106,
+   "rate": 0.934,
+   "ci": [
+    0.87,
+    0.968
+   ],
+   "made_precision": "44/51",
+   "made_recall": "44/44",
+   "vs_v1m0": {
+    "only_first": 11,
+    "only_second": 7,
+    "p": 0.480682373046875
+   },
+   "vs_v2": {
+    "only_first": 13,
+    "only_second": 7,
+    "p": 0.26317596435546875
+   }
+  }
+ }
+}

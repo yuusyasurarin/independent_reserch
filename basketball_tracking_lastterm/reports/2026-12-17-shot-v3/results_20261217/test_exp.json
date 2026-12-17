@@ -1,0 +1,1015 @@
+{
+ "note": "reference only: labels by Claude, not yet checked by the researcher",
+ "results": {
+  "0": {
+   "v1m0": {
+    "correct": 22,
+    "labels": 27,
+    "rate": 0.8148,
+    "ci": [
+     0.633,
+     0.918
+    ],
+    "made_precision": "8/8",
+    "made_recall": "8/11"
+   },
+   "v2": {
+    "correct": 20,
+    "labels": 27,
+    "rate": 0.7407,
+    "ci": [
+     0.553,
+     0.868
+    ],
+    "made_precision": "6/6",
+    "made_recall": "6/11"
+   },
+   "v3": {
+    "correct": 22,
+    "labels": 27,
+    "rate": 0.8148,
+    "ci": [
+     0.633,
+     0.918
+    ],
+    "made_precision": "8/8",
+    "made_recall": "8/11",
+    "vs_v1m0": {
+     "only_first": 0,
+     "only_second": 0,
+     "p": 1.0
+    },
+    "vs_v2": {
+     "only_first": 2,
+     "only_second": 0,
+     "p": 0.5
+    }
+   },
+   "v3b": {
+    "correct": 17,
+    "labels": 27,
+    "rate": 0.6296,
+    "ci": [
+     0.442,
+     0.785
+    ],
+    "made_precision": "9/15",
+    "made_recall": "9/11",
+    "vs_v1m0": {
+     "only_first": 1,
+     "only_second": 6,
+     "p": 0.125
+    },
+    "vs_v2": {
+     "only_first": 3,
+     "only_second": 6,
+     "p": 0.5078125
+    }
+   }
+  },
+  "1": {
+   "v1m0": {
+    "correct": 22,
+    "labels": 27,
+    "rate": 0.8148,
+    "ci": [
+     0.633,
+     0.918
+    ],
+    "made_precision": "8/8",
+    "made_recall": "8/11"
+   },
+   "v2": {
+    "correct": 20,
+    "labels": 27,
+    "rate": 0.7407,
+    "ci": [
+     0.553,
+     0.868
+    ],
+    "made_precision": "6/6",
+    "made_recall": "6/11"
+   },
+   "v3": {
+    "correct": 22,
+    "labels": 27,
+    "rate": 0.8148,
+    "ci": [
+     0.633,
+     0.918
+    ],
+    "made_precision": "8/8",
+    "made_recall": "8/11",
+    "vs_v1m0": {
+     "only_first": 0,
+     "only_second": 0,
+     "p": 1.0
+    },
+    "vs_v2": {
+     "only_first": 2,
+     "only_second": 0,
+     "p": 0.5
+    }
+   },
+   "v3b": {
+    "correct": 22,
+    "labels": 27,
+    "rate": 0.8148,
+    "ci": [
+     0.633,
+     0.918
+    ],
+    "made_precision": "9/10",
+    "made_recall": "9/11",
+    "vs_v1m0": {
+     "only_first": 1,
+     "only_second": 1,
+     "p": 1.0
+    },
+    "vs_v2": {
+     "only_first": 3,
+     "only_second": 1,
+     "p": 0.625
+    }
+   }
+  },
+  "2": {
+   "v1m0": {
+    "correct": 22,
+    "labels": 27,
+    "rate": 0.8148,
+    "ci": [
+     0.633,
+     0.918
+    ],
+    "made_precision": "8/8",
+    "made_recall": "8/11"
+   },
+   "v2": {
+    "correct": 20,
+    "labels": 27,
+    "rate": 0.7407,
+    "ci": [
+     0.553,
+     0.868
+    ],
+    "made_precision": "6/6",
+    "made_recall": "6/11"
+   },
+   "v3": {
+    "correct": 22,
+    "labels": 27,
+    "rate": 0.8148,
+    "ci": [
+     0.633,
+     0.918
+    ],
+    "made_precision": "8/8",
+    "made_recall": "8/11",
+    "vs_v1m0": {
+     "only_first": 0,
+     "only_second": 0,
+     "p": 1.0
+    },
+    "vs_v2": {
+     "only_first": 2,
+     "only_second": 0,
+     "p": 0.5
+    }
+   },
+   "v3b": {
+    "correct": 20,
+    "labels": 27,
+    "rate": 0.7407,
+    "ci": [
+     0.553,
+     0.868
+    ],
+    "made_precision": "9/12",
+    "made_recall": "9/11",
+    "vs_v1m0": {
+     "only_first": 1,
+     "only_second": 3,
+     "p": 0.625
+    },
+    "vs_v2": {
+     "only_first": 3,
+     "only_second": 3,
+     "p": 1.0
+    }
+   }
+  }
+ },
+ "shots": [
+  {
+   "seed": 0,
+   "video": "experiment10",
+   "start": 141,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment10",
+   "start": 454,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment10",
+   "start": 1111,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment10",
+   "start": 1535,
+   "truth": "miss",
+   "v1m0": null,
+   "v2": null,
+   "v3": null,
+   "v3b": null
+  },
+  {
+   "seed": 0,
+   "video": "experiment10",
+   "start": 2345,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment10",
+   "start": 141,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment10",
+   "start": 454,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment10",
+   "start": 1111,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment10",
+   "start": 1535,
+   "truth": "miss",
+   "v1m0": null,
+   "v2": null,
+   "v3": null,
+   "v3b": null
+  },
+  {
+   "seed": 1,
+   "video": "experiment10",
+   "start": 2345,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment10",
+   "start": 141,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment10",
+   "start": 454,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment10",
+   "start": 1111,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment10",
+   "start": 1535,
+   "truth": "miss",
+   "v1m0": null,
+   "v2": null,
+   "v3": null,
+   "v3b": null
+  },
+  {
+   "seed": 2,
+   "video": "experiment10",
+   "start": 2345,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 164,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 444,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "miss",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 785,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 965,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 1183,
+   "truth": "made",
+   "v1m0": null,
+   "v2": null,
+   "v3": null,
+   "v3b": null
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 1367,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 1772,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "miss",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 1985,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 2220,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 2361,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 2553,
+   "truth": "made",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 0,
+   "video": "experiment11",
+   "start": 2701,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 164,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 444,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "miss",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 785,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 965,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 1183,
+   "truth": "made",
+   "v1m0": null,
+   "v2": null,
+   "v3": null,
+   "v3b": null
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 1367,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 1772,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "miss",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 1985,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 2220,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 2361,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 2553,
+   "truth": "made",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment11",
+   "start": 2701,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 164,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 444,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "miss",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 785,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 965,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 1183,
+   "truth": "made",
+   "v1m0": null,
+   "v2": null,
+   "v3": null,
+   "v3b": null
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 1367,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 1772,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "miss",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 1985,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 2220,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 2361,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 2553,
+   "truth": "made",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment11",
+   "start": 2701,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 243,
+   "truth": "made",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 669,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 1380,
+   "truth": "miss",
+   "v1m0": null,
+   "v2": null,
+   "v3": null,
+   "v3b": null
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 1646,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 2208,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 2531,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 2862,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 3112,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 3199,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 0,
+   "video": "experiment12",
+   "start": 3597,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 243,
+   "truth": "made",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 669,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 1380,
+   "truth": "miss",
+   "v1m0": null,
+   "v2": null,
+   "v3": null,
+   "v3b": null
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 1646,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 2208,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 2531,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 2862,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 3112,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 3199,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 1,
+   "video": "experiment12",
+   "start": 3597,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 243,
+   "truth": "made",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 669,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 1380,
+   "truth": "miss",
+   "v1m0": null,
+   "v2": null,
+   "v3": null,
+   "v3b": null
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 1646,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 2208,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 2531,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 2862,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 3112,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 3199,
+   "truth": "made",
+   "v1m0": "made",
+   "v2": "made",
+   "v3": "made",
+   "v3b": "made"
+  },
+  {
+   "seed": 2,
+   "video": "experiment12",
+   "start": 3597,
+   "truth": "miss",
+   "v1m0": "miss",
+   "v2": "miss",
+   "v3": "miss",
+   "v3b": "miss"
+  }
+ ]
+}

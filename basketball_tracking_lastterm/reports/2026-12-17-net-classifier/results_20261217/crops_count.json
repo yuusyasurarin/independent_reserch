@@ -1,0 +1,30 @@
+{
+ "window": "横切りの2前〜6後",
+ "crop": "120x140",
+ "count": {
+  "12/14": {
+   "中": {
+    "shots": 42,
+    "crops": 378,
+    "crops_without_box": 33
+   },
+   "外": {
+    "shots": 11,
+    "crops": 99,
+    "crops_without_box": 2
+   }
+  },
+  "12/08": {
+   "中": {
+    "shots": 31,
+    "crops": 279,
+    "crops_without_box": 46
+   },
+   "外": {
+    "shots": 9,
+    "crops": 81,
+    "crops_without_box": 14
+   }
+  }
+ }
+}
