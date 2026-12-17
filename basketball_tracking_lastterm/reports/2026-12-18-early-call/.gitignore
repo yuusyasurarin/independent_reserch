@@ -1,0 +1,4 @@
+*.png
+!fig_*.png
+*.pt
+__pycache__/
