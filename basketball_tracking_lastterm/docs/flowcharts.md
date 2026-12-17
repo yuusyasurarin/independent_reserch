@@ -1,6 +1,6 @@
 # 追跡方式のフローチャート
 
-`tracking/compare_tracking.py` が既定で比べる5方式の処理の流れです。実際のコード（`basketball_tracking_midterm/scripts/realtime_tracking.py`、`src/realtime.py`、`src/adaptive_tracking.py`、`src/alternatives.py`、`src/tracking.py`、`src/lag_tracking.py`）に沿って描いています。
+`tracking/compare_tracking.py` が既定で比べる5方式の処理の流れです。6・7 は、実験レポートの比較のために足した2方式です（2026-12-18 追加）。実際のコード（`basketball_tracking_midterm/scripts/realtime_tracking.py`、`src/realtime.py`、`src/adaptive_tracking.py`、`src/alternatives.py`、`src/tracking.py`、`src/lag_tracking.py`）に沿って描いています。
 同じ図のSVG画像は [flowcharts/](flowcharts/) にあります（スライドなどに貼るとき用）。
 得点判定（シュートの成功・失敗）の流れは [shot_flowcharts.md](shot_flowcharts.md) にあります。
 
@@ -138,7 +138,54 @@ flowchart TD
     M --> N
 ```
 
-## 5方式の違いのまとめ
+## 6. 3フレームに1回の全画面YOLO・条件D（`every3`）
+
+中間実験の条件Dです（2026-12-18 追加）。YOLOは3フレームに1回だけ全画面にかけ、間の2フレームは最後の枠をそのまま置きます。追跡も補間もしません。
+コードは `basketball_tracking_midterm/src/tracking.py` の `TrackingPolicy('D')` で、`v2/realtime_v2.py --condition D --method forward --lookahead 0` で動かします。
+
+```mermaid
+flowchart TD
+    A["フレーム"] --> C{"フレーム番号が3の倍数？"}
+    C -- "はい" --> E["全画面YOLO（960）"]
+    E --> G{"自信0.25以上の候補がある？<br/>（前の枠があるときは、その近く<br/>＝40px＋1800px/秒×経過時間 以内のものだけ）"}
+    G -- "ある" --> H["前の枠に一番近い候補を<br/>ボールの位置にする<br/>（前の枠がなければ一番自信の高い候補）"]
+    G -- "ない" --> M["見失い（位置なし）"]
+    C -- "いいえ" --> K{"前のフレームに枠がある？"}
+    K -- "ある" --> L["同じ枠をそのまま置く<br/>（ボールが動いても枠は動かない）"]
+    K -- "ない" --> M
+    H --> N["後処理なし（先読みしない）"]
+    L --> N
+    M --> N
+```
+
+## 7. LKなし・等速の予測だけ（`nolk`）
+
+条件Gから局所LKを抜いた比較対象（アブレーション）です。YOLOの呼び方・候補の選び方・bridge補間は条件Gと同じで、YOLOの間は、YOLOで見つけた位置の差から求めた速度で、まっすぐ動かすだけです。
+記録の上では、この予測の位置も「LK」と書かれます。コードは `src/alternatives.py` の `NoLKBallPolicy` です。
+
+```mermaid
+flowchart TD
+    A["フレーム"] --> B["等速の予測：前の位置を<br/>速度（YOLOの位置の差から求める）だけ動かす"]
+    B --> C{"YOLOを呼ぶ条件"}
+    C -- "見失っていて<br/>前回から3フレーム以上" --> D
+    C -- "前回のYOLOから<br/>3フレーム以上" --> D
+    C -- "どれでもない" --> I
+    D{"直近1秒のYOLOが15回未満？"} -- "はい" --> E["全画面YOLO（960）"]
+    D -- "いいえ（上限）" --> I
+    E --> G{"予測位置の近くに<br/>自信0.25以上の候補がある？"}
+    G -- "ある" --> H["その候補をボールの位置にする<br/>速度を更新する"]
+    G -- "ない" --> I{"予測位置がある？<br/>（最後に自信の高いYOLOで見つけてから0.3秒以内）"}
+    I -- "はい" --> J["予測位置を使う"]
+    I -- "いいえ" --> M["見失い（位置なし）"]
+    H --> N["後処理：bridge補間（0.4秒）"]
+    J --> N
+    M --> N
+```
+
+条件Gとの違いは、LKが無いので「LKで追えない・急な動き」でYOLOを早めに呼ぶことがなく、YOLOが3フレームごとになることです。
+また、ボールを初めて見つけた直後は速度が0なので、次にYOLOで見つけるまで枠は動きません。
+
+## 方式の違いのまとめ
 
 | 方式 | YOLOの頻度 | YOLOの範囲 | YOLOの間の追跡 | 後処理 |
 |---|---|---|---|---|
@@ -147,3 +194,5 @@ flowchart TD
 | `g` | 必要なときだけ（上限15回/秒、最低3フレームに1回） | 全画面 | 局所LK | bridge補間 |
 | `full30` | 毎フレーム（上限30回/秒） | 全画面 | 局所LK（YOLOが外れたときだけ使われる） | bridge補間 |
 | `b` | 毎フレーム | 全画面 | なし | なし |
+| `every3` | 3フレームに1回 | 全画面 | なし（枠を置いたまま） | なし |
+| `nolk` | 必要なときだけ（上限15回/秒、最低3フレームに1回） | 全画面 | なし（等速の予測） | bridge補間 |
