@@ -1,0 +1,14 @@
+{
+ "after_1_frames": {
+  "n": 873,
+  "median": 0.59,
+  "p90": 1.19,
+  "center_outside_ball_pct": 17.5
+ },
+ "after_2_frames": {
+  "n": 845,
+  "median": 1.18,
+  "p90": 2.31,
+  "center_outside_ball_pct": 59.1
+ }
+}
